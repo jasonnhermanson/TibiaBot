@@ -1,30 +1,40 @@
--- Attach to the existing Main scroll panel, including buttons made by macro().
--- Keep ordinary controls visible if a client does not expose widget parents.
+-- Client bindings can return new Lua wrappers for the same native widgets.
+-- Capture only the rows appended after each header, never compare wrapper keys.
+setDefaultTab("Main")
+local sections={}
+UI.Button("Show all controls",function()
+  for _,show in ipairs(sections) do show(true) end
+end)
 function HuntSection(title)
   local children={}
   local expanded=false
   local header
-  local function toggle()
-    expanded=not expanded
+  local function show(open)
+    expanded=open
     for _,w in ipairs(children) do
       if expanded then w:show() else w:hide() end
     end
     if header and header.setText then header:setText((expanded and "[-] " or "[+] ")..title) end
   end
-  header=UI.Button("[+] "..title,toggle)
+  local caption="[+] "..title
+  header=UI.Button(caption,function() show(not expanded) end)
   if not header or not header.getParent then return function()end end
   local parent=header:getParent()
   if not parent or not parent.getChildren then return function()end end
   if header.setHeight then header:setHeight(24) end
-  local prev={}
-  for _,w in ipairs(parent:getChildren()) do prev[w]=true end
+  local boundary=#parent:getChildren()
   return function()
-    for _,w in ipairs(parent:getChildren()) do
-      if not prev[w] and w.hide and w.show and (not w.isExplicitlyVisible or w:isExplicitlyVisible()) then
+    local rows=parent:getChildren()
+    local marker=rows[boundary]
+    if not marker or (marker.getText and marker:getText()~=caption) then return end
+    for i=boundary+1,#rows do
+      local w=rows[i]
+      if w.hide and w.show and (not w.isExplicitlyVisible or w:isExplicitlyVisible()) then
         children[#children+1]=w
-        w:hide()
       end
     end
+    sections[#sections+1]=show
+    show(false)
   end
 end
 

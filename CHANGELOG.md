@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.3 preview
+
+- Fixed Main sections hiding unrelated widgets when the client recreates widget wrappers. Added Show all controls.
+- Added stash quantity reserves, listed-only deposits, explicit depot box destinations, a preview and transfer report.
+
 ## 1.7.2 preview
 
 - Added per-profile backpack destinations, item protection, a move preview and verified transfers. Stash All now checks protected IDs before queuing and moving items.

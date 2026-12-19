@@ -1,4 +1,6 @@
-# TibiaBot • 1.7.2 Backpacks preview
+# TibiaBot • 1.7.3 Stash and depot preview
+
+[Stash, depot and Main menu fix](DEPOT.md)
 
 [Backpack organization and protection](BACKPACKS.md)
 
@@ -55,6 +57,7 @@ lua tests/knight.lua
 lua tests/inventory.lua
 lua tests/supplies.lua
 lua tests/organizer.lua
+lua tests/deposits.lua
 lua tests/rotation.lua
 lua tests/test.lua
 lua tests/stash.lua

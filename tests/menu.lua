@@ -18,8 +18,34 @@ local a=widget("Edit")
 finish()
 local b=widget("Next")
 assert(a.hidden and not b.hidden and not original.hidden)
-widgets[2].click()
-assert(not a.hidden and widgets[2].text=='[-] Combat')
-widgets[2].click()
+widgets[3].click()
+assert(not a.hidden and widgets[3].text=='[-] Combat')
+widgets[3].click()
 assert(a.hidden and not b.hidden)
 print("PASS: collapsible main menu")
+
+-- Simulate fresh native widget wrappers on every enumeration.
+parent.getChildren=function()
+  local result={}
+  for i,entry in ipairs(widgets) do
+    local w=entry
+    result[i]={getText=function()return w.text end,
+      hide=function()w:hide()end,show=function()w:show()end}
+  end
+  return result
+end
+local close=HuntSection("Knight")
+local knight=widgets[#widgets]
+local toggle=widget("Knight on/off")
+close()
+local done=HuntSection("Tools")
+local tools=widgets[#widgets]
+local zoom=widget("Zoom")
+done()
+assert(not widgets[1].hidden and not original.hidden and not knight.hidden and not tools.hidden)
+assert(toggle.hidden and zoom.hidden)
+knight.click()
+assert(not toggle.hidden and zoom.hidden and not b.hidden)
+widgets[1].click()
+assert(not zoom.hidden and not toggle.hidden and not a.hidden)
+print("PASS: Main headers survive recreated widget wrappers and Show all controls")
