@@ -2,9 +2,16 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import argparse
+import re
 
 root=Path(__file__).resolve().parents[1]
 base=root/'client/cavebot_1.4'
+version=re.search(r'^VERSION\s*=\s*"(\d+\.\d+\.\d+)"', (base/'main.lua').read_text(), re.M)[1]
+bundle=f'{version}_TibiaBot_Clients.zip'
+
+def profile_name(slot, role):
+    return f'{version}_{role}_{slot:02}'
+
 roles={'Paladin':1,'Knight':2,'Druid':3,'Sorcerer':4,'Monk':5,'Rookstayer':6}
 order=['Paladin','Rookstayer','Knight','Druid','Sorcerer']
 
@@ -29,7 +36,7 @@ def build(out, classes, first=1, profiles=None):
         z.write(root/'BACKPACKS.md','BACKPACKS.md')
         z.write(root/'DEPOT.md','DEPOT.md')
         for slot,role in enumerate(classes,first):
-            folder=f'TB{slot:02}_{role}'
+            folder=profile_name(slot,role)
             items=files.copy()
             for name,raw in (profiles or {}).items():
                 if role=='Rookstayer' and '/Rook_' not in name:continue
@@ -44,10 +51,22 @@ def build(out, classes, first=1, profiles=None):
                     data=data.replace(b'UI.Label("Profile slot "..slot)',f'UI.Label("{folder}")'.encode())
                 z.writestr(folder+'/'+name,data)
 
+def split_profiles(out):
+    """Create flat ZIPs for Windows Extract All into the default named folder."""
+    with ZipFile(out) as archive:
+        folders=sorted({name.split('/',1)[0] for name in archive.namelist() if '/' in name})
+        for folder in folders:
+            with ZipFile(Path(out).with_name(folder+'.zip'),'w',ZIP_DEFLATED) as single:
+                for name in archive.namelist():
+                    if name.startswith(folder+'/'):
+                        single.writestr(name.split('/',1)[1],archive.read(name))
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--first',type=int,default=1)
     parser.add_argument('--classes',nargs='+',choices=list(roles),default=order)
-    parser.add_argument('--out',default='TibiaBot_Clients.zip')
+    parser.add_argument('--out',default=bundle)
+    parser.add_argument('--individual',action='store_true')
     args=parser.parse_args()
     build(args.out,args.classes,args.first)
+    if args.individual: split_profiles(args.out)

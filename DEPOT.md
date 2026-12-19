@@ -2,7 +2,7 @@
 
 ## Install
 
-For a 1.7.2 update, close Origins and merge the three Lua files and classes folder in the patch into each existing profile. Keep other class modules and storage intact. For a fresh individual profile, extract its ZIP into a folder named after the profile directly under bot. Check that main.lua and cavebot.lua are directly inside the selected folder. The complete multi-client archive contains five separate TB folders. Copy only the folders you use into bot. Ignore the Markdown guides when installing.
+For a 1.7.2 update, close Origins and merge the three Lua files and classes folder in the patch into each existing profile. Keep other class modules and storage intact. For a fresh individual profile, extract its ZIP into a folder named after the profile directly under bot. Check that main.lua and cavebot.lua are directly inside the selected folder. The complete multi-client archive contains five separate versioned profile folders. Copy only the folders you use into bot. Ignore the Markdown guides when installing.
 
 **Main** now has **Show all controls**. If you only need the menu fix on 1.7.2, replace cavebot.lua alone and reload the profile.
 
