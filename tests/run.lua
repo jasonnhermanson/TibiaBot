@@ -41,7 +41,7 @@ UI.createWidget=function()return panel end
 Config={setup=function()return {}end}
 local calls,attacks=0,0
 TargetBot.Looting={setup=function()end,process=function()return false end,getStatus=function()return "" end}
-TargetBot.Creature={getConfigs=function(m)return m.valid and {1} or {} end,
+TargetBot.Creature={caption=function(n)return n end,getConfigs=function(m)return m.valid and {1} or {} end,
  calculateParams=function(m)return {priority=3,creature=m,config={name="rat"},danger=1} end,
  attack=function(params)assert(params.creature.valid)attacks=attacks+1 end}
 TargetBot.walk=function()end

@@ -1,0 +1,30 @@
+{
+  "targeting": [
+    {
+      "useRuneAttack": false,
+      "useGroupAttack": false,
+      "lure": false,
+      "lureCavebot": false,
+      "lureCount": 1,
+      "useGroupAttackRune": false,
+      "name": "*",
+      "keepDistanceRange": 1,
+      "dontLoot": true,
+      "danger": 1,
+      "maxDistance": 1,
+      "priority": 1,
+      "useSpellAttack": false,
+      "keepDistance": false,
+      "avoidAttacks": false,
+      "chase": false,
+      "strictRange": true
+    }
+  ],
+  "looting": {
+    "maxDanger": 10,
+    "minCapacity": 0,
+    "items": [],
+    "everyItem": false,
+    "containers": []
+  }
+}

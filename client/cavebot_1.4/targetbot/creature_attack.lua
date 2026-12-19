@@ -64,7 +64,9 @@ TargetBot.Creature.attack = function(params, targets, isLooting) -- params {conf
 end
 
 TargetBot.Creature.walk = function(creature, config, targets)
+  if not (config.chase or config.keepDistance or config.avoidAttacks or config.lure or config.lureCavebot) then return end
   local cpos = creature:getPosition()
+  if not cpos then return end
   local pos = player:getPosition()
 
   local isTrapped = true
@@ -93,6 +95,7 @@ TargetBot.Creature.walk = function(creature, config, targets)
   end
 
   local currentDistance = findPath(pos, cpos, 10, {ignoreCreatures=true, ignoreNonPathable=true, ignoreCost=true})
+  if not currentDistance then return end
   if config.chase and (creature:getHealthPercent() < 30 or not config.keepDistance) then
     if #currentDistance > 1 then
       return TargetBot.walkTo(cpos, 10, {ignoreNonPathable=true, precision=1})

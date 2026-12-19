@@ -59,7 +59,7 @@ targetbotMacro = macro(100, function()
           highestPriorityParams = params
         end
         if ui.editor.debug:isOn() then
-          creature:setText(params.config.name .. "\n" .. params.priority)
+          creature:setText(TargetBot.Creature.caption(params.config.name) .. "\n" .. params.priority)
         end
       end
     end
@@ -75,7 +75,7 @@ targetbotMacro = macro(100, function()
   ui.danger.right:setText(dangerLevel)
   if highestPriorityParams and not isInPz() then
     ui.target.right:setText(highestPriorityParams.creature:getName())
-    ui.config.right:setText(highestPriorityParams.config.name)
+    ui.config.right:setText(TargetBot.Creature.caption(highestPriorityParams.config.name))
     TargetBot.Creature.attack(highestPriorityParams, targets, looting)
     if lootingStatus:len() > 0 then
       TargetBot.setStatus("Attack & " .. lootingStatus)
@@ -107,15 +107,16 @@ end)
 
 -- config, its callback is called immediately, data can be nil
 config = Config.setup("targetbot_configs", configWidget, "json", function(name, enabled, data)
-  if not data then
-    ui.status.right:setText("Off")
+  if not TargetBot.Creature.validList(data) then
+    TargetBot.Creature.resetConfigs()
+    ui.status.right:setText(data and "Check list" or "Off")
     return targetbotMacro.setOff()
   end
   TargetBot.Creature.resetConfigs()
   for _, value in ipairs(data["targeting"] or {}) do
     TargetBot.Creature.addConfig(value)
   end
-  TargetBot.Looting.update(data["looting"] or {})
+  TargetBot.Looting.update(type(data.looting)=="table" and data.looting or {})
 
   -- add configs
   if enabled then
@@ -141,7 +142,7 @@ ui.editor.buttons.edit.onClick = function()
   local entry = ui.list:getFocusedChild()
   if not entry then return end
   TargetBot.Creature.edit(entry.value, function(newConfig)
-    entry:setText(newConfig.name)
+    entry:setText(TargetBot.Creature.caption(newConfig.name))
     entry.value = newConfig
     TargetBot.Creature.resetConfigsCache()
     TargetBot.save()

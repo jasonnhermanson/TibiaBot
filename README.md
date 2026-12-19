@@ -38,3 +38,11 @@ lua tests/desktop.lua
 ```
 
 The client is based on the supplied OTClient CaveBot 1.3 distribution. Original attribution is retained in cavebot.lua. Keep personal profiles, storage and credentials local. No license grant is implied for third-party code.
+
+## Target profiles • 1.4.1
+
+In Target, choose **All_5** for general ranged hunts. All_6 expands the path limit to six steps. Adjacent uses one step. Catacombs_All, Shapers_All, Servants_All and Vampires_All give selected names priority and use the same five-step fallback for other monsters. They disable chasing, luring, movement skills and looting. Keep client chase mode off as well.
+
+The wildcard matches living monsters classified by the client. This can include summons or passive creatures. Players and NPCs are filtered before name lookup. Normal path, floor, protection zone and distance checks still apply. Use an explicit list for selective fights.
+
+Names are comma-separated and case insensitive. Only * (any sequence) and ? (zero or one byte) are special. Exact names use a lookup table. Matching no longer executes raw regex. The cache holds up to 512 names. Each profile accepts up to 256 groups, 256 KiB of names and 128 wildcard tokens of at most 96 bytes each. Split oversized profiles. Edit groups above 4096 bytes outside the in-game editor. Run `lua tests/targets.lua` to exercise the matcher.

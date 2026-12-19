@@ -9,6 +9,7 @@ TargetBot.Creature.calculatePriority = function(creature, config, path)
 
   -- check if distance is fine, if not then attack only if already attacked
   if #path > config.maxDistance then
+    if config.strictRange then return 0 end
     return priority
   end
 

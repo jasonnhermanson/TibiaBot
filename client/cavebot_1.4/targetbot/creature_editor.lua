@@ -1,6 +1,10 @@
 TargetBot.Creature.edit = function(config, callback) -- callback = function(newConfig)
   config = config or {}
 
+  if type(config.name)=="string" and #config.name>4096 then
+    print("Large target group: edit the JSON file outside the client.")
+    return
+  end
   local editor = UI.createWindow('TargetBotCreatureEditorWindow')
   local values = {} -- (key, function returning value of key)
 
@@ -63,12 +67,14 @@ TargetBot.Creature.edit = function(config, callback) -- callback = function(newC
     end
     if newConfig.name:len() < 1 then return end
 
-    newConfig.regex = ""
-    for part in string.gmatch(newConfig.name, "[^,]+") do
-      if newConfig.regex:len() > 0 then
-        newConfig.regex = newConfig.regex .. "|"
-      end
-      newConfig.regex = newConfig.regex .. "^" .. part:trim():lower():gsub("%*", ".*"):gsub("%?", ".?") .. "$"
+    local proposed={}
+    for _,entry in ipairs(TargetBot.targetList:getChildren()) do
+      if entry.value~=config then proposed[#proposed+1]=entry.value end
+    end
+    proposed[#proposed+1]=newConfig
+    if not TargetBot.Creature.validList({targeting=proposed}) then
+      print("Target list too large or invalid. Split it into profiles or use *.")
+      return
     end
 
     editor:destroy()
@@ -93,6 +99,7 @@ TargetBot.Creature.edit = function(config, callback) -- callback = function(newC
   addScrollBar("groupRuneAttackRadius", "Radius of group rune attack", 1, 7, 1)
   addScrollBar("groupRuneAttackDelay", "Group rune attack delay", 200, 60000, 5000)
 
+  addCheckBox("strictRange", "Strict range", false)
   addCheckBox("chase", "Chase", true)
   addCheckBox("keepDistance", "Keep Distance", false)
   addCheckBox("dontLoot", "Don't loot", false)
