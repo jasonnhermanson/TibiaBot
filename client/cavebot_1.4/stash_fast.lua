@@ -6,6 +6,7 @@ do
   local chestID=28750
   local minGap,timeout=150,750 -- milliseconds
   local job
+  function StashBusy172() return job~=nil end
   local label=UI.Label("Ready")
   local function stop(msg)
     job=nil
@@ -24,6 +25,7 @@ do
   end
   local function eligible(it)
     local id=it:getId()
+    if Bags172 and Bags172.protected(id) then return false end
     if keep[id] then return false end
     for _,set in pairs(storage.rpSets or {}) do
       if type(set)=="table" and tonumber(set.ammo)==id then return false end
@@ -62,6 +64,7 @@ do
     return p
   end
   local function bag(c)
+    if c.lootContainer then return false end
     local name=c:getName():lower()
     for _,word in ipairs({"quiver","depot","locker","inbox","corpse","dead ","stash","store "}) do
       if name:find(word,1,true) then return false end
@@ -72,6 +75,8 @@ do
   end
   local function start()
     if job then return stop("Stopped") end
+    if Bags172 and Bags172.busy() then return stop("Sorting active") end
+    if storage.bags172 and not Bags172 then return stop("Check organizer") end
     local id=chestID
     local dest,msg=destination(id)
     if not dest then return stop(msg) end

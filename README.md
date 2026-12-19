@@ -1,4 +1,6 @@
-# TibiaBot • 1.7.1 Supplies preview
+# TibiaBot • 1.7.2 Backpacks preview
+
+[Backpack organization and protection](BACKPACKS.md)
 
 [Supply alerts](SUPPLIES.md)
 
@@ -52,6 +54,7 @@ lua tests/paladin.lua
 lua tests/knight.lua
 lua tests/inventory.lua
 lua tests/supplies.lua
+lua tests/organizer.lua
 lua tests/rotation.lua
 lua tests/test.lua
 lua tests/stash.lua

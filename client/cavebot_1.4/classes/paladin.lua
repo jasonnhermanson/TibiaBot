@@ -267,6 +267,7 @@ local reserveUntil=0
 local combat=UI.Label("Damage idle")
 local function info(t) combat:setText(t) end
 manager=macro(250,"Gear + Ammo",function()
+  if Bags172 and Bags172.busy() then return end
   if Combat15 and not Combat15.paladin() then return end
   if HuntPaused then clearCandidate() return note:setText("Hunt paused") end
   note:setText("")

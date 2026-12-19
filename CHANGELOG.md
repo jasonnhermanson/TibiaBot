@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.2 preview
+
+- Added per-profile backpack destinations, item protection, a move preview and verified transfers. Stash All now checks protected IDs before queuing and moving items.
+
 ## 1.7.1 preview
 
 - Added per-profile thresholds for item counts, active ammunition and free capacity. Optional hunt pause waits for three critical scans and a clear screen.
