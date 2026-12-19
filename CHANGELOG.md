@@ -1,0 +1,19 @@
+# Changelog
+
+## 1.5.0 preview
+
+- Added Combat tab and independent saved rotation lists for Paladin, Knight, Druid and Sorcerer. A custom rotation replaces the built-in offensive spell and rune choices while enabled.
+- Coordinated Paladin, TargetBot, ammo and support spell attempts. Added a switchable HP spike guard and session totals from supported English outgoing hit messages.
+- Kept the cavebot_1.4 installation directory so existing local storage and profiles remain in place. No storage migration required.
+
+## 1.4.2
+- Added generator and searchable offline hunt directory for 28 regional presets.
+
+## 1.4.1
+- Indexed exact targets, bounded wildcard parsing and caching, and added stationary profiles.
+
+## 1.4.0
+- Added shared hunt controls, maintained six-tile crowd scanning and introduced an optional read-only Lua desktop monitor.
+
+## 1.3
+- Imported the user's existing OTClient profile as the starting point.

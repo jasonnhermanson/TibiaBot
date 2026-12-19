@@ -15,6 +15,7 @@ TargetBot.Creature.attack = function(params, targets, isLooting) -- params {conf
   end
 
   -- attacks
+  if Combat15 and (Combat15.isCustom() or Combat15.reason()) then return end
   local mana = player:getMana()
   if config.useGroupAttack and config.groupAttackSpell:len() > 1 and mana > config.minManaGroup then
     local creatures = g_map.getSpectatorsInRange(player:getPosition(), false, config.groupAttackRadius, config.groupAttackRadius)

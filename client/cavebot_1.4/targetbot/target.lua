@@ -229,6 +229,7 @@ TargetBot.saySpell = function(text, delay)
   end
   if lastSpell + delay < now then
     say(text)
+    if Combat15 then Combat15.heal() end
     lastSpell = now
     return true
   end
@@ -236,10 +237,12 @@ TargetBot.saySpell = function(text, delay)
 end
 
 TargetBot.sayAttackSpell = function(text, delay)
+  if Combat15 and (Combat15.isCustom() or Combat15.reason()) then return false end
   if type(text) ~= 'string' or text:len() < 1 then return end
   if not delay then delay = 2000 end
   if lastAttackSpell + delay < now then
     say(text)
+    if Combat15 then Combat15.sent(delay) end
     lastAttackSpell = now
     return true
   end
@@ -269,6 +272,7 @@ end
 
 TargetBot.useAttackItem = function(item, subType, target, delay)
   if not delay then delay = 2000 end
+  if Combat15 and (Combat15.isCustom() or Combat15.reason()) then return false end
   if lastRuneAttack + delay < now then
     local thing = g_things.getThingType(item)
     if not thing or not thing:isFluidContainer() then
@@ -282,6 +286,8 @@ TargetBot.useAttackItem = function(item, subType, target, delay)
       g_game.useInventoryItemWith(item, target, subType) -- hotkey
     end
     lastRuneAttack = now
+    if Combat15 then Combat15.sent(delay) end
+    return true
   end
 end
 

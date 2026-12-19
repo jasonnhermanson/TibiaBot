@@ -1,5 +1,5 @@
 -- main tab
-VERSION = "1.4"
+VERSION = "1.5.0"
 setDefaultTab("Main")
 
 UI.Label("Config version: " .. VERSION)
@@ -273,6 +273,7 @@ local reserveUntil=0
 local combat=UI.Label("Damage idle")
 local function info(t) combat:setText(t) end
 manager=macro(250,"Gear + Ammo",function()
+  if Combat15 and not Combat15.paladin() then return end
   note:setText("")
   local held=getLeft()
   if held and not requested then
@@ -342,6 +343,12 @@ manager=macro(250,"Gear + Ammo",function()
     if hp<80 then note:setText("Waiting: HP <80%") return end
     if manapercent()<30 then note:setText("Waiting: MP <30%") return end
     if now>=nextAmmo then
+      if Combat15 then
+        Combat15.reserve(now+400)
+        local hold=Combat15.reason(true)
+        if hold then return note:setText(hold) end
+        Combat15.sent(2100)
+      end
       misses=math.min(3,misses+1)
       nextAmmo=now+(misses>=3 and 20000 or 10000)
       nextHit=now+2100
@@ -350,7 +357,11 @@ manager=macro(250,"Gear + Ammo",function()
     end
     local wait=nextAmmo-now
     note:setText("Ammo retry "..math.ceil(wait/1000).."s")
-    if wait<=2100 then reserveUntil=nextAmmo+300 return end
+    if wait<=2100 then
+      reserveUntil=nextAmmo+300
+      if Combat15 then Combat15.reserve(reserveUntil) end
+      return
+    end
   else
     misses=0
     note:setText("Ammo ready")
@@ -433,20 +444,39 @@ local function field(k)
   db[k].used=storage.rpClock
   return db[k]
 end
--- Accept outgoing English hit messages only, never incoming damage or healing.
+-- All outgoing hits, regardless of attack source. Session only, bounded by species.
+local totals,order={},{}
+local meter=UI.Label(logs and "Hits: waiting" or "Hit log unavailable")
+UI.Button("Reset hit totals",function()
+  totals,order={},{}
+  meter:setText("Hits: reset")
+end)
 if logs then
   onTextMessage(function(_,text)
-    if not window or now-window.start>=2000 or type(text)~="string" then return end
+    if type(text)~="string" then return end
     local t=text:lower():gsub(",","")
-    local n,h=t:match("^(.+) loses (%d+) hitpoints? due to your attack")
-    if not n then n,h=t:match("^(.+) loses (%d+) hit points? due to your attack") end
-    if not n then
-      h,n=t:match("^you deal (%d+) damage to (.-)%.?$")
+    local n,h=t:match("^(.+) loses (%d+) hit%s*points? due to your attack")
+    if not n then h,n=t:match("^you deal (%d+) damage to (.-)%.?$") end
+    if not n or not tonumber(h) then return end
+    n=clean(n)
+    if not totals[n] then
+      if #order>=256 then totals[table.remove(order,1)]=nil end
+      order[#order+1]=n
+      totals[n]={hits=0,total=0}
     end
-    if n and window.names[clean(n)] and tonumber(h) then
+    local x=totals[n]
+    x.hits=x.hits+1
+    x.total=x.total+tonumber(h)
+    if window and now-window.start<2000 and window.names[n] then
       window.sum=window.sum+tonumber(h)
       window.lines=window.lines+1
     end
+  end)
+  macro(500,function()
+    local m=g_game.getAttackingCreature()
+    if not m or not m:isMonster() then return end
+    local x=totals[species(m)]
+    meter:setText(x and (x.total.." / "..x.hits.." hits") or "Hits: waiting")
   end)
 end
 local function finish()
@@ -534,6 +564,11 @@ end
 damage=macro(200,"Auto Damage",function()
   if HuntPaused then return end
   finish()
+  if Combat15 then
+    if not Combat15.paladin() or Combat15.isCustom() then return info("Combat tab") end
+    local hold=Combat15.reason()
+    if hold then return info(hold) end
+  end
   local weapon=getLeft()
   if not weapon then return info("No weapon") end
   local boss=sets["2"] and weapon:getId()==sets["2"].weapon
@@ -600,6 +635,7 @@ damage=macro(200,"Auto Damage",function()
   nextHit=now+2100
   if adaptive then tag=decision.." " end
   info(tag..(words=="exori san" and "Holy" or words=="exevo mas san" and "Caldera" or words=="exori gran con" and "Strong" or "Spear"))
+  if Combat15 then Combat15.sent(2100) end
   say(words)
 end)
 

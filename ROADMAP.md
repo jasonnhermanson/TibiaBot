@@ -1,0 +1,35 @@
+# TibiaBot roadmap
+
+The version numbers below are development milestones. A passing simulation is separate from a live client check. Keep the 1.3 engine as the compatibility base and ship changes incrementally.
+
+| Version | Milestone | Status |
+|---|---|---|
+| 1.3 | Supplied CaveBot, TargetBot, editor, HP and Tools | Baseline |
+| 1.4.0 | Hunt controls, crowded targeting, optional telemetry | Implemented |
+| 1.4.1 | Indexed matching, bounded cache, wildcard profiles | Implemented |
+| 1.4.2 | Regional presets and searchable directory | Implemented |
+| 1.5.0 | Combat scheduling, spike guard, custom rotations and hit totals | Preview, simulated |
+| 1.5.x | Combat tuning and live validation | Next |
+| 1.6 | Navigation and recording | Planned |
+| 1.7 | Inventory and supplies | Planned |
+| 1.8 | Bestiary, tasks and collection goals | Planned |
+| 1.9 | Session analytics | Planned |
+| 2.0 | Multi-client desktop application | Read-only prototype |
+
+## 1.5 • Combat
+
+- [x] Keep learned bow / crossbow and ammo presets, Smart Damage and AoE Only.
+- [x] Four named rotation slots, exact boss rules and shared offensive cooldown.
+- [x] Switchable HP spike guard, healing priority, ammo reservation and per-species hit totals.
+- [ ] Test the live Origins log format and spell delays. Separate attack sources only where the client supplies reliable attribution.
+- [ ] Validate custom rotation costs, shapes and cooldowns on each vocation.
+- [ ] Evaluate elemental estimates and automatic boss equipment changes with live data.
+- [ ] Keep automated Sharpshooter off until healing lockout can be handled reliably.
+
+## Later milestones
+
+- **1.6** Detect stalls, bound retries, recover at nearby same-floor waypoints, and add visual editing, stair, rope and shovel support.
+- **1.7** Add resupply, depot and capacity management, protected gear, NPC sales and return routes. Preview any destructive exchange or forge operation first.
+- **1.8** Track Bestiary, Bossiary, tasks, outfits and events. Filter completed hunts and recommend next areas.
+- **1.9** Measure XP, loot, damage, costs and profit per hour. Save session comparisons and reports.
+- **2.0** Extend the Lua desktop monitor with supported client adapters, multiple profiles, maps, notifications, pause controls and packaging.

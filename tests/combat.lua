@@ -3,7 +3,7 @@ function onTextMessage(f) receive=f end
 SlotLeft=6
 now=0 storage={} local buttons={} local active=false
 UI={Label=function()return {setText=function(_,s)if not s:find("Ammo") and s~="" then msg=s end end}end,Button=function(k,f)buttons[k]=f end,Separator=function()end}
-function macro(t,n,f) if n=='Auto Damage' then attack=f end if t==250 then tick=f end return {isOn=function()if n=='Smart Damage' then return auto end if n=='AoE Only' then return area end if n=='Boss Holy DD' then return enabled end return active end} end
+function macro(t,n,f) if t==500 then meterTick=n end if n=="Auto Damage" then attack=f end if t==250 then tick=f end return {isOn=function()if n=='Smart Damage' then return auto end if n=='AoE Only' then return area end if n=='Boss Holy DD' then return enabled end return active end} end
 function item(i,n)return {getId=function()return i end,getCount=function()return n or 1 end}end
 function bag(id,name)return {items={},getContainerItem=function()return item(id)end,getName=function()return name end,getItems=function(s)return s.items end,getItemsCount=function(s)return #s.items end,getCapacity=function()return 20 end,getSlotPosition=function(s)return s end}end
 q=bag(1,"Quiver") p=bag(2,"Backpack")
@@ -117,3 +117,11 @@ for i=1,9 do local word=step(nil) assert(word=='exori gran con' or word=='exori 
 name='Soul Scourge'
 assert(step(nil)=='exevo mas san')
 print("pass")
+buttons["Reset hit totals"]()
+receive(0,"A Soul Scourge loses 1,200 hit points due to your attack.")
+receive(0,"You lose 600 hitpoints due to an attack by a soul scourge.")
+receive(0,"You deal 52 damage to a soul scourge.")
+receive(0,"A demon loses 12 hitpoints due to your attack.")
+meterTick()
+assert(msg=="1252 / 2 hits",msg)
+print("PASS: species totals")

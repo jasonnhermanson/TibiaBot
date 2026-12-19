@@ -1,0 +1,59 @@
+dofile('tests/run.lua')
+now=10000
+HuntPaused=false
+storage={}
+local buttons,edit,enabled,cast,output={},nil,false,nil,{}
+UI.Button=function(name,cb)buttons[name]=cb end
+UI.MultilineEditorWindow=function(_,_,cb)edit=cb end
+function macro(_,n,f)
+  if f then cast=f end
+  return {isOn=function()return enabled end}
+end
+function say(word) output[#output+1]=word end
+local function entity(id,name,player)
+  return {getName=function()return name end,getPosition=function()return {x=1,y=1,z=7}end,
+    getId=function()return id end,isMonster=function()return not player end,
+    isPlayer=function()return player end,getHealthPercent=function()return 100 end}
+end
+local me=entity(1,'user',true)
+function me:getMaxMana()return 1000 end
+local mana=1000
+function me:getMana()return mana end
+local boss=entity(2,'Lloyd')
+local a,b=entity(3,'iron servant'),entity(4,'golden servant')
+local spectators={me,a,b,boss}
+local target=boss
+function getSpectators()return spectators end
+g_game.getLocalPlayer=function()return me end
+g_game.getAttackingCreature=function()return target end
+g_game.getProtocolVersion=function()return 1200 end
+dofile("client/cavebot_1.4/combat.lua")
+local C=Combat15
+assert(not C.parse("invalid"))
+assert(not C.parse("exori|0|1|3|2|*"))
+assert(not C.parse("say('hi')|0|2000|3|2|*"))
+buttons["Paladin example"]()
+enabled=true
+cast() assert(output[1]=="exori gran con")
+assert(not TargetBot.sayAttackSpell("exori con"))
+assert(TargetBot.saySpell("exura") and output[2]=="exura")
+now=12100 cast() assert(output[3]=="exori con")
+target=a now=14200 cast() assert(output[4]=="exevo mas san")
+now=19000 spectators[5]=entity(5,"other",true)
+cast() assert(output[5]=="exori gran con")
+now=22000 C.sample(100) now=22600 C.sample(87)
+cast() assert(#output==5 and C.reason()=="HP spike")
+buttons["Spike guard on/off"]() assert(not C.reason())
+C.reserve(now+500) cast() assert(#output==5 and not C.reason(true))
+now=23500 enabled=false
+assert(TargetBot.sayAttackSpell("exori con"))
+enabled=true cast() assert(#output==6)
+now=26000 assert(TargetBot.saySpell("exura")) cast() assert(#output==7)
+now=27000 mana=310 cast() assert(#output==7)
+enabled=false buttons["Next vocation"]() buttons["Edit rotation"]()
+edit("exori|115|4000|1|1|*")
+assert(storage.combat15.rules.Knight and storage.combat15.rules.Paladin)
+edit('garbage') assert(storage.combat15.rules.Knight=="exori|115|4000|1|1|*")
+mana=1000 spectators[5]=nil enabled=true cast() assert(output[8]=="exori")
+now=32000 HuntPaused=true cast() assert(#output==8)
+print("PASS: rotation, heal interlock, HP spike, player proximity, role isolation, ammo, pause")

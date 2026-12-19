@@ -1,4 +1,6 @@
-# TibiaBot • 1.4 preview
+# TibiaBot • 1.5.0 combat preview
+
+[Combat setup](COMBAT.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 An incremental Lua upgrade of CaveBot 1.3 for compatible OTClient bot loaders. The original Cave and Target engines, recorder, configuration editors, HP and Tools modules stay in the client. A separate LÖVE desktop app displays multiple clients. The desktop app is read-only. It cannot run hunts without the client modules.
 
@@ -32,6 +34,7 @@ Run from the repository root using Lua 5.1+ or texlua.
 ```sh
 lua tests/run.lua
 lua tests/combat.lua
+lua tests/rotation.lua
 lua tests/test.lua
 lua tests/stash.lua
 lua tests/desktop.lua
