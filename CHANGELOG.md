@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 preview
+
+- Added [session analytics](ANALYTICS.md) with active time, XP, kills, damage, supply and loot pricing, corrections and per-character comparisons. Retains the last 20 reports. Live Origins checks pending.
+
 ## 1.8.6 preview
 
 - Combined 1.8.0 through 1.8.6 in [Collections](COLLECTIONS.md).

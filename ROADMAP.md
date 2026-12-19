@@ -33,7 +33,7 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.8.5 | Bossiary goals and cooldown estimates | Preview, simulated |
 | 1.8.6 | Hunting spot recommendations | Preview, simulated |
 | 1.8.7 | Double Bestiary and event management | Deferred |
-| 1.9 | Session analytics | Next |
+| 1.9.0 | [Session analytics](ANALYTICS.md) | Preview, simulated |
 | 2.0 | Multi-client desktop application | Read-only prototype |
 
 ## 1.5 • Combat
@@ -53,5 +53,5 @@ Dedicated Druid and Sorcerer modules are deferred until after inventory and supp
 - **1.6** Implemented bounded retries, nearest-point selection and tool recording. Visual map editing and live transition testing remain open.
 - **1.7** Add resupply, depot and capacity management, protected gear, NPC sales and return routes. Preview any destructive exchange or forge operation first.
 - **1.8** [Collections](COLLECTIONS.md) combines milestones 1.8.0 through 1.8.6. Verify live loot messages and tracker labels before relying on estimates.
-- **1.9** Measure XP, loot, damage, costs and profit per hour. Save session comparisons and reports.
+- **1.9** Implemented character history, XP, loot, damage, supply expenses, estimated profit and hunt comparisons. Verify the Origins log format and inventory coverage in game.
 - **2.0** Extend the Lua desktop monitor with supported client adapters, multiple profiles, maps, notifications, pause controls and packaging.

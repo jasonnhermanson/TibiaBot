@@ -1,4 +1,6 @@
-# TibiaBot • 1.8.6 Collections preview
+# TibiaBot • 1.9.0 Session analytics preview
+
+[Session setup, pricing and comparisons](ANALYTICS.md)
 
 [Bestiary, tasks, outfit materials, bosses and hunt suggestions](COLLECTIONS.md)
 
@@ -68,6 +70,7 @@ lua tests/organizer.lua
 lua tests/deposits.lua
 lua tests/trade.lua
 lua tests/collections.lua
+lua tests/session.lua
 lua tests/exchange.lua
 lua tests/rotation.lua
 lua tests/test.lua
