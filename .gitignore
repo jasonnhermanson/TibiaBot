@@ -1,0 +1,12 @@
+**/storage/
+**/storage.json
+**/profile_*.json
+**/targetbot_configs/*
+!**/targetbot_configs/Sample.json
+**/cavebot_configs/*
+!**/cavebot_configs/Sample.cfg
+*.zip
+*.love
+*.status
+*.log
+.DS_Store
