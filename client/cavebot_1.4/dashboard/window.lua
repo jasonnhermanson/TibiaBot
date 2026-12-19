@@ -102,6 +102,8 @@ local function build()
   items={}
   local sections,selected=DashboardSections191()
   role=selected
+  hints[2]=selected=="Rookstayer" and "Edit spell words here, then enable. Always repeats healing even at full HP."
+    or "Use one rotation at a time. More controls are on Next."
   local function section(k)
     local list=sections[k]
     if not list then return end

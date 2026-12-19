@@ -1,4 +1,6 @@
-# TibiaBot • 1.9.2 Floating dashboard preview
+# TibiaBot • 1.9.3 Rookstayer autocasting preview
+
+[Set up healing and Fire Wave](DASHBOARD.md#rookstayer-autocasting)
 
 [Dashboard setup and Origins compatibility check](DASHBOARD.md)
 
@@ -73,6 +75,7 @@ lua tests/deposits.lua
 lua tests/trade.lua
 lua tests/collections.lua
 lua tests/dashboard.lua
+lua tests/rookwave.lua
 lua tests/session.lua
 lua tests/exchange.lua
 lua tests/rotation.lua

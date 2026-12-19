@@ -96,10 +96,10 @@ local hp=100
 function hppercent()return hp end
 enabled=false
 now=50000
-entries[1](nil,"test heal")
-entries[2](nil,"test strike")
-buttons["Toggle Heal"]()
-buttons["Toggle Attack"]()
+buttons["Edit heal spell"]() edit("test heal")
+buttons["Edit basic attack"]() edit("test strike")
+buttons["Auto heal"]()
+buttons["Auto attack"]()
 R.cast() assert(output[#output]=="test strike")
 hp=60 HuntPaused=true now=50400 R.cast() assert(output[#output]=="test heal")
 local n=#output
@@ -108,7 +108,7 @@ HuntPaused=false
 buttons["Edit Rook rotation"]()
 edit("test high, 8100\ntest low|5|2100|1|0|*")
 R.cast() assert(#output==n)
-buttons["Toggle Attack"]()
+buttons["Auto attack"]()
 R.cast() assert(output[#output]=="test high")
 now=57200 R.cast() assert(output[#output]=="test low")
 now=60000 mana=203 R.cast() assert(#output==n+2)

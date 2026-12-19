@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.3 preview
+
+- Added Rookstayer spell editors and interval buttons on Combat, optional continuous healing, and repeat Fire Wave with confirmed facing. Kept existing spell settings and rotations.
+
 ## 1.9.2 preview
 
 - Moved Open Dashboard, Combat controls and their status lines from Cave to Main. Added tab checks and Rookstayer coverage.
