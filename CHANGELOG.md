@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.1 preview
+
+- Added a native [floating dashboard](DASHBOARD.md) with nine sections, paging, two sizes, compact sidebar and a client capability check. The original sidebar remains available. Live Origins rendering is unverified.
+
 ## 1.9.0 preview
 
 - Added [session analytics](ANALYTICS.md) with active time, XP, kills, damage, supply and loot pricing, corrections and per-character comparisons. Retains the last 20 reports. Live Origins checks pending.

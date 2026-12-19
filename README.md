@@ -1,4 +1,6 @@
-# TibiaBot • 1.9.0 Session analytics preview
+# TibiaBot • 1.9.1 Floating dashboard preview
+
+[Dashboard setup and Origins compatibility check](DASHBOARD.md)
 
 [Session setup, pricing and comparisons](ANALYTICS.md)
 
@@ -70,6 +72,7 @@ lua tests/organizer.lua
 lua tests/deposits.lua
 lua tests/trade.lua
 lua tests/collections.lua
+lua tests/dashboard.lua
 lua tests/session.lua
 lua tests/exchange.lua
 lua tests/rotation.lua

@@ -1,0 +1,108 @@
+HuntNav191 < Button
+  height: 30
+  margin-bottom: 4
+
+HuntCell191 < Button
+  height: 34
+  margin-bottom: 4
+
+HuntDashboard191 < MainWindow
+  text: TibiaBot 1.9.1
+  width: 730
+  height: 504
+
+  Label
+    id: headline
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 22
+    color: #87e7d9
+    text-align: left
+
+  Panel
+    id: rail
+    anchors.left: parent.left
+    anchors.top: headline.bottom
+    margin-top: 8
+    width: 132
+    anchors.bottom: foot.top
+    layout:
+      type: verticalBox
+
+  Panel
+    id: body
+    anchors.left: rail.right
+    margin-left: 12
+    anchors.right: parent.right
+    anchors.top: rail.top
+    anchors.bottom: foot.top
+
+    Panel
+      id: colA
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      margin-right: 4
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      layout:
+        type: verticalBox
+
+    Panel
+      id: colB
+      anchors.left: parent.horizontalCenter
+      margin-left: 4
+      anchors.right: parent.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      layout:
+        type: verticalBox
+
+  Label
+    id: foot
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: prevPage.top
+    margin-bottom: 6
+    height: 22
+    color: #ffdc95
+    text-align: left
+
+  Button
+    id: prevPage
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    width: 74
+    text: Back
+
+  Button
+    id: nextPage
+    anchors.left: prev.right
+    anchors.bottom: parent.bottom
+    margin-left: 6
+    width: 74
+    text: Next
+
+  Button
+    id: sizing
+    anchors.left: prev.right
+    anchors.bottom: parent.bottom
+    margin-left: 12
+    width: 85
+    text: Resize
+
+  Button
+    id: stopHunt
+    anchors.right: dismiss.left
+    anchors.bottom: parent.bottom
+    margin-right: 8
+    width: 112
+    text: Pause hunt
+    color: #ff9696
+
+  Button
+    id: dismiss
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    width: 78
+    text: Close

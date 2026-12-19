@@ -4,6 +4,7 @@ local status=UI.Label("Supplies off")
 local finish=HuntSection and HuntSection("Supplies") or function()end
 local S={}
 Supply17=S
+function S.dashboardStatus()return status:getText()end
 local cfg=storage.supplies171 or {}
 storage.supplies171=cfg
 local mode=UI.Label("Alerts only")

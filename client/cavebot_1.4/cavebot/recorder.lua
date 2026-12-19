@@ -214,11 +214,13 @@ end
 function R.panel()
   notice=UI.Label("Navigation 1.6")
   local mode=UI.Label("")
+  if DashboardRows191 then DashboardRows191("Recorder",{notice,mode}) end
   local function refresh()mode:setText(settings.auto and "Auto tools ON" or "Manual tools")end
   refresh()
-  UI.Button("Auto tools on/off",function()
+  R.toggleTools=function()
     settings.auto=not settings.auto candidate=nil tried=nil refresh()
-  end)
+  end
+  UI.Button("Auto tools on/off",R.toggleTools)
   UI.Button("Nearest waypoint",R.nearest)
   local function field(name,k)
     UI.Label(name)

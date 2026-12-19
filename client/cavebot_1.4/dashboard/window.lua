@@ -1,0 +1,318 @@
+-- Use the same floating-window path as the native TargetBot editor.
+-- The sidebar owns the widgets and remains usable even if no window can be built.
+local cfg=storage.dashboard191 or {}
+storage.dashboard191=cfg
+local window,style,nav,cells,items,tooltips
+local page,tab,rows=1,1,8
+local role,message,stage,active
+local titles={"Overview","Combat","Equipment","Targeting","Navigation","Inventory","Collections","Analytics","Settings"}
+local hints={
+  "Start both uses the selected Cave and Target profiles. Pause leaves HP and Tools alone.",
+  "Use one rotation at a time. Edit healing in HP. More controls are on Next.",
+  "Check weapon and ammo IDs in Inventory before learning a set.",
+  "Select a profile or highlight a rule in Target before editing it.",
+  "Recording appends to the selected route. Edit waypoints and tool IDs in Cave.",
+  "Open your bags first. Use previews before moving or selling items.",
+  "Confirm Bestiary entries before enabling Skip done.",
+  "Set supply prices before starting. Pause the session before shopping.",
+  "Select a class here. The original sidebar remains available."
+}
+local summary
+local status
+local function text(w,s)
+  if not w.getText or w:getText()~=s then w:setText(s) end
+end
+local function tell(s)
+  message=s
+  if status then text(status,s) end
+end
+local function dimensions()
+  if g_ui and g_ui.getRootWidget then
+    local root=g_ui.getRootWidget()
+    if root and root.getWidth and root.getHeight then return root:getWidth(),root:getHeight() end
+  end
+  return 800,600
+end
+local function pos()
+  if window and window.getPosition then
+    local p=window:getPosition()
+    if p and p.x and p.y then cfg.x,cfg.y=p.x,p.y end
+  end
+end
+local function hide()
+  active=false
+  if window then pcall(pos) window:hide() end
+  tell("Dashboard closed")
+end
+local function fallback()
+  active=false
+  if window then
+    pcall(function()window:hide()end)
+    pcall(function()window:destroy()end)
+  end
+  window=nil
+  if DashboardIsCompact191() then DashboardCompact191(false) end
+  tell("UI: "..stage)
+end
+local function resize()
+  local w,h=dimensions()
+  local large=cfg.large
+  local width=math.min(w-16,large and 906 or 730)
+  local height=math.min(h-16,large and 592 or 504)
+  if width<540 or height<430 then stage="screen small" assert(false,stage) end
+  window:setWidth(width)
+  window:setHeight(height)
+  assert(window:getWidth()>=540 and window:getHeight()>=430,"Window too small")
+  rows=math.min(8,math.floor((height-144)/38))
+  for _,n in ipairs(nav) do n:setHeight(math.min(34,math.floor((height-144)/9)-4)) end
+  for _,c in ipairs(cells) do c:setHeight(math.min(44,math.floor((height-144)/rows)-4)) end
+  if window.setPosition then
+    local x=math.max(0,math.min(tonumber(cfg.x) or math.floor((w-width)/2),w-width))
+    local y=math.max(0,math.min(tonumber(cfg.y) or math.floor((h-height)/2),h-height))
+    pcall(function()window:setPosition({x=x,y=y})end)
+  end
+end
+local function flag(on)return on and " ON" or " OFF" end
+local function commands()
+  assert(HuntCommands191,"Load control.lua")
+  return HuntCommands191
+end
+local function add(caption,run,tip)
+  items[#items+1]={caption=caption,run=run,tip=tip}
+end
+local function mirror(w)
+  local styleName=w.getStyleName and w:getStyleName() or ""
+  if w.getClassName and w:getClassName()=="UITextEdit" then return end
+  if not w.getText or styleName:find("Edit") or styleName:find("Separator") then return end
+  local click
+  if type(w.onClick)=="function" then
+    click=function()
+      if w.isExplicitlyEnabled and not w:isExplicitlyEnabled() then return end
+      w:onClick()
+    end
+  elseif (w:getText() or "")=="" then return end
+  local tip=w.getTooltip and w:getTooltip() or nil
+  add(function()
+    local label=w:getText() or ""
+    if styleName:find("Switch") and w.isOn then label=label..flag(w:isOn()) end
+    return label
+  end,click,tip)
+end
+local function build()
+  items={}
+  local sections,selected=DashboardSections191()
+  role=selected
+  local function section(k)
+    local list=sections[k]
+    if not list then return end
+    for _,w in ipairs(list) do mirror(w) end
+  end
+  local function countLinks()
+    local n=0
+    for _,list in pairs(sections) do
+      for _,widget in ipairs(list) do if type(widget.onClick)=="function" then n=n+1 end end
+    end
+    return n
+  end
+  local function aim()return "Targeting"..flag(TargetBot.isOn()) end
+  local function toggle()commands().toggle()end
+  local function stats()
+    if SessionReadout191 then
+      for i=1,3 do
+        local index=i
+        add(function()local s={SessionReadout191()} return s[index] end)
+      end
+    end
+  end
+  if tab==1 then
+    add("Start both",function()commands().start()end,"Start the selected route and targeting profile.")
+    add("Target only",function()commands().target()end,"Stop the route and enable targeting.")
+    add(aim,toggle,"Toggle TargetBot without changing the route.")
+    add(function()return "Cave"..flag(CaveBot.isOn())end)
+    add(function()return "HP "..math.floor(hppercent()).."%    MP "..math.floor(manapercent()).."%"end)
+    add(function()return Supply17 and Supply17.dashboardStatus() or "No supplies" end)
+    stats()
+    add(function()return DashboardIsCompact191() and "Restore sidebar" or "Compact sidebar" end,function()
+      if not DashboardIsCompact191() and countLinks()==0 then
+        message="No sidebar links. Keep the original controls visible."
+        return
+      end
+      DashboardCompact191(not DashboardIsCompact191())
+    end,"Hide section headers in Main. Restore sidebar remains accessible.")
+    add("Check window",function()
+      local size=window:getWidth().." x "..window:getHeight()
+      tell("UI OK "..size)
+      local linked=countLinks()
+      message=size.." | "..linked.." sidebar callbacks | "..(window.setPosition and "Position API present" or "Default position")
+      if linked==0 then message=size.." | No sidebar callbacks found. Keep the sidebar open." end
+    end)
+    add("Center window",function()cfg.x,cfg.y=nil,nil resize()end)
+  elseif tab==2 then
+    if selected=="Knight" or selected=="Rookstayer" or selected=="Paladin" then section(selected) end
+    if selected~="Knight" then section("Combat") section("Actions") end
+  elseif tab==3 then
+    if selected=="Paladin" then section("Paladin") end
+    section("Inventory")
+    section("Rarity / Forge")
+  elseif tab==4 then
+    add(aim,toggle)
+    add("Target only",function()commands().target()end)
+    add("Add rule",function()TargetBot.dashboardAdd()end,"Open the native creature editor for a new rule.")
+    add("Edit selected rule",function()
+      if TargetBot.targetList:getFocusedChild() then TargetBot.dashboardEdit()
+      else message="Select a rule in the Target tab first." end
+    end)
+    add(function()return "Rules "..TargetBot.targetList:getChildCount() end)
+    section("Stake")
+  elseif tab==5 then
+    local r=CaveBot.Recorder
+    add(function()return "Route"..flag(CaveBot.isOn()) end,function()
+      if CaveBot.isOn() then CaveBot.setOff() CaveBot.resetWalking()
+      elseif not r.isOn() then HuntPaused=false CaveBot.setOn() end
+    end)
+    add(function()return "Recording"..flag(r.isOn()) end,function()
+      if r.isOn() then r.disable()
+      elseif CaveBot.isOn() or TargetBot.isOn() then message="Pause hunt before recording."
+      else r.enable() end
+    end,"Start appending waypoints or stop and save.")
+    add("Nearest waypoint",r.nearest)
+    add("Toggle auto tools",r.toggleTools)
+    add(function()return "Waypoints "..CaveBot.actionList:getChildCount()end)
+    section("Recorder")
+  elseif tab==6 then
+    for _,k in ipairs({"Inventory","Supplies","Backpacks","Stash","NPC trade"}) do section(k) end
+  elseif tab==7 then section("Collections")
+  elseif tab==8 then section("Analytics")
+  else
+    section("Classes")
+    section("Monitor")
+    add("Sidebar controls",function()DashboardCompact191(false) hide()end)
+  end
+end
+local function draw()
+  local _,selected=DashboardSections191()
+  if role~=selected then page=1 build() end
+  local pages=math.max(1,math.ceil(#items/(2*rows)))
+  page=math.max(1,math.min(page,pages))
+  text(window.headline,(role or "Main").."    /    "..titles[tab].."    "..page.." of "..pages)
+  text(window.foot,message or hints[tab])
+  for i,n in ipairs(nav) do
+    n:setColor(i==tab and "#7cf2d1" or "#e0e4eb")
+    text(n,(i==tab and ">  " or "")..titles[i])
+  end
+  for i,c in ipairs(cells) do
+    local row=(i-1)%8+1
+    local index=(page-1)*2*rows+row+(i>8 and rows or 0)
+    local item=items[index]
+    if row>rows or not item then c:hide()
+    else
+      local title=type(item.caption)=="function" and item.caption() or item.caption
+      title=tostring(title or "")
+      text(c,title)
+      c:setEnabled(item.run~=nil)
+      local color=title:match(" ON$") and "#88ed9d" or title:match(" OFF$") and "#ff9999"
+        or (item.run and "#f4f5fa" or "#a9dafa")
+      c:setColor(color)
+      local tip=item.tip or (title.." | "..hints[tab])
+      if c.setTooltip and tooltips[i]~=tip then
+        c:setTooltip(tip)
+        tooltips[i]=tip
+      end
+      c:show()
+    end
+  end
+end
+local function safeDraw()
+  stage="draw"
+  if not pcall(draw) then fallback() end
+end
+local function click(i)
+  if not active then return end
+  local item=items[(page-1)*2*rows+(i-1)%8+1+(i>8 and rows or 0)]
+  if not item or not item.run then return end
+  message=nil
+  if not pcall(item.run) then message="Control unavailable. Use the original tab." end
+  if active then safeDraw() end
+end
+local function bind()
+  nav,cells,tooltips={},{},{}
+  for i,title in ipairs(titles) do
+    local n=UI.createWidget("HuntNav191",window.rail)
+    nav[i]=n
+    local index=i
+    n.onClick=function()
+      page,tab,message=1,index,nil
+      stage="section"
+      if pcall(build) then safeDraw() else fallback() end
+    end
+    if n.setTooltip then n:setTooltip(hints[i]) end
+  end
+  for i=1,16 do
+    local c=UI.createWidget("HuntCell191",i<=8 and window.body.colA or window.body.colB)
+    local index=i
+    cells[i]=c
+    c.onClick=function()click(index)end
+  end
+  window.prevPage.onClick=function()page=page-1 message=nil safeDraw()end
+  window.nextPage.onClick=function()page=page+1 message=nil safeDraw()end
+  window.dismiss.onClick=hide
+  window.onEscape=hide
+  window.stopHunt.onClick=function()
+    if pcall(function()commands().pause()end) then message="Hunt paused. HP and independent tools can still run."
+    else message="Use Pause hunt in Main." end
+    safeDraw()
+  end
+  window.sizing.onClick=function()
+    cfg.large=not cfg.large
+    page=1
+    stage="resize"
+    if pcall(resize) then safeDraw() else fallback() end
+  end
+end
+local function open(initial)
+  if not style then
+    stage="style"
+    importStyle("/dashboard/window.otui")
+    style=true
+  end
+  if not window then
+    stage="window"
+    window=assert(UI.createWindow("HuntDashboard191"))
+    stage="controls"
+    bind()
+  end
+  stage="size"
+  resize()
+  stage="show"
+  window:show()
+  window:raise()
+  window:focus()
+  stage="overview"
+  page,tab,message=1,initial or 1,nil
+  build()
+  draw()
+  active=true
+  tell("Dashboard open")
+end
+UI.Button("Open Dashboard",function()
+  if not pcall(open) then fallback() end
+end)
+UI.Button("Combat controls",function()
+  if not pcall(open,2) then fallback() end
+end)
+status=UI.Label("Dashboard ready")
+summary=UI.Label("XP/h ?   gp/h ?")
+macro(1000,function()
+  if SessionReadout191 then
+    local ok,_,xp,gp=pcall(SessionReadout191)
+    if ok and xp and gp then text(summary,xp.."  "..gp:gsub("Est ","")) end
+  end
+  if not active then return end
+  stage="refresh"
+  if not pcall(function()
+    if window.isVisible and not window:isVisible() then hide() return end
+    if window:getWidth()<540 or window:getHeight()<430 then stage="size limited" fallback() return end
+    pos()
+    draw()
+  end) then fallback() end
+end)

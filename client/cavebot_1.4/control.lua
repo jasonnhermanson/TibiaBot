@@ -22,7 +22,7 @@ local function pause()
 end
 PauseHunt17=pause
 UI.Button("Pause hunt", pause)
-UI.Button("Start both", function()
+local function startBoth()
   if not ready() then return end
   if CaveBot.Recorder and CaveBot.Recorder.isOn() then
     status:setText("Finish recording")
@@ -31,14 +31,36 @@ UI.Button("Start both", function()
   HuntPaused = false
   TargetBot.setOn()
   CaveBot.setOn()
-end)
-UI.Button("Target only", function()
+end
+UI.Button("Start both",startBoth)
+local function targetOnly()
   if not ready() then return end
+  if CaveBot.Recorder and CaveBot.Recorder.isOn() then return status:setText("Finish recording") end
   CaveBot.setOff()
   CaveBot.resetWalking()
   HuntPaused = false
   TargetBot.setOn()
-end)
+end
+UI.Button("Target only",targetOnly)
+HuntCommands191={start=startBoth,pause=pause,target=targetOnly}
+if DashboardSections191 then
+  local toggle=UI.Button("Targeting",function()HuntCommands191.toggle()end)
+  function HuntCommands191.toggle()
+    if not ready() then return end
+    if TargetBot.isOn() then
+      TargetBot.setOff()
+    elseif not (CaveBot.Recorder and CaveBot.Recorder.isOn()) then
+      HuntPaused=false
+      TargetBot.setOn()
+    end
+  end
+  macro(1000,function()
+    if not ready() or not toggle then return end
+    local on=TargetBot.isOn()
+    toggle:setText(on and "Targeting ON" or "Targeting OFF")
+    if toggle.setColor then toggle:setColor(on and "#77ff99" or "#ff8585") end
+  end)
+end
 
 -- Optional, one-way telemetry. No names, coordinates, chat or credentials.
 -- Require an explicit opt-in after every reload.

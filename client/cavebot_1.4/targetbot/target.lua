@@ -150,6 +150,8 @@ ui.editor.buttons.edit.onClick = function()
   end)
 end
 
+TargetBot.dashboardAdd=ui.editor.buttons.add.onClick
+TargetBot.dashboardEdit=ui.editor.buttons.edit.onClick
 ui.editor.buttons.remove.onClick = function()
   local entry = ui.list:getFocusedChild()
   if not entry then return end

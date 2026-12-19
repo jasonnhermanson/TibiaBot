@@ -2,7 +2,17 @@
 -- Capture only the rows appended after each header, never compare wrapper keys.
 setDefaultTab("Main")
 local sections,all,selected={},false,nil
-local view
+local view,compact
+local registered={}
+function DashboardRows191(title,rows) registered[title]=rows end
+function DashboardSections191() return registered,selected end
+function DashboardIsCompact191() return compact end
+function DashboardCompact191(on)
+  compact=on
+  all=false
+  if view and view.setText then view:setText(on and "Restore sidebar" or "Show all controls") end
+  for _,update in ipairs(sections) do update(true) end
+end
 local function visible(title)
   if all or not selected then return true end
   if title=="Knight" or title=="Paladin" or title=="Rookstayer" then return title==selected end
@@ -13,6 +23,7 @@ function HuntClassView(name)
   for _,update in ipairs(sections) do update(false) end
 end
 view=UI.Button("Show all controls",function()
+  if compact then return DashboardCompact191(false) end
   all=not all
   if view and view.setText then view:setText(all and "Compact view" or "Show all controls") end
   for _,update in ipairs(sections) do update(true) end
@@ -45,8 +56,9 @@ function HuntSection(title)
         children[#children+1]=w
       end
     end
+    DashboardRows191(title,children)
     local function update(reset)
-      if not visible(title) then
+      if compact or not visible(title) then
         show(false)
         header:hide()
       else
@@ -68,6 +80,11 @@ local targetingTab = "Target"
 setDefaultTab(cavebotTab)
 CaveBot = {} -- global namespace
 CaveBot.Extensions = {}
+-- Load independently so an optional display failure cannot disable the hunt engines.
+if UI.Label and macro then
+  local ok=pcall(dofile,"/dashboard/window.lua")
+  if not ok then UI.Label("Use sidebar (UI)") end
+end
 importStyle("/cavebot/cavebot.otui")
 importStyle("/cavebot/config.otui")
 importStyle("/cavebot/editor.otui")

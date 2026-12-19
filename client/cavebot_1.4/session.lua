@@ -208,6 +208,9 @@ local state=UI.Label("Analytics OFF")
 local xpLabel=UI.Label("XP/h ?")
 local gold=UI.Label("Est gp/h ?")
 local note=UI.Label("See Analytics help")
+function SessionReadout191()
+  return state:getText(),xpLabel:getText(),gold:getText()
+end
 local function paint()
   local s=j and j.active
   local t=s and totals(s)
