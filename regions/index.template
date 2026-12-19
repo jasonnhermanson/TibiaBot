@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaveBot • Hunt directory</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:36px 26px;font:16px/1.5 system-ui;background:#101a22;color:#eff4f7}small,summary{color:#95d8c8}small{letter-spacing:2px}h1,h2{margin:6px 0;letter-spacing:-1px}p,footer,#areas{color:#b7cbd5}input,button{font:inherit;color:inherit;background:#1b2a37;border:1px solid #39505c;border-radius:8px;padding:10px 14px}input{width:100%}button,summary{cursor:pointer}button:hover,button[aria-pressed=true]{background:#254b4a;border-color:#68ddbf}main{display:grid;grid-template-columns:260px 1fr;gap:26px;margin:20px 0}nav{max-height:72vh;overflow:auto}nav button{display:block;width:96%;margin:0 0 6px;text-align:left}article{border:1px solid #334b58;background:#172632;padding:23px;border-radius:14px;align-self:start;overflow-wrap:anywhere}#file{color:#f9ce87;font:16px monospace}#save{background:#82e6c9;color:#102024;font-weight:bold;margin-top:16px}#focus span{display:inline-block;padding:4px 10px;background:#254b4a;border-radius:6px;margin:3px 6px 3px 0}h3{font-size:15px;margin:19px 0 7px}a{color:#99d9d0}footer{font-size:13px}details{margin:14px 0}#result{display:block;margin-top:8px;color:#b6cbd4}label{display:block;margin-top:12px}@media(max-width:690px){main{grid-template-columns:1fr}nav{max-height:190px}body{padding:18px}}
+</style>
+<small>CAVEBOT 1.4.1 &nbsp; / &nbsp; TARGET PROFILES</small>
+<h1>Hunt directory</h1>
+<p>Search by hunting spot, monster or region. Each profile targets other eligible monsters too, within five path steps. No chasing, luring or looting.</p>
+<input type=search id="q" aria-label="Search profiles" placeholder="Try Laguna, Catacombs, Shaper or Grim Reaper">
+<output id="result"></output>
+<main><nav id="regions" aria-label="Regions"></nav><article id="card">
+<small id="file"></small><h2 id="title"></h2>
+<h3>First priority · 6</h3><div id="focus"></div>
+<h3>Hunting spots and common names</h3><div id="areas"></div>
+<details><summary id="count"></summary><p id="regular"></p></details>
+<h3>Other monsters · 1</h3><p>The * rule picks up custom spawns, passive creatures and summons classified as monsters. This is a regional preset, not an exact spawn list.</p>
+<label for="extra">Optional priority 9 targets for this download</label>
+<input id="extra" placeholder="Comma-separated monster names"><button id="save">Save profile</button><p id="note" role=status></p>
+<div id="sources"></div>
+</article></main>
+<footer>Put JSON files in cavebot_1.4/targetbot_configs, reload, and choose the profile on Target. Changing locations does not switch profiles automatically.<br>
+Place index adapted and grouped from <a href="https://tibiaxp.com/en/locais/">TibiaXP / TibiaWiki</a> under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Regional names cross-checked with <a href="https://tibia.gg/en/wiki/hunting-places">TibiaGG</a>. Priorities are recommendations.</footer>
+<script>
+const db=/*CATALOG*/, sample=/*SAMPLE*/;
+const $=id=>document.getElementById(id), norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
+let selected='', keys=[];
+function select(k){
+ if(selected!==k){$('extra').value='';$('note').textContent=''}
+ selected=k; const a=db[k];$('card').hidden=!a;if(!a)return;
+ $('title').textContent=k;$('file').textContent=a.file+'.json';$('focus').replaceChildren();
+ for(const n of a.focus){let tag=document.createElement('span');tag.textContent=n;$('focus').append(tag)}
+ $('areas').textContent=a.areas.concat(a.aliases).join(' · ');
+ $('regular').textContent=a.regular.join(', ');$('count').textContent=a.regular.length+' regional names · priority 3';
+ $('sources').replaceChildren();for(const u of a.sources){let l=document.createElement('a');l.href=u;l.textContent=u.split('/').pop();$('sources').append(l,' ')}
+ for(const b of $('regions').children)b.setAttribute('aria-pressed',String(b.textContent===k))
+}
+function refresh(){
+ const q=norm($('q').value),rank=k=>[k,...db[k].areas,...db[k].aliases].some(s=>norm(s).includes(q))?0:1;
+ keys=Object.keys(db).filter(k=>!rank(k)||db[k].focus.concat(db[k].regular).some(n=>norm(n).includes(q))).sort((a,b)=>rank(a)-rank(b));
+ $('regions').replaceChildren();for(const k of keys){let b=document.createElement('button');b.textContent=k;b.onclick=()=>select(k);$('regions').append(b)}
+ $('result').textContent=keys.length?keys.length+' matching regions':'No listing. Use All_5 for unlisted hunts.';
+ select(keys[0]||'')
+}
+function build(a,extra){
+ let targeting=[];
+ for(const [list,priority] of [[extra,9],[a.focus,6],[a.regular,3],[['*'],1]]){
+ let chunk=[];const flush=()=>{if(chunk.length)targeting.push({...sample.targeting[0],name:chunk.join(','),priority});chunk=[]};
+ for(const n of list){if(new TextEncoder().encode([...chunk,n].join(',')).length>225)flush();chunk.push(n)}flush()}
+ return {...sample,targeting}
+}
+$('save').onclick=()=>{
+ const a=db[selected],extra=[...new Set($('extra').value.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean))];
+ if(extra.length>32||extra.some(x=>x.length>50||/[*?]/.test(x))){$('note').textContent='Use up to 32 exact names, 50 characters each.';return}
+ const link=document.createElement('a');link.download=a.file+(extra.length?'_Custom':'')+'.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(build(a,extra),null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);$('note').textContent='Requested '+link.download
+};
+$('q').oninput=refresh;refresh()
+</script></html>

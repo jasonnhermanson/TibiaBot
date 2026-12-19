@@ -46,3 +46,7 @@ In Target, choose **All_5** for general ranged hunts. All_6 expands the path lim
 The wildcard matches living monsters classified by the client. This can include summons or passive creatures. Players and NPCs are filtered before name lookup. Normal path, floor, protection zone and distance checks still apply. Use an explicit list for selective fights.
 
 Names are comma-separated and case insensitive. Only * (any sequence) and ? (zero or one byte) are special. Exact names use a lookup table. Matching no longer executes raw regex. The cache holds up to 512 names. Each profile accepts up to 256 groups, 256 KiB of names and 128 wildcard tokens of at most 96 bytes each. Split oversized profiles. Edit groups above 4096 bytes outside the in-game editor. Run `lua tests/targets.lua` to exercise the matcher.
+
+## Regional downloads
+
+[Build and search regional profiles](regions/README.md) for 28 regions. Each R_ profile includes a five-step wildcard fallback.

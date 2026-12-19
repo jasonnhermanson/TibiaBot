@@ -10,3 +10,4 @@
 *.status
 *.log
 .DS_Store
+regions/dist/
