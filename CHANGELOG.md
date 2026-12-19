@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.6 preview
+
+- Added a Knight module with adjacent targeting, optional short chase, editable melee attacks, taunt and low-health defense. Inventory and supplies are next.
+
 ## 1.6.5 preview
 
 - Moved Paladin combat and gear management into a class module. Added optional exact-name boss swapping, separate quiver targets and range controls. Pausing the hunt suspends gear management.

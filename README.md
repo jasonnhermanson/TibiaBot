@@ -1,4 +1,6 @@
-# TibiaBot • 1.6.5 Paladin preview
+# TibiaBot • 1.6.6 Knight preview
+
+[Knight setup](KNIGHT.md)
 
 [Paladin setup](PALADIN.md)
 
@@ -43,6 +45,7 @@ lua tests/menu.lua
 lua tests/run.lua
 lua tests/combat.lua
 lua tests/paladin.lua
+lua tests/knight.lua
 lua tests/rotation.lua
 lua tests/test.lua
 lua tests/stash.lua

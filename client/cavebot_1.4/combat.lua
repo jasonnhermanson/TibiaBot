@@ -72,6 +72,12 @@ function C.parse(text)
 end
 local function rules() return cfg.rules[key()] or "" end
 local rotation=C.parse(rules()) or {}
+function C.knightStarter() return templates.Knight[3] end
+function C.castRule(r)
+  ready[r.word]=now+r.cd
+  C.sent(2100)
+  say(r.word)
+end
 function C.className() return key() end
 function C.isCustom() return (ClassActions and ClassActions.active()) or cfg.slot~=6 and custom and custom:isOn() end
 function C.paladin() return cfg.slot==1 end
@@ -204,10 +210,8 @@ custom=macro(200,"Custom rotation",function()
   if not mob or not mob:isMonster() or mob:getHealthPercent()<=0 then return status:setText("No monster") end
   local r=C.pick(rotation,mob,me,getSpectators())
   if not r then return status:setText("No ready rule") end
-  ready[r.word]=now+r.cd
-  C.sent(2100)
   status:setText(r.word)
-  say(r.word)
+  C.castRule(r)
 end)
 
 closeSection()

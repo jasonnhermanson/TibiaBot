@@ -71,3 +71,4 @@ dofile("/targetbot/target.lua")
 dofile("/classes/rookstayer.lua")
 
 dofile("/classes/actions.lua")
+dofile("/classes/knight.lua")
