@@ -1,0 +1,46 @@
+"""Build fresh per-client bot folders, without cloning live storage."""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+import argparse
+
+root=Path(__file__).resolve().parents[1]
+base=root/'client/cavebot_1.4'
+roles={'Paladin':1,'Knight':2,'Druid':3,'Sorcerer':4,'Monk':5,'Rookstayer':6}
+order=['Paladin','Rookstayer','Knight','Druid','Sorcerer','Monk']
+
+def build(out, classes, first=1, profiles=None):
+    if not classes or not 1<=first<=100-len(classes):
+        raise ValueError("Use slots 1 through 99")
+    files={p.relative_to(base).as_posix():p.read_bytes() for p in base.rglob('*')
+           if p.is_file() and p.suffix in ('.lua','.otui') and 'storage' not in p.parts
+           and 'targetbot_configs' not in p.parts and 'cavebot_configs' not in p.parts}
+    for name in ['cavebot_configs/Sample.cfg','targetbot_configs/Sample.json',
+                 'targetbot_configs/All_5.json','targetbot_configs/Adjacent.json',
+                 'targetbot_configs/Rook_Starter.json','targetbot_configs/Rook_Wilds.json',
+                 'targetbot_configs/Rook_All.json']:
+        files[name]=(base/name).read_bytes()
+    with ZipFile(out,'w',ZIP_DEFLATED) as z:
+        z.write(root/'MULTICLIENT.md','MULTICLIENT.md')
+        for slot,role in enumerate(classes,first):
+            folder=f'TB{slot:02}_{role}'
+            items=files.copy()
+            for name,raw in (profiles or {}).items():
+                if role=='Rookstayer' and '/Rook_' not in name:continue
+                if not name.startswith(('cavebot_configs/','targetbot_configs/')):continue
+                if name.count('/')!=1 or not name.endswith(('.cfg','.json')):continue
+                items.setdefault(name,raw)
+            for name,data in items.items():
+                if name=='combat.lua':
+                    data=data.replace(b'or {slot=1,guard=true',f'or {{slot={roles[role]},guard=true'.encode(),1)
+                if name=='control.lua':
+                    data=data.replace(b'tonumber(storage.monitorSlot) or 1,',f'tonumber(storage.monitorSlot) or {slot},'.encode(),1)
+                    data=data.replace(b'UI.Label("Profile slot "..slot)',f'UI.Label("{folder}")'.encode())
+                z.writestr(folder+'/'+name,data)
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--first',type=int,default=1)
+    parser.add_argument('--classes',nargs='+',choices=list(roles),default=order)
+    parser.add_argument('--out',default='TibiaBot_Clients.zip')
+    args=parser.parse_args()
+    build(args.out,args.classes,args.first)

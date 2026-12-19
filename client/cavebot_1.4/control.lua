@@ -45,6 +45,7 @@ UI.Separator()
 local closeSection=HuntSection and HuntSection("Monitor") or function()end
 UI.Label("Monitor slot 1-99")
 local slot, exporting, seq = tonumber(storage.monitorSlot) or 1, false, 0
+UI.Label("Profile slot "..slot)
 local note = UI.Label("Export off")
 UI.TextEdit(tostring(slot), function(_,value)
   exporting = false

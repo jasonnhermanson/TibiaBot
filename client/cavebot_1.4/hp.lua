@@ -19,6 +19,7 @@ end
 -- create 2 healing widgets
 for _, healingInfo in ipairs({storage.healing1, storage.healing2}) do
   local healingmacro = macro(20, function()
+    if Rookstayer and Rookstayer.active() then return end
     local hp = player:getHealthPercent()
     if healingInfo.max >= hp and hp >= healingInfo.min then
       if TargetBot then
@@ -55,6 +56,7 @@ end
 
 for i, healingInfo in ipairs({storage.hpitem1, storage.hpitem2, storage.manaitem1, storage.manaitem2}) do
   local healingmacro = macro(20, function()
+    if i>2 and Rookstayer and Rookstayer.active() then return end
     local hp = i <= 2 and player:getHealthPercent() or math.min(100, math.floor(100 * (player:getMana() / player:getMaxMana())))
     if healingInfo.max >= hp and hp >= healingInfo.min then
       if TargetBot then
@@ -90,6 +92,7 @@ end)
 
 local lastManaShield = 0
 macro(20, "mana shield", function()
+  if Rookstayer and Rookstayer.active() then return end
   if hasManaShield() or lastManaShield + 90000 > now then return end
   if TargetBot then
     TargetBot.saySpell(storage.manaShield) -- sync spell with targetbot if available
@@ -104,6 +107,7 @@ UI.TextEdit(storage.hasteSpell or "utani hur", function(widget, newText)
 end)
 
 macro(500, "haste", function()
+  if Rookstayer and Rookstayer.active() then return end
   if hasHaste() then return end
   if TargetBot then
     TargetBot.saySpell(storage.hasteSpell) -- sync spell with targetbot if available
@@ -118,6 +122,7 @@ UI.TextEdit(storage.antiParalyze or "utani hur", function(widget, newText)
 end)
 
 macro(100, "anti paralyze", function()
+  if Rookstayer and Rookstayer.active() then return end
   if not isParalyzed() then return end
   if TargetBot then
     TargetBot.saySpell(storage.antiParalyze) -- sync spell with targetbot if available
@@ -145,7 +150,7 @@ macro(10000, "eat food", function()
   for _, container in pairs(g_game.getContainers()) do
     for __, item in ipairs(container:getItems()) do
       for i, foodItem in ipairs(storage.foodItems) do
-        if item:getId() == foodItem.id then
+        if item:getId() == (type(foodItem)=="table" and foodItem.id or foodItem) then
           return g_game.use(item)
         end
       end
@@ -154,7 +159,7 @@ macro(10000, "eat food", function()
   -- can't find any food, try to eat random item using hotkey
   if g_game.getClientVersion() < 780 then return end -- hotkey's dont work on old tibia
   local toEat = storage.foodItems[math.random(1, #storage.foodItems)]
-  if toEat then g_game.useInventoryItem(toEat.id) end
+  if toEat then g_game.useInventoryItem(type(toEat)=="table" and toEat.id or toEat) end
 end)
 
 UI.Separator()

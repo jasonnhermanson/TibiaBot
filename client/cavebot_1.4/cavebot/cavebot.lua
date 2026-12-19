@@ -24,6 +24,7 @@ end
 local actionRetries = 0
 local prevActionResult = true
 cavebotMacro = macro(20, function()
+  if Rookstayer and Rookstayer.hold() then CaveBot.resetWalking() return end
   if TargetBot and TargetBot.isActive() and not TargetBot.isCaveBotActionAllowed() then
     CaveBot.resetWalking()
     return -- target bot or looting is working, wait

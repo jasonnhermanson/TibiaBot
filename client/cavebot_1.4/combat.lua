@@ -3,10 +3,11 @@ setDefaultTab("Main")
 
 local cfg=storage.combat15 or {slot=1,guard=true,rules={}}
 storage.combat15=cfg
-local roles={"Paladin","Knight","Druid","Sorcerer","Monk"}
+local roles={"Paladin","Knight","Druid","Sorcerer","Monk","Rookstayer"}
 if not roles[cfg.slot] then cfg.slot=1 end
 cfg.limits=cfg.limits or {}
 local templates={
+  Rookstayer={"Weapon only",0,""},
   Paladin={"Ranged + holy",30,[[exori gran con|55|8100|5|0|lloyd
 exori con|25|2100|5|0|lloyd
 exevo mas san|160|4100|3|2|*
@@ -71,7 +72,7 @@ function C.parse(text)
 end
 local function rules() return cfg.rules[key()] or "" end
 local rotation=C.parse(rules()) or {}
-function C.isCustom() return custom and custom:isOn() end
+function C.isCustom() return cfg.slot~=6 and custom and custom:isOn() end
 function C.paladin() return cfg.slot==1 end
 function C.heal() healUntil=now+650 end
 function C.reserve(t) ammoUntil=math.max(t,ammoUntil) end
@@ -102,12 +103,12 @@ end)
 for i,name in ipairs(roles) do
   local slot=i
   UI.Button(name,function()
-    if C.isCustom() then return selectedStatus:setText("Turn rotation off") end
+    if custom and custom:isOn() then return selectedStatus:setText("Turn rotation off") end
     cfg.slot=slot
     rotation=C.parse(rules()) or {}
     ammoUntil=0
     refresh()
-    selectedStatus:setText(#rotation.." saved rules")
+    selectedStatus:setText(slot==6 and "See Rookstayer" or #rotation.." saved rules")
     status:setText(key())
   end)
 end
@@ -134,6 +135,7 @@ UI.Button("Attack limits",function()
   end)
 end)
 UI.Button("Edit rotation",function()
+  if cfg.slot==6 then return status:setText("Weapon only") end
   if C.isCustom() then return status:setText("Turn rotation off") end
   local selected=key()
   UI.MultilineEditorWindow(rules(),{title=selected.." rotation",
@@ -178,15 +180,17 @@ function C.pick(list,mob,me,specs)
   end
 end
 UI.Button("Load starter",function()
+  if cfg.slot==6 then return status:setText("Weapon only") end
   if C.isCustom() then return status:setText("Turn rotation off") end
   if rules()~="" then return status:setText("Rules already saved") end
   local text=templates[key()][3]
   cfg.rules[key()]=text
   rotation=C.parse(text)
-  selectedStatus:setText(#rotation.." saved rules")
+  selectedStatus:setText(slot==6 and "See Rookstayer" or #rotation.." saved rules")
   status:setText(key().." ready")
 end)
 custom=macro(200,"Custom rotation",function()
+  if cfg.slot==6 then return status:setText("Weapon only") end
   local me=g_game.getLocalPlayer()
   if not me then return end
   local hold=C.reason()

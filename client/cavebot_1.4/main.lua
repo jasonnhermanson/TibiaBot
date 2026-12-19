@@ -1,5 +1,5 @@
 -- main tab
-VERSION = "1.6.1"
+VERSION = "1.6.2"
 setDefaultTab("Main")
 
 UI.Label("Config version: " .. VERSION)
@@ -60,7 +60,7 @@ local function scan(p,walking)
 end
 
 macro(250,function()
-  if HuntPaused then return end
+  if HuntPaused or (Rookstayer and Rookstayer.active()) then return end
   if not demons:isOn() and not vampires:isOn() then
     focus=nil label:setText("Staking off") return
   end
@@ -564,7 +564,7 @@ end
 
 -- Separate combat from container management. Use the actual equipped weapon.
 damage=macro(200,"Auto Damage",function()
-  if HuntPaused then return end
+  if HuntPaused or (Rookstayer and Rookstayer.active()) then return end
   finish()
   if Combat15 then
     if not Combat15.paladin() or Combat15.isCustom() then return info("Main > Combat") end

@@ -1,4 +1,6 @@
-# TibiaBot • 1.6.1 class preview
+# TibiaBot • 1.6.2 multi-client preview
+
+[Multi-client setup and Rookstayer](MULTICLIENT.md)
 
 [Navigation](NAVIGATION.md) · [Combat setup](COMBAT.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 

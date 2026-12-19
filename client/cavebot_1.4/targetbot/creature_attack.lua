@@ -6,10 +6,16 @@ TargetBot.Creature.attack = function(params, targets, isLooting) -- params {conf
   local config = params.config
   local creature = params.creature
 
+  local rook=Rookstayer and Rookstayer.active()
   if g_game.getAttackingCreature() ~= creature then
+    if rook and g_game.setChaseMode then g_game.setChaseMode(0) end
     g_game.attack(creature)
   end
 
+  if rook then
+    if not isLooting then Rookstayer.walk(creature) end
+    return
+  end
   if not isLooting then -- walk only when not looting
     TargetBot.Creature.walk(creature, config, targets)
   end

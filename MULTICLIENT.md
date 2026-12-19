@@ -1,0 +1,19 @@
+# Separate clients • 1.6.2 preview
+
+1. Close your clients. Extract the archive outside the game folder. Copy the TB folders you want into the bot directory beside the existing cavebot_1.4 folder. Keep the original as a backup. Each folder is a complete profile.
+2. Open a separate game client for each character. Select a different TB folder in each bot panel. For example use TB01_Paladin and TB02_Rookstayer. Verify the folder under Main → Monitor and the class on Main before enabling either bot. The suffix is a starting class only. You can select Paladin in two different folders.
+3. Set up HP items, equipment and switches individually. Select a route and a target profile in each window. Each copy starts with no personal storage. If your Paladin already works you can simply keep your existing cavebot_1.4 for that character and install only TB02_Rookstayer for the second one.
+4. With both stopped change a setting in one, reload both and confirm only the intended folder changed. The client must save storage separately per bot folder. If a client shares config or auto-selects the last folder across sessions, use separate client write directories. Do not run two characters from one writable profile. This build does not launch clients or bind automatically to a login.
+5. Optional read-only desktop monitor: enable Export separately after each reload, then drop each tibiabot_N.status file onto the monitor. Each TB folder has its own default slot. External file export depends on client permissions. Check slot numbers if you also run older profiles.
+
+## Rookstayer
+
+Choose Main → Classes → Rookstayer with Custom rotation off. TB02 defaults to that class. Under Main → Rookstayer the default is adjacent only. Toggle short chase allows approaching a target up to four path steps away subject to the Target profile's distance limit. This is not a leash to a fixed location. Leave chase off for stationary combat.
+
+Choose Rook_Starter for rats, cave rats, chickens, bugs, spiders and rabbits. Rook_Wilds adds more island enemies. Rook_All accepts any eligible monster including passive creatures. These profiles do not loot. First try Target only near an adjacent rat. Start both runs the selected Cave route too.
+
+HP rest holds new CaveBot walking and target pursuit at 40% HP or lower. It releases at 70%. It still permits adjacent weapon attacks and does not cancel a walk already sent to the client. This is not automatic healing or a logout. Configure HP item use and food in HP. The Rookstayer module suppresses built-in vocation spells, TargetBot offensive runes, mana automation, Paladin gear and stake automation. Custom scripts and route actions remain independent. Check all imported files before enabling them.
+
+## Build additional copies
+
+From the repository run `python scripts/clients.py --first 7 --classes Paladin Paladin Rookstayer` for fresh slots 7–9. The public generator includes sample profiles only. Keep personal routes, settings and character data out of Git.

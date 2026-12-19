@@ -1,6 +1,7 @@
 TargetBot.Creature.calculatePriority = function(creature, config, path)
   -- config is based on creature_editor
   local priority = 0
+  if Rookstayer and Rookstayer.active() and #path>Rookstayer.range() then return 0 end
 
   -- extra priority if it's current target
   if g_game.getAttackingCreature() == creature then

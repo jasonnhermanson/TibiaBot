@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.2 preview
+
+- Added a dedicated Rookstayer module, three island target presets and a generator for separate per-client profiles.
 ## 1.6.1 preview
 
 - Added five direct class choices, separate attack limits and spike switches, and optional starter rotations. Existing saved rotations take precedence.
