@@ -55,4 +55,8 @@ function findPath()calls=calls+1 return {1,1,1,1,1} end
 dofile(base.."targetbot/target.lua")
 tick()
 assert(calls==1 and attacks==1)
+Collections18={skip=function(n)return n=="rat" end}
+tick()
+assert(calls==1 and attacks==1)
+Collections18=nil
 print("PASS: feed, controls, missing export API, crowded ranged targeting")

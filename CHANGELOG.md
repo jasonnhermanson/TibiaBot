@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.6 preview
+
+- Combined 1.8.0 through 1.8.6 in [Collections](COLLECTIONS.md).
+- Observed kills per character and session.
+- Bestiary goals and tracker review.
+- Optional confirmed-completion filter.
+- Grizzly Adams task groups.
+- Outfit and addon material reservations.
+- Bossiary goals and cooldown estimates.
+- Hunting spot recommendations.
+
 ## 1.7.7 preview
 
 - Added on-demand rarity inspection, shared upgrade protection, readable exchange labels and a forge dust calculator. No sacrifices or dust spending.

@@ -1,4 +1,6 @@
-# TibiaBot • 1.7.7 Rarity and forge preview
+# TibiaBot • 1.8.6 Collections preview
+
+[Bestiary, tasks, outfit materials, bosses and hunt suggestions](COLLECTIONS.md)
 
 [Rarity and forge preview](EXCHANGE.md)
 
@@ -65,6 +67,7 @@ lua tests/supplies.lua
 lua tests/organizer.lua
 lua tests/deposits.lua
 lua tests/trade.lua
+lua tests/collections.lua
 lua tests/exchange.lua
 lua tests/rotation.lua
 lua tests/test.lua

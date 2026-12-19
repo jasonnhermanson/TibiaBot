@@ -43,6 +43,7 @@ targetbotMacro = macro(100, function()
   for i, creature in ipairs(creatures) do
     local path
     if creature:isMonster() and creature:getHealthPercent() > 0 and
+       not (Collections18 and Collections18.skip(creature:getName())) and
        #TargetBot.Creature.getConfigs(creature) > 0 then
       local dest = creature:getPosition()
       if dest and dest.z == pos.z then

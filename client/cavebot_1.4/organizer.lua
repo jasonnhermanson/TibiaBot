@@ -67,6 +67,7 @@ end
 function B.protected(id)
   id=tonumber(id)
   if not id or fixed(id) then return true end
+  if Collections18 and Collections18.protect(id) then return true end
   if routes[id] and routes[id].name~="Products" then return true end
   for _,set in pairs(storage.rpSets or {}) do
     if type(set)=="table" and tonumber(set.ammo)==id then return true end
