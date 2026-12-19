@@ -21,7 +21,8 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.7.1 | Supply limits, visual warnings and optional hunt pause | Preview, simulated |
 | 1.7.2 | Backpack organization and equipment protection | Preview, simulated |
 | 1.7.3 | Stash and depot management | Preview, simulated |
-| 1.7.4 | NPC purchasing and selling | Next |
+| 1.7.4 | Compact class menu and integrated Knight controls | Preview, simulated |
+| 1.7.5 | NPC purchasing and selling | Next |
 | 1.8 | Bestiary, tasks and collection goals | Planned |
 | 1.9 | Session analytics | Planned |
 | 2.0 | Multi-client desktop application | Read-only prototype |

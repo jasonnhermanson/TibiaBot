@@ -1,4 +1,6 @@
-# TibiaBot • 1.7.3 Stash and depot preview
+# TibiaBot • 1.7.4 Knight interface preview
+
+[Knight controls and installation](KNIGHT.md)
 
 [Stash, depot and Main menu fix](DEPOT.md)
 

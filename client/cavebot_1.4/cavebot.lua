@@ -1,9 +1,21 @@
 -- Client bindings can return new Lua wrappers for the same native widgets.
 -- Capture only the rows appended after each header, never compare wrapper keys.
 setDefaultTab("Main")
-local sections={}
-UI.Button("Show all controls",function()
-  for _,show in ipairs(sections) do show(true) end
+local sections,all,selected={},false,nil
+local view
+local function visible(title)
+  if all or not selected then return true end
+  if title=="Knight" or title=="Paladin" or title=="Rookstayer" then return title==selected end
+  return selected~="Knight" or (title~="Combat" and title~="Actions")
+end
+function HuntClassView(name)
+  selected=name
+  for _,update in ipairs(sections) do update(false) end
+end
+view=UI.Button("Show all controls",function()
+  all=not all
+  if view and view.setText then view:setText(all and "Compact view" or "Show all controls") end
+  for _,update in ipairs(sections) do update(true) end
 end)
 function HuntSection(title)
   local children={}
@@ -33,8 +45,17 @@ function HuntSection(title)
         children[#children+1]=w
       end
     end
-    sections[#sections+1]=show
-    show(false)
+    local function update(reset)
+      if not visible(title) then
+        show(false)
+        header:hide()
+      else
+        header:show()
+        if reset then show(all) end
+      end
+    end
+    sections[#sections+1]=update
+    update(true)
   end
 end
 

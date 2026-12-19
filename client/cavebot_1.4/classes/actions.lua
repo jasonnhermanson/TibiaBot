@@ -18,6 +18,7 @@ local function disarm()
   cursor=1
   mode:setText("Actions OFF")
 end
+A.disarm=disarm
 function A.active()
   return armed~=nil and armed==Combat15.className()
 end
@@ -116,6 +117,7 @@ UI.Button("Preview next",function()
 end)
 UI.Button("Actions on / off",function()
   if A.active() then disarm() return hint:setText("Normal attacks") end
+  if Knight and Knight.active() then return hint:setText("Turn Knight off") end
   local b,name=book()
   if #getRows(b)==0 then return hint:setText("List empty") end
   armed=name

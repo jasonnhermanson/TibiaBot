@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.4 preview
+
+- Added compact class filtering, a Knight guide, colored switches, attack modes, range controls and optional priority healing. Knight now owns its rotation while enabled.
+
 ## 1.7.3 preview
 
 - Fixed Main sections hiding unrelated widgets when the client recreates widget wrappers. Added Show all controls.

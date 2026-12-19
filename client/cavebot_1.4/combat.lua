@@ -43,12 +43,15 @@ local custom
 local function refresh()
   local v=limits()
   role:setText("Class: "..key())
+  if HuntClassView then HuntClassView(key()) end
+  if Knight and Knight.sync then Knight.sync() end
   hint:setText(templates[key()][1])
   if guard then
     guard:setText(v.guard and "Spike guard on" or "Spike guard off")
     threshold:setText("HP "..v.hp.."% / MP "..v.mp.."%")
   end
 end
+function C.guardOn() return limits().guard end
 function C.hpFloor()return limits().hp end
 function C.mpReserve()return limits().mp/100 end
 
@@ -126,22 +129,24 @@ guard=UI.Label("")
 threshold=UI.Label("")
 status=UI.Label("Idle")
 refresh()
-UI.Button("Spike guard on/off",function()
+function C.toggleGuard()
   local v=limits()
   v.guard=not v.guard
   recent={} shockUntil=0 refresh()
-end)
-UI.Button("Attack limits",function()
+end
+UI.Button("Spike guard on/off",C.toggleGuard)
+function C.editLimits(feedback)
   local v=limits()
   UI.MultilineEditorWindow(v.hp..","..v.mp,{title=key().." attack limits",
     description="Minimum HP %, mana to keep %. Example 80,30"},function(text)
     local hp,mp=text:match("^%s*(%d+)%s*,%s*(%d+)%s*$")
     hp,mp=tonumber(hp),tonumber(mp)
-    if not hp or hp<1 or hp>100 or mp>100 then return status:setText("Use HP,MP") end
+    if not hp or hp<1 or hp>100 or mp>100 then return (feedback or status):setText("Use HP,MP") end
     v.hp,v.mp=hp,mp
     refresh()
   end)
-end)
+end
+UI.Button("Attack limits",function()C.editLimits()end)
 UI.Button("Edit rotation",function()
   if cfg.slot==6 then return status:setText("See Rookstayer") end
   if C.isCustom() then return status:setText("Turn rotation off") end
@@ -197,7 +202,16 @@ UI.Button("Load starter",function()
   selectedStatus:setText(slot==6 and "See Rookstayer" or #rotation.." saved rules")
   status:setText(key().." ready")
 end)
+function C.stopOverrides()
+  if ClassActions and ClassActions.active() then ClassActions.disarm() end
+  if custom and custom:isOn() and custom.setOff then custom.setOff() end
+  return not C.isCustom()
+end
 custom=macro(200,"Custom rotation",function()
+  if Knight and Knight.active() then
+    if custom.setOff then custom.setOff() end
+    return status:setText("Knight controls")
+  end
   if ClassActions and ClassActions.active() then return end
   if cfg.slot==6 then return status:setText("See Rookstayer") end
   local me=g_game.getLocalPlayer()

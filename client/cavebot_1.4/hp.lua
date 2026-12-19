@@ -19,6 +19,7 @@ end
 -- create 2 healing widgets
 for _, healingInfo in ipairs({storage.healing1, storage.healing2}) do
   local healingmacro = macro(20, function()
+    if Knight and Knight.healing() then return end
     if Rookstayer and Rookstayer.active() then return end
     local hp = player:getHealthPercent()
     if healingInfo.max >= hp and hp >= healingInfo.min then
