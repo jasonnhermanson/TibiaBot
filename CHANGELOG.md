@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.9
+
+- Added Game Interface to Main and the dashboard. It lists native controls by position, checks identity before activation and leaves unavailable entries disabled.
+
 ## 1.9.8
 
 - Added live hunt and spell status to all dashboard pages and more specific target range and path feedback.

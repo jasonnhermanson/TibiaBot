@@ -5,7 +5,7 @@ storage.dashboard191=cfg
 local window,style,nav,cells,items,tooltips
 local page,tab,rows=1,1,8
 local role,message,stage,active
-local titles={"Overview","Combat","Equipment","Targeting","Navigation","Inventory","Collections","Analytics","Settings","Backpacks"}
+local titles={"Overview","Combat","Equipment","Targeting","Navigation","Inventory","Collections","Analytics","Settings","Backpacks","Game Interface"}
 local hints={
   "Start both uses the selected Cave and Target profiles. Pause leaves HP and Tools alone.",
   "Use one rotation at a time. Edit healing in HP. More controls are on Next.",
@@ -16,7 +16,8 @@ local hints={
   "Confirm Bestiary entries before enabling Skip done.",
   "Set supply prices before starting. Pause the session before shopping.",
   "Select a class here. The original sidebar remains available.",
-  "Pick an open bag, assign item IDs, then preview before sorting."
+  "Pick an open bag, assign item IDs, then preview before sorting.",
+  "Open the original game controls. Numbers follow the grid below Store."
 }
 local summary
 local status
@@ -157,15 +158,17 @@ local function removeDock()
   for _,w in ipairs(dock) do pcall(function()w:destroy()end) end
   dock={}
 end
-local function grid()
+local function grid(readOnly)
   local store,grids,visited=nil,{},0
   local function scan(w,depth)
     if not w:isVisible() then return end
     visited=visited+1
     assert(depth<=24 and visited<=4000)
-    if w.getText and w:getText()=="Store" then assert(not store) store=w:getPosition() end
-    local children=w:getChildren()
-    if #children>=7 and #children<=48 and #children%5>=1 and #children%5<=3 then
+    if w.getText and (w:getText() or ""):match("^%s*[Ss]tore%s*$") then
+      assert(not store) store=w:getPosition()
+    end
+    local children=w:getChildren() or {}
+    if #children>=7 and #children<=48 and (readOnly or (#children%5>=1 and #children%5<=3)) then
       grids[#grids+1]={parent=w,children=children}
     end
     for _,child in ipairs(children) do scan(child,depth+1) end
@@ -174,6 +177,16 @@ local function grid()
   assert(store)
   local match
   for _,g in ipairs(grids) do
+    if readOnly then
+      local sorted={}
+      for i,child in ipairs(g.children) do sorted[i]=child end
+      table.sort(sorted,function(a,b)
+        local p,q=a:getPosition(),b:getPosition()
+        if p.y~=q.y then return p.y<q.y end
+        return p.x<q.x
+      end)
+      g.children=sorted
+    end
     local first=g.children[1]
     local p=first:getPosition()
     local dx=g.children[2]:getPosition().x-p.x
@@ -214,6 +227,69 @@ local function toggleDock()
   end)
   if ok then message="D opens Dashboard. B opens Backpacks."
   else removeDock() message="No compatible Store grid. Use Main or the dashboard." end
+end
+-- Use live game labels and callbacks. A screenshot cannot establish button identities.
+local function field(w,key)
+  local ok,value=pcall(function()return w[key](w)end)
+  if ok and type(value)=="string" then return value:match("^%s*(.-)%s*$") end
+  return ""
+end
+local function details(w)
+  local tip=field(w,"getTooltip")
+  local id=field(w,"getId")
+  local label=tip:match("^[^\r\n]+") or field(w,"getText")
+  if label=="" and id:find("%a") and not id:match("^widget%d+$") then
+    label=id:gsub("Button$",""):gsub("(%l)(%u)","%1 %2")
+  end
+  return label,tip,id
+end
+local function available(w)
+  return type(w.onClick)=="function" and w:isVisible()
+    and (not w.isEnabled or w:isEnabled())
+    and (not w.isExplicitlyEnabled or w:isExplicitlyEnabled())
+end
+local function gameControls()
+  local ok,g=pcall(grid,true)
+  if not ok then
+    add("Show the grid below Store")
+    add("Retry scan",function()open(11)end)
+    message="No unique game grid visible. Expand the original panel and retry."
+    return
+  end
+  local count,linked=0,0
+  for i,w in ipairs(g.children) do
+    local index=i
+    local label,tip,id=details(w)
+    if not (tip=="TibiaBot dashboard" or tip=="Backpack organizer" or
+      (#dock>0 and index>#g.children-#dock and (label=="D" or label=="B"))) then
+      count=count+1
+      local run
+      local where="Row "..math.ceil(index/5)..", column "..((index-1)%5+1)
+      if label~="" and available(w) then
+        linked=linked+1
+        run=function()
+          local found,current=pcall(grid,true)
+          local button=found and current.children[index]
+          if not button then message="Panel changed. Select Game Interface again." return end
+          local name,_,key=details(button)
+          if name~=label or id~=key or not available(button) then
+            message="Button changed or disabled. Select Game Interface again."
+            return
+          end
+          -- Close the floating window so it cannot obscure the native dialog.
+          hide()
+          if not pcall(function()button:onClick()end) then
+            tell("Use game button "..index)
+          end
+        end
+      end
+      local caption=label~="" and label or where
+      add(index..". "..caption..(run and "" or " [native]"),run,
+          where.." | "..(tip~="" and tip or caption)..(run and "" or " | Use the original game button."))
+    end
+  end
+  hints[11]=linked.." of "..count.." linked | Left to right by row. Select Game Interface to refresh."
+  message=hints[11]
 end
 local function build()
   items={}
@@ -309,6 +385,7 @@ local function build()
     for _,k in ipairs({"Inventory","Supplies","Backpacks","Stash","NPC trade"}) do section(k) end
   elseif tab==7 then section("Collections")
   elseif tab==8 then section("Analytics")
+  elseif tab==11 then gameControls()
   elseif tab==10 then
     if Bags172 and Bags172.controls then Bags172.controls(add) else section("Backpacks") end
   else
@@ -426,7 +503,7 @@ open=function(initial)
   build()
   draw()
   active=true
-  tell("Dashboard open")
+  if tab==11 then text(status,"Dashboard open") else tell("Dashboard open") end
 end
 UI.Button("Open Dashboard",function()
   if not pcall(open) then fallback() end
@@ -436,6 +513,9 @@ UI.Button("Combat controls",function()
 end)
 UI.Button("Backpacks",function()
   if not pcall(open,10) then fallback() end
+end)
+UI.Button("Game Interface",function()
+  if not pcall(open,11) then fallback() end
 end)
 status=UI.Label("Dashboard ready")
 summary=UI.Label("XP/h ?   gp/h ?")

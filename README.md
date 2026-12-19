@@ -1,4 +1,4 @@
-# TibiaBot • 1.9.8 Live hunt status and backpack controls
+# TibiaBot • 1.9.9 [Game Interface](DASHBOARD.md#game-interface)
 
 [Dashboard status and shortcuts](DASHBOARD.md#live-hunt-status) · [Backpack picker](BACKPACKS.md)
 

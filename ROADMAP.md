@@ -42,6 +42,7 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.9.6 | Rookstayer battle list pursuit and configurable rest thresholds | Simulated |
 | 1.9.7 | Rook chase switch and Auto heal recovery | Simulated |
 | 1.9.8 | Live hunt status, optional Store shortcuts and backpack picker | Simulated |
+| 1.9.9 | Game Interface panel for native buttons | Simulated |
 | 2.0 | Multi-client desktop application | Read-only prototype |
 
 ## 1.5 • Combat

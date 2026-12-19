@@ -93,7 +93,7 @@ end
 fail=nil
 rootHeight=420 button("Open Dashboard") assert(w.dead and find(sidebar,"UI: screen small"))
 rootHeight=720 button("Open Dashboard")
-assert(w.visible and #w.nav==10 and #w.cells==16 and w.width==730 and not c and not t)
+assert(w.visible and #w.nav==11 and #w.cells==16 and w.width==730 and not c and not t)
 local function cell(name)find(w.cells,name):onClick()end
 cell("Check window") assert(w.foot.label:find("730 x 504"))
 cell("Start both") assert(c and t)
@@ -102,7 +102,7 @@ w.stopHunt:onClick() assert(not c and not t and HuntPaused)
 cell("Compact sidebar") assert(not header.visible)
 button("Restore sidebar")assert(header.visible)
 w.nav[2]:onClick() cell("Knight OFF")assert(clicks==1 and find(w.cells,"Knight ON"))
-for i=1,10 do w.nav[i]:onClick() assert(not w.dead) end
+for i=1,11 do w.nav[i]:onClick() assert(not w.dead) end
 w.nav[8]:onClick()
 w.nextPage:onClick() assert(w.cells[1].label=="Metric 17")
 w.sizing:onClick() assert(w.width==906 and w.height==592)
@@ -163,7 +163,7 @@ DashboardRows191("Monitor",{})
 button("Open Dashboard")
 cell("Compact sidebar")
 assert(header.visible and w.foot.label:find("No sidebar links"))
-print("PASS: dashboard factory, layout limits, retries, ten pages, commands, paging, position, compact fallback")
+print("PASS: dashboard factory, layout limits, retries, eleven pages, commands, paging, position, compact fallback")
 button("Backpacks")
 assert(w.headline.label:find("Backpacks") and w.live.label:find("Hunt paused"))
 HuntClassView("Rookstayer")
@@ -221,3 +221,35 @@ added[1]:onClick() assert(w.headline.label:find("Overview"))
 w.nav[9]:onClick() cell("Store shortcuts ON")
 assert(added[1].dead and added[2].dead)
 print("PASS: optional native shortcuts, unsupported client fallback and removal")
+local pressed={}
+for i,node in ipairs(grid.nodes) do
+  node.tip="Control "..i
+  function node:getTooltip()return self.tip end
+  function node:onClick()pressed[#pressed+1]=self.tip end
+end
+grid.nodes[2].onClick=nil
+grid.nodes[3].isEnabled=function()return false end
+grid.nodes[4].tip=""
+grid.nodes[21],grid.nodes[1]=grid.nodes[1],grid.nodes[21]
+button("Game Interface")
+assert(w.foot.label:find("19 of 22") and #pressed==0,w.foot.label)
+assert(not find(w.cells,"2. Control 2 [native]").enabled)
+assert(not find(w.cells,"3. Control 3 [native]").enabled)
+assert(not find(w.cells,"4. Row 1, column 4 [native]").enabled)
+grid.nodes[21].tip="Changed"
+cell("1. Control 1")
+assert(#pressed==0 and w.visible and w.foot.label:find("changed"))
+w.nav[11]:onClick()
+cell("1. Changed")
+assert(not w.visible and #pressed==1 and pressed[1]=="Changed")
+button("Game Interface")
+w.nextPage:onClick()
+cell("22. Control 22")
+assert(not w.visible and #pressed==2 and pressed[2]=="Control 22")
+root.nodes[1]:hide()
+button("Game Interface")
+assert(w.foot.label:find("No unique") and #pressed==2)
+root.nodes[1]:show()
+cell("Retry scan")
+assert(w.foot.label:find("19 of 22") and #pressed==2)
+print("PASS: 22 native buttons, visual order, paging, unavailable entries, changed identity and retry")
