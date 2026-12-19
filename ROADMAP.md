@@ -35,6 +35,7 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.8.7 | Double Bestiary and event management | Deferred |
 | 1.9.0 | [Session analytics](ANALYTICS.md) | Preview, simulated |
 | 1.9.1 | [Floating dashboard](DASHBOARD.md) and sidebar fallback | Simulated, live UI check pending |
+| 1.9.2 | Dashboard shortcuts and status on Main | Tab routing simulated, Origins check pending |
 | 2.0 | Multi-client desktop application | Read-only prototype |
 
 ## 1.5 • Combat

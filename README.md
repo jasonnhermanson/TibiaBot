@@ -1,4 +1,4 @@
-# TibiaBot • 1.9.1 Floating dashboard preview
+# TibiaBot • 1.9.2 Floating dashboard preview
 
 [Dashboard setup and Origins compatibility check](DASHBOARD.md)
 

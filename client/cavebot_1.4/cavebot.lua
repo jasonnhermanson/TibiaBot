@@ -77,7 +77,6 @@ end
 local cavebotTab = "Cave"
 local targetingTab = "Target"
 
-setDefaultTab(cavebotTab)
 CaveBot = {} -- global namespace
 CaveBot.Extensions = {}
 -- Load independently so an optional display failure cannot disable the hunt engines.
@@ -85,6 +84,7 @@ if UI.Label and macro then
   local ok=pcall(dofile,"/dashboard/window.lua")
   if not ok then UI.Label("Use sidebar (UI)") end
 end
+setDefaultTab(cavebotTab)
 importStyle("/cavebot/cavebot.otui")
 importStyle("/cavebot/config.otui")
 importStyle("/cavebot/editor.otui")

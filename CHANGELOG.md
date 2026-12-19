@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.2 preview
+
+- Moved Open Dashboard, Combat controls and their status lines from Cave to Main. Added tab checks and Rookstayer coverage.
+
 ## 1.9.1 preview
 
 - Added a native [floating dashboard](DASHBOARD.md) with nine sections, paging, two sizes, compact sidebar and a client capability check. The original sidebar remains available. Live Origins rendering is unverified.

@@ -2,6 +2,7 @@ local path="client/cavebot_1.4/"
 local loadFile=dofile
 local ui=assert(io.open(path.."dashboard/window.otui")):read("*a")
 local sidebar,timers={},{}
+local activeTab
 local parent={getChildren=function()return sidebar end}
 local w,fail,rootWidth,rootHeight,clicks=nil,"style",1280,720,0
 local function widget(title)
@@ -13,7 +14,7 @@ local function widget(title)
     hide=function(self)self.visible=false end,isVisible=function(self)return self.visible end}
 end
 local function add(title,fn)
-  local x=widget(title) x.onClick=fn sidebar[#sidebar+1]=x return x
+  local x=widget(title) x.tab=activeTab x.onClick=fn sidebar[#sidebar+1]=x return x
 end
 UI={Button=add,Label=add,Separator=function()end,TextEdit=function()end}
 local function find(list,label)
@@ -44,10 +45,12 @@ function UI.createWidget(style,p)
   list[#list+1]=x
   return x
 end
-function setDefaultTab()end
+function setDefaultTab(name) activeTab=name end
 function importStyle(name)if name=="/dashboard/window.otui" then assert(fail~="style") end end
 function macro(_,f)timers[#timers+1]=f end
 function dofile(name)
+  if name=="/cavebot/cavebot.lua" then assert(activeTab=="Cave") end
+  if name=="/targetbot/target.lua" then assert(activeTab=="Target") end
   if name=="/dashboard/window.lua" then loadFile(path.."dashboard/window.lua") end
   CaveBot.Recorder={panel=function()end,isOn=function()return false end}
 end
@@ -57,6 +60,10 @@ storage={}
 g_ui={getRootWidget=function()return {getWidth=function()return rootWidth end,getHeight=function()return rootHeight end}end}
 g_game={getLocalPlayer=function()return {}end,getAttackingCreature=function()end}
 loadFile(path.."cavebot.lua")
+for _,title in ipairs({"Open Dashboard","Combat controls","Dashboard ready","XP/h ?   gp/h ?"}) do
+  local actual=find(sidebar,title).tab
+  assert(actual=="Main",title.." landed on "..tostring(actual))
+end
 local c,t=false,false
 CaveBot.isOn=function()return c end
 CaveBot.setOn=function()c=true end
@@ -66,6 +73,11 @@ CaveBot.actionList={getChildCount=function()return 5 end}
 TargetBot={isOn=function()return t end,setOn=function()t=true end,setOff=function()t=false end,
   walkTo=function()end,targetList={getChildCount=function()return 2 end}}
 loadFile(path.."control.lua")
+local rookDone=HuntSection("Rookstayer")
+add("Toggle short chase",function()end)
+rookDone()
+HuntClassView("Rookstayer")
+assert(find(sidebar,"Open Dashboard").tab=="Main")
 local done=HuntSection("Knight")
 local header=find(sidebar,"[+] Knight")
 add("Knight OFF",function(x)clicks=clicks+1 x:setText("Knight ON")end)
@@ -100,10 +112,16 @@ w.width=180 timers[1]() assert(w.dead and header.visible)
 rootWidth=620 rootHeight=480 button("Open Dashboard")
 assert(w.width==604 and w.height==464 and w.pos.x<=16)
 w.onEscape() assert(not w.visible)
+HuntClassView("Rookstayer")
+button("Combat controls")
+assert(w.headline.label:find("Rookstayer") and find(w.cells,"Toggle short chase"))
+w.dismiss:onClick()
+HuntClassView("Knight")
 button("Combat controls")
 assert(w.headline.label:find("Combat") and w.visible)
 w.onEscape()
 DashboardRows191("Knight",{})
+DashboardRows191("Rookstayer",{})
 DashboardRows191("Monitor",{})
 button("Open Dashboard")
 cell("Compact sidebar")
