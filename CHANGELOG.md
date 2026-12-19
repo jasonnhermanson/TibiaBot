@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0 preview
+
+- Four top tabs and expandable Main controls for narrow sidebars.
+- Confirmed rope and dig recordings, assisted tool use, bounded crossing retries, same-floor nearest waypoint selection and blocked-path pauses.
+
 ## 1.5.0 preview
 
 - Added Combat tab and independent saved rotation lists for Paladin, Knight, Druid and Sorcerer. A custom rotation replaces the built-in offensive spell and rune choices while enabled.

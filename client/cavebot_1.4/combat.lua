@@ -1,5 +1,6 @@
 -- Shared attack scheduling. HP helpers always retain their own independent timers.
-setDefaultTab("Combat")
+setDefaultTab("Main")
+local closeSection=HuntSection and HuntSection("Combat") or function()end
 local cfg=storage.combat15 or {slot=1,guard=true,rules={}}
 storage.combat15=cfg
 local roles={"Paladin","Knight","Druid","Sorcerer"}
@@ -143,3 +144,5 @@ custom=macro(200,"Custom rotation",function()
   status:setText(r.word)
   say(r.word)
 end)
+
+closeSection()

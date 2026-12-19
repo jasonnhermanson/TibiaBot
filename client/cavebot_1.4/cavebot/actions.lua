@@ -110,6 +110,7 @@ CaveBot.registerAction("function", "red", function(value, retries, prev)
   return result
 end)
 
+local previousStep, stationary
 CaveBot.registerAction("goto", "green", function(value, retries, prev)
   local pos = regexMatch(value, "\\s*([0-9]+)\\s*,\\s*([0-9]+)\\s*,\\s*([0-9]+),?\\s*([0-9]?)")
   if not pos[1] then
@@ -117,15 +118,12 @@ CaveBot.registerAction("goto", "green", function(value, retries, prev)
     return false
   end
 
-  if CaveBot.Config.get("mapClick") then
-    if retries >= 5 then
-      return false -- tried 5 times, can't get there
-    end
-  else
-    if retries >= 100 then
-      return false -- tried 100 times, can't get there
-    end
+  local function blocked()
+    if CaveBot.Config.get("skipBlocked") then return false end
+    CaveBot.Recorder.blocked()
+    return "pause"
   end
+  if retries>=100 then return blocked() end
 
   local precision = tonumber(pos[1][5])
   pos = {x=tonumber(pos[1][2]), y=tonumber(pos[1][3]), z=tonumber(pos[1][4])}
@@ -148,10 +146,18 @@ CaveBot.registerAction("goto", "green", function(value, retries, prev)
   elseif math.abs(pos.x-playerPos.x) == 0 and math.abs(pos.y-playerPos.y) <= (precision or 1) then
       return true -- already at position
   end
+  -- Only count unsuccessful attempts from the same tile, not time spent in combat.
+  local signature=value.."@"..playerPos.x..","..playerPos.y
+  if retries==0 or previousStep~=signature then stationary=0 end
+  previousStep=signature
+  if not player:isWalking() then stationary=stationary+1 end
+  if stationary>6 then return blocked() end
   -- check if there's a path to that place, ignore creatures and fields
   local path = findPath(playerPos, pos, 40, { ignoreNonPathable = true, precision = 1, ignoreCreatures = true })
   if not path then
-    return false -- there's no way
+    if CaveBot.Config.get("skipBlocked") then return false end
+    CaveBot.delay(500)
+    return "retry"
   end
 
   -- try to find path, don't ignore creatures, don't ignore fields
@@ -166,8 +172,8 @@ CaveBot.registerAction("goto", "green", function(value, retries, prev)
 
   if retries >= 3 then
     -- try to lower precision, find something close to final position
-    local precison = retries - 1
-    if stairs then
+    local precison = math.min(2,retries - 1)
+    if stairs or precision==0 then
       precison = 0
     end
     if CaveBot.walkTo(pos, 50, { ignoreNonPathable = true, precision = precison }) then
@@ -176,7 +182,7 @@ CaveBot.registerAction("goto", "green", function(value, retries, prev)
   end
 
   if not CaveBot.Config.get("mapClick") and retries >= 5 then
-    return false
+    return blocked()
   end
 
   if CaveBot.Config.get("skipBlocked") then

@@ -9,8 +9,8 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.4.1 | Indexed matching, bounded cache, wildcard profiles | Implemented |
 | 1.4.2 | Regional presets and searchable directory | Implemented |
 | 1.5.0 | Combat scheduling, spike guard, custom rotations and hit totals | Preview, simulated |
-| 1.5.x | Combat tuning and live validation | Next |
-| 1.6 | Navigation and recording | Planned |
+| 1.5.x | Combat tuning and live validation | Open |
+| 1.6 | Navigation and recording | Preview, simulated |
 | 1.7 | Inventory and supplies | Planned |
 | 1.8 | Bestiary, tasks and collection goals | Planned |
 | 1.9 | Session analytics | Planned |
@@ -28,7 +28,7 @@ The version numbers below are development milestones. A passing simulation is se
 
 ## Later milestones
 
-- **1.6** Detect stalls, bound retries, recover at nearby same-floor waypoints, and add visual editing, stair, rope and shovel support.
+- **1.6** Implemented bounded retries, nearest-point selection and tool recording. Visual map editing and live transition testing remain open.
 - **1.7** Add resupply, depot and capacity management, protected gear, NPC sales and return routes. Preview any destructive exchange or forge operation first.
 - **1.8** Track Bestiary, Bossiary, tasks, outfits and events. Filter completed hunts and recommend next areas.
 - **1.9** Measure XP, loot, damage, costs and profit per hour. Save session comparisons and reports.

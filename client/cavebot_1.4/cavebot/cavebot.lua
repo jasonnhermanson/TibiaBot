@@ -48,7 +48,12 @@ cavebotMacro = macro(20, function()
       return action.callback(value, actionRetries, prevActionResult)
     end)
     if status then
-      if result == "retry" then
+      if result == "pause" then
+        actionRetries=0
+        CaveBot.resetWalking()
+        CaveBot.setOff()
+        return
+      elseif result == "retry" then
         actionRetries = actionRetries + 1
         retry = true
       elseif type(result) == 'boolean' then

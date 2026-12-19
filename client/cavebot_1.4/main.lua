@@ -1,5 +1,5 @@
 -- main tab
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 setDefaultTab("Main")
 
 UI.Label("Config version: " .. VERSION)
@@ -9,7 +9,8 @@ UI.Separator()
 
 do
 
-setDefaultTab("Stake")
+setDefaultTab("Main")
+local closeSection=HuntSection and HuntSection("Stake") or function()end
 local demons=macro(1000,"Stake Demons",function() end)
 local vampires=macro(1000,"Stake Vampires",function() end)
 local approach=macro(1000,"Stake Walk",function() end)
@@ -118,9 +119,10 @@ macro(250,function()
   label:setText(busy and "Hold in combat" or "Stake tries: "..tries)
 end)
 
+closeSection()
 end
 UI.Separator()
-setDefaultTab("Paladin")
+local closePaladin=HuntSection and HuntSection("Paladin") or function()end
 -- Tibia Origins / Cavebot 1.4. Keep the equipped backpack and quiver open.
 UI.Separator()
 local goal = 500
@@ -643,3 +645,5 @@ holy=macro(1000,"Boss Holy DD",function() end)
 smart=macro(1000,"Smart Damage",function() end)
 aoe=macro(1000,"AoE Only",function() end)
 UI.Separator()
+
+closePaladin()

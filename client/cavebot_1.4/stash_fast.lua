@@ -1,5 +1,6 @@
 -- Fast stash for open loot bags and a depot window.
-if setDefaultTab then setDefaultTab("Stash") end
+if setDefaultTab then setDefaultTab("Main") end
+local closeSection=HuntSection and HuntSection("Stash") or function()end
 do
   UI.Separator()
   local chestID=28750
@@ -139,3 +140,5 @@ do
   macro(50,function() if job then safe(tick) end end)
   UI.Separator()
 end
+
+closeSection()

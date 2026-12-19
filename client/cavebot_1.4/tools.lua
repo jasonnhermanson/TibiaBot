@@ -1,5 +1,6 @@
 -- tools tab
-setDefaultTab("Tools")
+setDefaultTab("Main")
+local closeSection=HuntSection and HuntSection("Tools") or function()end
 
 -- allows to test/edit bot lua scripts ingame, you can have multiple scripts like this, just change storage.ingame_lua
 UI.Button("Ingame macro editor", function(newText)
@@ -149,3 +150,5 @@ UI.TextEdit(storage.autoTradeMessage or "", function(widget, text)
 end)
 
 UI.Separator()
+
+closeSection()

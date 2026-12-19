@@ -80,6 +80,9 @@ CaveBot.Editor.setup = function()
     CaveBot.save()
   end)
 
+  for _,kind in ipairs({"rope","dig"}) do
+    CaveBot.Editor.Actions[kind]={title=kind, description="tool,x,y,z,closed ID,open ID,landing x,y,z",multiline=false}
+  end
   registerAction("label", {
     value="labelName",
     title="Label",

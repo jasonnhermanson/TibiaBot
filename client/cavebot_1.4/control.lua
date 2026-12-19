@@ -42,6 +42,7 @@ end)
 -- Optional, one-way telemetry. No names, coordinates, chat or credentials.
 -- Require an explicit opt-in after every reload.
 UI.Separator()
+local closeSection=HuntSection and HuntSection("Monitor") or function()end
 UI.Label("Monitor slot 1-99")
 local slot, exporting, seq = tonumber(storage.monitorSlot) or 1, false, 0
 local note = UI.Label("Export off")
@@ -83,3 +84,5 @@ macro(1000,function()
     end
   end
 end)
+
+closeSection()
