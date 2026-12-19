@@ -91,6 +91,7 @@ local function edit(name)
     stop(ok and "Saved" or err)
   end)
 end
+function B.editProtected() edit() end
 local function windows()
   local list,seen={},{}
   for _,c in pairs(g_game.getContainers()) do

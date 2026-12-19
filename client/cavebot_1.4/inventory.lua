@@ -40,7 +40,7 @@ local function add(s,it,kind)
   row.total=row.total+n
 end
 
-local function scan()
+local function scan(visit)
   local me=g_game.getLocalPlayer()
   if not me then return nil,"Offline" end
   local s={items={},types=0,bags=0,quiver=0,skipped=0,containers={},time=now}
@@ -76,6 +76,7 @@ local function scan()
         local used=0
         for _,it in ipairs(c:getItems()) do
           add(s,it,kind)
+          if visit and kind=="bags" then visit(c,it,used) end
           used=used+1
         end
         local capacity=c.getCapacity and c:getCapacity()
@@ -91,6 +92,7 @@ local function scan()
   return s
 end
 
+function I.inspect(visit) return scan(visit) end
 function I.snapshot() return latest end
 function I.count(id,kind)
   if not latest then return nil end

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.7 preview
+
+- Added on-demand rarity inspection, shared upgrade protection, readable exchange labels and a forge dust calculator. No sacrifices or dust spending.
+
 ## 1.7.6 preview
 
 - Combined the 1.7.5 manual shop controls with buy-only restock waypoints, per-session budgets and inventory checks. Sales require a separate manual preview and confirmation.

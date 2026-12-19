@@ -1,4 +1,6 @@
-# TibiaBot • 1.7.6 NPC trade and restocking preview
+# TibiaBot • 1.7.7 Rarity and forge preview
+
+[Rarity and forge preview](EXCHANGE.md)
 
 [Shop orders and restock routes](TRADE.md)
 
@@ -63,6 +65,7 @@ lua tests/supplies.lua
 lua tests/organizer.lua
 lua tests/deposits.lua
 lua tests/trade.lua
+lua tests/exchange.lua
 lua tests/rotation.lua
 lua tests/test.lua
 lua tests/stash.lua

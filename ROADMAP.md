@@ -24,8 +24,8 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.7.4 | Compact class menu and integrated Knight controls | Preview, simulated |
 | 1.7.5 | NPC purchasing and selling | Included in 1.7.6, simulated |
 | 1.7.6 | Route-based restocking | Preview, simulated |
-| 1.7.7 | Rarity exchange and forge preview | Next |
-| 1.8 | Bestiary, tasks and collection goals | Planned |
+| 1.7.7 | Rarity exchange and forge preview | Read-only, simulated |
+| 1.8 | Bestiary, tasks and collection goals | Next |
 | 1.9 | Session analytics | Planned |
 | 2.0 | Multi-client desktop application | Read-only prototype |
 
