@@ -25,7 +25,7 @@ TargetBot.Creature.attack = function(params, targets, isLooting) -- params {conf
     return
   end
   if rook then
-    if not isLooting then Rookstayer.walk(creature) end
+    if not isLooting then Rookstayer.walk(creature,params.rookStep) end
     return
   end
   local positioned=Paladin and Paladin.position(creature,isLooting)

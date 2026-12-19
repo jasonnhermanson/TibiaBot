@@ -7,7 +7,7 @@ HuntCell191 < Button
   margin-bottom: 4
 
 HuntDashboard191 < MainWindow
-  text: TibiaBot 1.9.5
+  text: TibiaBot 1.9.6
   width: 730
   height: 504
 

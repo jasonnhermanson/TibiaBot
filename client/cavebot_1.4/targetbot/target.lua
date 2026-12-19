@@ -31,11 +31,15 @@ ui.editor.debug.onClick = function()
   end
 end
 
+local anyMonster={name="Battle list",priority=1,danger=1,maxDistance=12}
 -- main loop, controlled by config
 targetbotMacro = macro(100, function()
   local pos = player:getPosition()
   -- Keep ranged targets visible in crowds. Filter by cached rules before pathfinding.
-  local creatures = g_map.getSpectatorsInRange(pos, false, 6, 6)
+  local rook=Rookstayer and Rookstayer.active()
+  local battle=rook and Rookstayer.battle()
+  local creatures = rook and getSpectators() or g_map.getSpectatorsInRange(pos, false, 6, 6)
+  local limit=rook and Rookstayer.range() or 7
   local highestPriority = 0
   local dangerLevel = 0
   local targets = 0
@@ -44,18 +48,29 @@ targetbotMacro = macro(100, function()
     local path
     if creature:isMonster() and creature:getHealthPercent() > 0 and
        not (Collections18 and Collections18.skip(creature:getName())) and
-       #TargetBot.Creature.getConfigs(creature) > 0 then
+       (battle or #TargetBot.Creature.getConfigs(creature)>0) then
       local dest = creature:getPosition()
       if dest and dest.z == pos.z then
-        path = findPath(pos, dest, 7, {ignoreLastCreature=true, ignoreNonPathable=true, ignoreCost=true})
+        if not rook or math.max(math.abs(pos.x-dest.x),math.abs(pos.y-dest.y))<=limit then
+          path = findPath(pos, dest, limit, {ignoreLastCreature=true, ignoreNonPathable=not rook, ignoreCost=true})
+        end
       end
     end
     if path then
-      local params = TargetBot.Creature.calculateParams(creature, path) -- return {craeture, config, danger, priority}
+      local params
+      if battle and #TargetBot.Creature.getConfigs(creature)==0 then
+        params={creature=creature,config=anyMonster,danger=1,
+          priority=TargetBot.Creature.calculatePriority(creature,anyMonster,path)}
+      else
+        params=TargetBot.Creature.calculateParams(creature,path)
+      end
+      if rook then params.rookStep=path[1] end
       dangerLevel = dangerLevel + params.danger
       if params.priority > 0 then
         targets = targets + 1
-        if params.priority > highestPriority then
+        if params.priority > highestPriority or (rook and params.priority==highestPriority
+          and highestPriorityParams and #path<highestPriorityParams.steps) then
+          params.steps=#path
           highestPriority = params.priority
           highestPriorityParams = params
         end

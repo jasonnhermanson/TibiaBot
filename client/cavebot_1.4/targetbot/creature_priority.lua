@@ -2,7 +2,8 @@ TargetBot.Creature.calculatePriority = function(creature, config, path)
   -- config is based on creature_editor
   local priority = 0
   if Knight and Knight.active() and #path>Knight.range() then return 0 end
-  if Rookstayer and Rookstayer.active() and #path>Rookstayer.range() and not (WaveAim and WaveAim.keep(creature) and #path<=4) then return 0 end
+  local rook=Rookstayer and Rookstayer.active()
+  if rook and #path>Rookstayer.range() then return 0 end
 
   -- extra priority if it's current target
   if g_game.getAttackingCreature() == creature then
@@ -10,7 +11,7 @@ TargetBot.Creature.calculatePriority = function(creature, config, path)
   end
 
   -- check if distance is fine, if not then attack only if already attacked
-  if #path > config.maxDistance then
+  if #path > config.maxDistance and not (rook and Rookstayer.battle()) then
     if config.strictRange then return 0 end
     return priority
   end

@@ -3,6 +3,9 @@ local R={}
 Rookstayer=R
 local cfg=storage.rook16 or {chase=false,rest=true}
 storage.rook16=cfg
+cfg.restAt=cfg.restAt or 40
+cfg.resumeAt=cfg.resumeAt or 70
+cfg.chaseMode=cfg.chaseMode or "Battle list"
 local resting=false
 function R.active()
   return storage.combat15 and storage.combat15.slot==6
@@ -10,20 +13,23 @@ end
 function R.hold()
   if not R.active() or not cfg.rest then resting=false return false end
   local hp=hppercent()
-  if hp<=40 then resting=true elseif hp>=70 then resting=false end
+  if hp<=cfg.restAt then resting=true elseif hp>=cfg.resumeAt then resting=false end
   return resting
 end
-function R.range()
-  if cfg.chase and not R.hold() then return 4 end
-  return 1
+function R.battle()
+  return R.active() and cfg.chaseMode=="Battle list"
 end
-function R.walk(creature)
+function R.range()
+  if HuntPaused or R.hold() or cfg.chaseMode=="Adjacent" then return 1 end
+  return 12
+end
+function R.walk(creature,step)
   if R.range()==1 or player:isWalking() then return end
-  local q=creature:getPosition()
-  if not q then return end
-  local p=player:getPosition()
-  if p.z~=q.z or math.max(math.abs(p.x-q.x),math.abs(p.y-q.y))<=1 then return end
-  TargetBot.walkTo(q,4,{precision=1,ignoreNonPathable=false})
+  local p,q=player:getPosition(),creature:getPosition()
+  if not p or not q or p.z~=q.z or math.max(math.abs(p.x-q.x),math.abs(p.y-q.y))<=1 then return end
+  -- Use the path already checked by TargetBot. Never step onto the monster.
+  if type(step)=="number" and walk then return walk(step) end
+  TargetBot.walkTo(q,R.range(),{precision=1,ignoreLastCreature=true,ignoreNonPathable=false})
 end
 setDefaultTab("Main")
 local finish=HuntSection("Rookstayer")
@@ -103,6 +109,50 @@ button(function()return "Always heal" end,"always",
   function()book.always=not book.always end)
 edit("wave","Edit Fire Wave")
 toggle("wave","Auto Fire Wave","Aim at the most monsters before casting. Replaces regular Rook attacks.")
+local health,notice
+local function showRest()
+  local label=notice or (not cfg.rest and "Rest disabled" or
+    (resting and ("Resting until "..cfg.resumeAt.."%") or "Rest ready"))
+  health:setText(label)
+end
+button(function()return "Chase: "..cfg.chaseMode end,nil,
+  "Battle list includes visible monsters. Profile follows Target rules. Adjacent stays in melee range.",function()
+    cfg.chaseMode=({["Battle list"]="Profile",Profile="Adjacent",Adjacent="Battle list"})[cfg.chaseMode] or "Battle list"
+  end)
+button(function()return cfg.rest and "HP rest ON" or "HP rest OFF" end,nil,
+  "Hold route movement, pursuit and offensive spells at low health.",function()
+    cfg.rest=not cfg.rest
+    notice=nil
+    R.hold()
+    showRest()
+  end)
+local function threshold(key,title)
+  button(function()return title..cfg[key].."%" end,nil,"Enter a percentage, or both thresholds as 50,85.",function()
+    UI.MultilineEditorWindow(tostring(cfg[key]),{title=title.."HP",
+      description="Enter 1 to 100, or both as 50,85. Resume must be higher than rest."},function(raw)
+      if type(raw)~="string" then return end
+      local low,high=raw:match("^%s*(%d+)%s*%%?%s*,%s*(%d+)%s*%%?%s*$")
+      if not low then
+        local value=raw:match("^%s*(%d+)%s*%%?%s*$")
+        if key=="restAt" then low,high=value,cfg.resumeAt else low,high=cfg.restAt,value end
+      end
+      low,high=tonumber(low),tonumber(high)
+      if not low or not high or low<1 or low>=high or high>100 then
+        notice="Need 1 <= rest < resume <= 100"
+        return showRest()
+      end
+      cfg.restAt,cfg.resumeAt=low,high
+      notice=nil
+      R.hold()
+      update()
+      showRest()
+    end)
+  end)
+end
+threshold("restAt","Rest at ")
+threshold("resumeAt","Resume at ")
+health=UI.Label("Rest ready")
+showRest()
 button(function()return "Wave range: "..book.waveRange end,nil,"Cycle maximum straight-line distance from 1 to 7 tiles.",
   function()book.waveRange=book.waveRange%7+1 end)
 report=UI.Label("Rook spells off")
@@ -170,14 +220,6 @@ UI.Button("Edit Rook rotation",function()
     report:setText("Enable Auto attack")
   end)
 end)
-local mode=UI.Label("")
-local health=UI.Label("")
-local function refresh()
-  mode:setText(cfg.chase and "Chase up to 4" or "Adjacent only")
-  health:setText(not cfg.rest and "Rest off" or (resting and "Rest until 70%" or "Rest at 40%"))
-end
-UI.Button("Toggle short chase",function()cfg.chase=not cfg.chase refresh()end)
-UI.Button("Toggle HP rest",function()cfg.rest=not cfg.rest resting=false refresh()end)
 local function urgentHeal(hp)
   return hp<100 and hp<=book.hp
 end
@@ -249,10 +291,8 @@ function R.cast()
 end
 macro(200,R.cast)
 
-refresh()
 macro(250,function()
-  local was=resting
   if g_game.getLocalPlayer() then R.hold() end
-  if health.setText and (was~=resting or R.active()) then refresh() end
+  showRest()
 end)
 finish()

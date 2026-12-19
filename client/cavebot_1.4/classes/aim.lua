@@ -75,6 +75,9 @@ function A.track(mob,looting)
   local me=g_game.getLocalPlayer()
   local p,q=me and me:getPosition(),mob:getPosition()
   if not p or not q or p.z~=q.z or math.max(math.abs(p.x-q.x),math.abs(p.y-q.y))>reach+1 then return false end
+  -- Let melee pursuit close the gap before borrowing movement for a better shot.
+  if Rookstayer and Rookstayer.active() and Rookstayer.range()>1
+    and math.max(math.abs(p.x-q.x),math.abs(p.y-q.y))>1 then return now<settle end
   tracked,untilTime=mob:getId(),now+250
   return true
 end

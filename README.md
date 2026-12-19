@@ -1,4 +1,6 @@
-# TibiaBot • 1.9.5 Rookstayer healing controls
+# TibiaBot • 1.9.6 Rookstayer chase and rest controls
+
+[Battle list pursuit and rest percentages](DASHBOARD.md#rookstayer-chase-and-rest)
 
 [Configure spells and optional movement](DASHBOARD.md#aiming-waves-and-beams)
 

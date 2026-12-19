@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.6
+
+- Rookstayer now defaults to Battle list pursuit even on upgrades. Select Profile for named targets or Adjacent for melee-only targeting. Added editable rest and resume percentages. Wave positioning yields to pursuit until melee range.
+
 ## 1.9.5
 
 - Click the Rookstayer healing percentage to edit it. Always heal has its own switch. A 100% threshold allows attacks between heals at full health.
