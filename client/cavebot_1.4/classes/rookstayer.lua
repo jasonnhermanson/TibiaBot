@@ -87,12 +87,25 @@ local function toggle(kind,title,tip)
 end
 edit("heal","Edit heal spell")
 toggle("heal","Auto heal","Repeat healing at the chosen HP or continuously in Always mode.")
-button(function()return book.always and "Heal mode: Always" or "Heal at "..book.hp.."% or less" end,nil,
-  "Switch between HP threshold and repeating even at full health.",function()book.always=not book.always end)
+button(function()return "Heal at "..book.hp.."% or less" end,nil,
+  "Edit the HP threshold. Always heal also casts above it.",function()
+    UI.MultilineEditorWindow(tostring(book.hp),{title="Heal at or below",
+      description="Enter a whole HP percentage from 1 to 100, for example 85."},function(raw)
+      local hp=type(raw)=="string" and tonumber(raw:match("^%s*(%d+)%s*%%?%s*$") or "")
+      if not hp or hp<1 or hp>100 then return report:setText("Enter 1 to 100") end
+      book.hp=hp
+      update()
+      report:setText("Heal at "..hp.."%")
+    end)
+  end)
+button(function()return "Always heal" end,"always",
+  "With Auto heal on, repeat even at full HP. Switch off to use the threshold only.",
+  function()book.always=not book.always end)
 edit("wave","Edit Fire Wave")
 toggle("wave","Auto Fire Wave","Aim at the most monsters before casting. Replaces regular Rook attacks.")
 button(function()return "Wave range: "..book.waveRange end,nil,"Cycle maximum straight-line distance from 1 to 7 tiles.",
   function()book.waveRange=book.waveRange%7+1 end)
+report=UI.Label("Rook spells off")
 UI.Button("Rook spell limits",function()
   local values=table.concat({book.hp,book.reserve,book.healDelay,book.attackDelay,book.range},",")
   UI.MultilineEditorWindow(values,{title="Rook spell limits",
@@ -107,7 +120,6 @@ UI.Button("Rook spell limits",function()
     report:setText("Limits saved")
   end)
 end)
-report=UI.Label("Rook spells off")
 local function delayButton(kind,label)
   local key=kind.."Delay"
   button(function()return label.." "..book[key].." ms" end,nil,"Minimum time between requests. 1000 ms is one second.",function()
@@ -166,8 +178,11 @@ local function refresh()
 end
 UI.Button("Toggle short chase",function()cfg.chase=not cfg.chase refresh()end)
 UI.Button("Toggle HP rest",function()cfg.rest=not cfg.rest resting=false refresh()end)
+local function urgentHeal(hp)
+  return hp<100 and hp<=book.hp
+end
 function R.blockAttack()
-  return R.hold() or (book.healOn and spell(book.heal) and hppercent()<=book.hp)
+  return R.hold() or (book.healOn and spell(book.heal) and urgentHeal(hppercent()))
 end
 function R.cast()
   if not R.active() or not Combat15 then return end
@@ -177,8 +192,8 @@ function R.cast()
   if not book.healOn and not book.attackOn and not book.waveOn and not (WaveAim and WaveAim.listOn()) then return report:setText("Rook spells off") end
   local hp=hppercent()
   if hp<=0 or me:getMana()<=0 then return report:setText("Waiting") end
-  local urgent=hp<=book.hp and not (book.always and hp==100)
-  if book.healOn and spell(book.heal) and (urgent or book.always) then
+  local urgent=urgentHeal(hp)
+  if book.healOn and spell(book.heal) and (hp<=book.hp or book.always) then
     if now>=nextHeal then
       if TargetBot.saySpell(book.heal,500) then
         nextHeal=now+book.healDelay

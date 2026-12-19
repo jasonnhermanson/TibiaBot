@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.5
+
+- Click the Rookstayer healing percentage to edit it. Always heal has its own switch. A 100% threshold allows attacks between heals at full health.
+
 ## 1.9.4 preview
 
 - Added four-direction hit estimates, configurable waves and beams, optional single-step positioning, and per-class spell lists.

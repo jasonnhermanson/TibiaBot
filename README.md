@@ -1,4 +1,4 @@
-# TibiaBot • 1.9.4 Wave and beam aiming preview
+# TibiaBot • 1.9.5 Rookstayer healing controls
 
 [Configure spells and optional movement](DASHBOARD.md#aiming-waves-and-beams)
 

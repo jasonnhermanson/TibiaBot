@@ -38,6 +38,7 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.9.2 | Dashboard shortcuts and status on Main | Rookstayer dashboard visible on Origins |
 | 1.9.3 | Rook spell editors, continuous healing and directional Fire Wave | Simulated, live casting pending |
 | 1.9.4 | Directional waves and beams with optional positioning | Simulated, Origins tuning pending |
+| 1.9.5 | Direct Rookstayer healing threshold and separate Always heal switch | Simulated |
 | 2.0 | Multi-client desktop application | Read-only prototype |
 
 ## 1.5 • Combat
