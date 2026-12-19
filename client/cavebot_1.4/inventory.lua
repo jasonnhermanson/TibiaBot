@@ -6,6 +6,7 @@ Inventory17=I
 local cfg=storage.inventory17 or {}
 storage.inventory17=cfg
 local latest
+local previous,revision={},0
 
 local function source(c,worn)
   local name=c:getName():lower()
@@ -60,12 +61,16 @@ local function scan()
     end
     s.equipment=true
   end
-  local seen={}
+  local seen,windows={},{}
+  local changed=false
   for _,c in pairs(g_game.getContainers()) do
     if not seen[c] then
       seen[c]=true
       local kind=source(c,worn)
       if kind then
+        local page=c.getFirstIndex and c:getFirstIndex() or 0
+        windows[c]=kind.."/"..page
+        if previous[c]~=windows[c] then changed=true end
         s[kind]=s[kind]+1
         local used=0
         for _,it in ipairs(c:getItems()) do
@@ -78,6 +83,10 @@ local function scan()
       else s.skipped=s.skipped+1 end
     end
   end
+  for c in pairs(previous) do if not windows[c] then changed=true end end
+  if changed then revision=revision+1 end
+  previous=windows
+  s.revision=revision
   return s
 end
 
@@ -181,5 +190,10 @@ UI.Button("All visible items",function()
   UI.MultilineEditorWindow(table.concat(lines,"\n"),{title="Inventory snapshot",
     description="Copy this report if needed. Edits are discarded."},function()end)
 end)
-macro(1000,refresh)
+I.refresh=refresh
+I.watches=watches
+macro(1000,function()
+  refresh()
+  if Supply17 then Supply17.update(latest) end
+end)
 finish()

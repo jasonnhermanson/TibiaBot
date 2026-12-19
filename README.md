@@ -1,4 +1,6 @@
-# TibiaBot • 1.7.0 Inventory preview
+# TibiaBot • 1.7.1 Supplies preview
+
+[Supply alerts](SUPPLIES.md)
 
 [Inventory setup](INVENTORY.md)
 
@@ -49,6 +51,7 @@ lua tests/combat.lua
 lua tests/paladin.lua
 lua tests/knight.lua
 lua tests/inventory.lua
+lua tests/supplies.lua
 lua tests/rotation.lua
 lua tests/test.lua
 lua tests/stash.lua

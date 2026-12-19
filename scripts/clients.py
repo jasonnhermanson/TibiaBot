@@ -25,6 +25,7 @@ def build(out, classes, first=1, profiles=None):
         z.write(root/'PALADIN.md','PALADIN.md')
         z.write(root/'KNIGHT.md','KNIGHT.md')
         z.write(root/'INVENTORY.md','INVENTORY.md')
+        z.write(root/'SUPPLIES.md','SUPPLIES.md')
         for slot,role in enumerate(classes,first):
             folder=f'TB{slot:02}_{role}'
             items=files.copy()

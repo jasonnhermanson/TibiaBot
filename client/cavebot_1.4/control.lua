@@ -20,6 +20,7 @@ local function pause()
   local enemy = g_game.getAttackingCreature()
   if enemy and enemy:isMonster() then g_game.cancelAttack() end
 end
+PauseHunt17=pause
 UI.Button("Pause hunt", pause)
 UI.Button("Start both", function()
   if not ready() then return end

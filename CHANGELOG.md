@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1 preview
+
+- Added per-profile thresholds for item counts, active ammunition and free capacity. Optional hunt pause waits for three critical scans and a clear screen.
+
 ## 1.7.0 preview
 
 - Added shared visible inventory counts, equipped items, open bag and quiver totals, free capacity, profile watch lists and a copyable snapshot.
