@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.5 preview
+
+- Moved Paladin combat and gear management into a class module. Added optional exact-name boss swapping, separate quiver targets and range controls. Pausing the hunt suspends gear management.
+
 ## 1.6.4 preview
 
 - Added class-specific action lists with item fallback, rotation import, preview, priority and cycle modes.

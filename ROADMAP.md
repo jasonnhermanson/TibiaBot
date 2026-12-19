@@ -15,6 +15,7 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.6.2 | Independent client folders and Rookstayer module | Preview, simulated |
 | 1.6.3 | Rookstayer spellbook and rotations | Preview, simulated |
 | 1.6.4 | Class action editor and item rotations | Preview, simulated |
+| 1.6.5 | Dedicated Paladin module, range controls, ammo goals and boss swaps | Preview, simulated |
 | 1.7 | Inventory and supplies | Planned |
 | 1.8 | Bestiary, tasks and collection goals | Planned |
 | 1.9 | Session analytics | Planned |

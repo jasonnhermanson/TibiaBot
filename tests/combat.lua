@@ -12,7 +12,10 @@ function hppercent()return 100 end manapercent=hppercent
 function moveToSlot(it)if not blocked then w,p.items[1]=it,w end end
 g_game={getContainers=function()return {q,p}end,getAttackingCreature=function()end,move=function(it,dest,n)assert(it.getCount()==n) local src=dest==p and q or p for i,v in ipairs(src.items)do if it==v then table.remove(src.items,i)break end end table.insert(dest.items,it)end}
 function run(n)for i=1,n do now=now+1600 tick()end end
-dofile('client/cavebot_1.4/main.lua')
+local loadClient=dofile
+function dofile(path) return loadClient("client/cavebot_1.4"..path) end
+dofile("/main.lua")
+dofile=loadClient
 w=item(3) q.items={item(5,100)} buttons['Learn bow + arrows']()
 w=item(4) q.items={item(6,100)} buttons['Learn xbow + Spectral']()
 p.items={item(3)} for i=1,5 do table.insert(p.items,item(5,100))end

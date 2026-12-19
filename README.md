@@ -1,4 +1,6 @@
-# TibiaBot • 1.6.4 action editor preview
+# TibiaBot • 1.6.5 Paladin preview
+
+[Paladin setup](PALADIN.md)
 
 [Action editor](ACTIONS.md)
 
@@ -40,6 +42,7 @@ lua tests/navigation.lua
 lua tests/menu.lua
 lua tests/run.lua
 lua tests/combat.lua
+lua tests/paladin.lua
 lua tests/rotation.lua
 lua tests/test.lua
 lua tests/stash.lua

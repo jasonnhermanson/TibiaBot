@@ -16,7 +16,10 @@ local block=false
 function findPath(p,t,limit,opts)assert(opts.precision==1)if not block then return {t.x>x and 1 or -1} end end
 function walk(d)steps=steps+1 x=x+d end
 function useWith(s,b)assert(s==5942) for k,v in pairs(bodies)do if v==b then assert(math.abs(k-x)<=1) used=used+1 if remove then bodies[k]=nil end return end end error('stale')end
-dofile('client/cavebot_1.4/main.lua')
+local loadClient=dofile
+function dofile(path) return loadClient("client/cavebot_1.4"..path) end
+dofile("/main.lua")
+dofile=loadClient
 assert(switches['Stake Walk'] and switches['Stake Demons'] and switches['Stake Vampires'] and switches['Smart Damage'])
 local function run(n)for i=1,n do now=now+250 tick()end end
 switches['Stake Vampires']=false
