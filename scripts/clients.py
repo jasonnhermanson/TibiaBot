@@ -35,6 +35,7 @@ def build(out, classes, first=1, profiles=None):
         z.write(root/'SUPPLIES.md','SUPPLIES.md')
         z.write(root/'BACKPACKS.md','BACKPACKS.md')
         z.write(root/'DEPOT.md','DEPOT.md')
+        z.write(root/'TRADE.md','TRADE.md')
         for slot,role in enumerate(classes,first):
             folder=profile_name(slot,role)
             items=files.copy()

@@ -24,7 +24,7 @@ local function add(s,it,kind)
   local id=it:getId()
   local row=s.items[id]
   if not row then
-    row={id=id,bags=0,quiver=0,equipped=0,total=0}
+    row={tradeStack=true,id=id,bags=0,quiver=0,equipped=0,total=0}
     if it.getName then
       local ok,name=pcall(function()return it:getName()end)
       if ok and type(name)=="string" then row.name=name:gsub("%c"," "):sub(1,48) end
@@ -34,6 +34,7 @@ local function add(s,it,kind)
   end
   -- Charges and fluid types on a single non-stackable are not quantities.
   local n=1
+  if not it.isStackable or not it:isStackable() or (it.isContainer and it:isContainer()) then row.tradeStack=false end
   if not it.isStackable or it:isStackable() then n=math.max(1,it:getCount()) end
   row[kind]=row[kind]+n
   row.total=row.total+n

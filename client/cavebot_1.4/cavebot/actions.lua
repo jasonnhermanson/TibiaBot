@@ -272,3 +272,8 @@ CaveBot.registerAction("say", "#FF55FF", function(value, retries, prev)
   say(value)
   return true
 end)
+
+CaveBot.registerAction("restock", "#79D8FF", function(value)
+  if not Shop175 then return "pause" end
+  return Shop175.waypoint(value)
+end)

@@ -75,6 +75,15 @@ do
     end
     return box or empty or it:isStackable()
   end
+  function StashSaleAllowed(id)
+    if not rules or (rules[id] and rules[id].reserve>0) then return false end
+    for _,c in pairs(g_game.getContainers()) do
+      for _,it in ipairs(c:getItems()) do
+        if it:getId()==id and not eligible(it) then return false end
+      end
+    end
+    return true
+  end
   local function destination(id)
     local found,owner
     for _,c in pairs(g_game.getContainers()) do
@@ -135,6 +144,7 @@ do
     return v.n.." x "..v.id.." -> "..(v.box or "stash")
   end
   local function plan()
+    if Shop175 and Shop175.busy() then return nil,"Trade active" end
     if not rules then return nil,"Invalid rules" end
     if Bags172 and Bags172.busy() then return nil,"Sorting active" end
     if storage.bags172 and not Bags172 then return nil,"Check organizer" end

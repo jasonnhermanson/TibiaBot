@@ -1,4 +1,6 @@
-# TibiaBot • 1.7.4 Knight interface preview
+# TibiaBot • 1.7.6 NPC trade and restocking preview
+
+[Shop orders and restock routes](TRADE.md)
 
 [Knight controls and installation](KNIGHT.md)
 
@@ -60,6 +62,7 @@ lua tests/inventory.lua
 lua tests/supplies.lua
 lua tests/organizer.lua
 lua tests/deposits.lua
+lua tests/trade.lua
 lua tests/rotation.lua
 lua tests/test.lua
 lua tests/stash.lua

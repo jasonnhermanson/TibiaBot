@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.6 preview
+
+- Combined the 1.7.5 manual shop controls with buy-only restock waypoints, per-session budgets and inventory checks. Sales require a separate manual preview and confirmation.
+
 ## 1.7.4 preview
 
 - Added compact class filtering, a Knight guide, colored switches, attack modes, range controls and optional priority healing. Knight now owns its rotation while enabled.

@@ -10,6 +10,7 @@ local mode=UI.Label("Alerts only")
 local detail=UI.Label("Edit limits")
 local message=UI.Label("")
 local armed,baseline,streaks=false,nil,{}
+function S.pauseArmed()return armed end
 local report=""
 local colors={["OK"]="#85db96",LOW="#ffce60",CRIT="#ff7272",CHECK="#bfbfbf"}
 local function display(text,level)
@@ -45,6 +46,13 @@ local function parse(text)
   return rules
 end
 local rules=parse(cfg.text or "") or {}
+function S.low(id)
+  for _,r in ipairs(rules) do if tonumber(r.key)==id then return r.warn end end
+end
+function S.tracked(id)
+  for _,r in ipairs(rules) do if tonumber(r.key)==id then return true end end
+  return false
+end
 local function disarm(reason)
   armed,baseline,streaks=false,nil,{}
   mode:setText("Alerts only")
@@ -159,6 +167,7 @@ UI.Button("Supply report",function()
 end)
 UI.Button("Auto pause on/off",function()
   if armed then return disarm("Pause off") end
+  if Shop175 and Shop175.armed() then return message:setText("Disarm restock") end
   if #rules==0 then return message:setText("Edit limits first") end
   if not PauseHunt17 then return message:setText("Update control.lua") end
   local why=check()

@@ -113,6 +113,7 @@ local function describe(b)
   return b.c:getName().." ["..b.id.."]"
 end
 local function allowed()
+  if Shop175 and Shop175.busy() then return "Trade active" end
   if not g_game.getLocalPlayer() then return "Offline" end
   if StashBusy172 and StashBusy172() then return "Stash active" end
   if g_game.getAttackingCreature() then return "Combat" end

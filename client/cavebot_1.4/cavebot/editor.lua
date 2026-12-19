@@ -83,6 +83,7 @@ CaveBot.Editor.setup = function()
   for _,kind in ipairs({"rope","dig"}) do
     CaveBot.Editor.Actions[kind]={title=kind, description="tool,x,y,z,closed ID,open ID,landing x,y,z",multiline=false}
   end
+  registerAction("restock", {value="check",title="Restock",description="check at hunt exit or buy beside merchant",multiline=false})
   registerAction("label", {
     value="labelName",
     title="Label",
