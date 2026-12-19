@@ -117,3 +117,39 @@ buttons["Edit Rook rotation"]() edit("invalid")
 assert(storage.rook16.book.rotation:find("test high"))
 buttons["Paladin"]() now=70000 R.cast() assert(#output==n+3)
 print("PASS: Rook spells, heal priority, pause, cooldown fallback, mana, class lock")
+local actionTick
+function macro(_,cb)actionTick=cb end
+local have=true
+function findItem(id)return have and id==1234 end
+function useWith(id,mob)assert(id==1234 and mob==target)output[#output+1]="rune"end
+dofile('client/cavebot_1.4/classes/actions.lua')
+local A=ClassActions
+assert(not A.active())
+assert(not A.parse('item:0, 2000'))
+assert(not A.parse('!logout, 2000'))
+buttons['Edit actions']()
+edit('test first, 8100\nitem:1234, 2100\ntest last, 2100')
+local size=#output
+buttons['Preview next']()
+assert(#output==size)
+buttons['Actions on / off']()
+assert(A.active() and C.isCustom())
+buttons['Knight']() assert(C.paladin())
+actionTick() assert(output[#output]=='test first')
+now=now+2200 actionTick() assert(output[#output]=='rune')
+now=now+2200 have=false actionTick() assert(output[#output]=='test last')
+buttons["Edit actions"]()
+edit("invalid") assert(not A.active() and storage.actions164.Paladin.text:find('test first'))
+buttons["Edit actions"]()
+edit("one, 2100\ntwo, 2100")
+buttons["Priority / Cycle"]()
+buttons["Actions on / off"]()
+for _,word in ipairs({'one','two','one'}) do now=now+2200 actionTick() assert(output[#output]==word) end
+buttons["Actions on / off"]()
+buttons["Rookstayer"]()
+buttons["Import rotation"]()
+assert(storage.actions164.Rookstayer.text:find('test high'))
+buttons["Actions on / off"]()
+now=now+9000 hp=70 size=#output actionTick() assert(#output==size)
+hp=100 actionTick() assert(output[#output]=="test high")
+print("PASS: action priorities, cycle, preview, item fallback, isolated import and HP hold")

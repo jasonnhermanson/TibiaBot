@@ -69,3 +69,5 @@ dofile("/targetbot/walking.lua")
 -- main targetbot file, must be last
 dofile("/targetbot/target.lua")
 dofile("/classes/rookstayer.lua")
+
+dofile("/classes/actions.lua")

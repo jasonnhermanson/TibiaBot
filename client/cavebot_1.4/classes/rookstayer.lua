@@ -117,6 +117,9 @@ UI.Button("Edit Rook rotation",function()
     report:setText("Enable Attack")
   end)
 end)
+function R.blockAttack()
+  return R.hold() or (book.healOn and spell(book.heal) and hppercent()<=book.hp)
+end
 function R.cast()
   if not R.active() or not Combat15 then return end
   loadRotation()
@@ -132,6 +135,7 @@ function R.cast()
     end
     return
   end
+  if ClassActions and ClassActions.active() then return end
   if not book.attackOn or (#rotation==0 and not spell(book.attack)) then return report:setText("Heal ready") end
   if HuntPaused or not TargetBot.isOn() or R.hold() or Combat15.reason() or now<nextAttack then return report:setText("Attack held") end
   if me:getMana()*100<=me:getMaxMana()*book.reserve then return report:setText("Mana reserve") end

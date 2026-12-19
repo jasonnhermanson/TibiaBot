@@ -6,7 +6,7 @@ import argparse
 root=Path(__file__).resolve().parents[1]
 base=root/'client/cavebot_1.4'
 roles={'Paladin':1,'Knight':2,'Druid':3,'Sorcerer':4,'Monk':5,'Rookstayer':6}
-order=['Paladin','Rookstayer','Knight','Druid','Sorcerer','Monk']
+order=['Paladin','Rookstayer','Knight','Druid','Sorcerer']
 
 def build(out, classes, first=1, profiles=None):
     if not classes or not 1<=first<=100-len(classes):
@@ -21,6 +21,7 @@ def build(out, classes, first=1, profiles=None):
         files[name]=(base/name).read_bytes()
     with ZipFile(out,'w',ZIP_DEFLATED) as z:
         z.write(root/'MULTICLIENT.md','MULTICLIENT.md')
+        z.write(root/'ACTIONS.md','ACTIONS.md')
         for slot,role in enumerate(classes,first):
             folder=f'TB{slot:02}_{role}'
             items=files.copy()

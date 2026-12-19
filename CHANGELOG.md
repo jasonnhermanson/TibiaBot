@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.4 preview
+
+- Added class-specific action lists with item fallback, rotation import, preview, priority and cycle modes.
 ## 1.6.3 preview
 
 - Added optional Rookstayer attack and healing words, editable prioritized rotations and per-client casting limits.

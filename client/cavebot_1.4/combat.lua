@@ -72,7 +72,8 @@ function C.parse(text)
 end
 local function rules() return cfg.rules[key()] or "" end
 local rotation=C.parse(rules()) or {}
-function C.isCustom() return cfg.slot~=6 and custom and custom:isOn() end
+function C.className() return key() end
+function C.isCustom() return (ClassActions and ClassActions.active()) or cfg.slot~=6 and custom and custom:isOn() end
 function C.paladin() return cfg.slot==1 end
 function C.heal() healUntil=now+650 end
 function C.reserve(t) ammoUntil=math.max(t,ammoUntil) end
@@ -103,6 +104,7 @@ end)
 for i,name in ipairs(roles) do
   local slot=i
   UI.Button(name,function()
+    if ClassActions and ClassActions.active() then return selectedStatus:setText("Turn actions off") end
     if custom and custom:isOn() then return selectedStatus:setText("Turn rotation off") end
     cfg.slot=slot
     rotation=C.parse(rules()) or {}
@@ -190,6 +192,7 @@ UI.Button("Load starter",function()
   status:setText(key().." ready")
 end)
 custom=macro(200,"Custom rotation",function()
+  if ClassActions and ClassActions.active() then return end
   if cfg.slot==6 then return status:setText("See Rookstayer") end
   local me=g_game.getLocalPlayer()
   if not me then return end

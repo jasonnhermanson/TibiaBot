@@ -1,4 +1,6 @@
-# TibiaBot • 1.6.3 Rookstayer spells preview
+# TibiaBot • 1.6.4 action editor preview
+
+[Action editor](ACTIONS.md)
 
 [Multi-client setup and Rookstayer](MULTICLIENT.md)
 
