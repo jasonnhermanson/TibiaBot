@@ -17,7 +17,8 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.6.4 | Class action editor and item rotations | Preview, simulated |
 | 1.6.5 | Dedicated Paladin module, range controls, ammo goals and boss swaps | Preview, simulated |
 | 1.6.6 | Knight melee, rotations, taunting and defensive spells | Preview, simulated |
-| 1.7 | Inventory and supplies | Next |
+| 1.7.0 | Visible inventory, watch lists and free capacity | Preview, simulated |
+| 1.7.1 | Low supply thresholds and alerts | Next |
 | 1.8 | Bestiary, tasks and collection goals | Planned |
 | 1.9 | Session analytics | Planned |
 | 2.0 | Multi-client desktop application | Read-only prototype |

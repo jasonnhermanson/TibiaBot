@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0 preview
+
+- Added shared visible inventory counts, equipped items, open bag and quiver totals, free capacity, profile watch lists and a copyable snapshot.
+
 ## 1.6.6 preview
 
 - Added a Knight module with adjacent targeting, optional short chase, editable melee attacks, taunt and low-health defense. Inventory and supplies are next.

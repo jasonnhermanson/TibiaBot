@@ -1,4 +1,6 @@
-# TibiaBot • 1.6.6 Knight preview
+# TibiaBot • 1.7.0 Inventory preview
+
+[Inventory setup](INVENTORY.md)
 
 [Knight setup](KNIGHT.md)
 
@@ -46,6 +48,7 @@ lua tests/run.lua
 lua tests/combat.lua
 lua tests/paladin.lua
 lua tests/knight.lua
+lua tests/inventory.lua
 lua tests/rotation.lua
 lua tests/test.lua
 lua tests/stash.lua
