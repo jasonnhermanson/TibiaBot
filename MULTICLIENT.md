@@ -17,3 +17,20 @@ HP rest holds new CaveBot walking and target pursuit at 40% HP or lower. It rele
 ## Build additional copies
 
 From the repository run `python scripts/clients.py --first 7 --classes Paladin Paladin Rookstayer` for fresh slots 7–9. The public generator includes sample profiles only. Keep personal routes, settings and character data out of Git.
+
+## 1.6.3 • Rookstayer spells
+
+Under Main → Rookstayer enter your server's spell words. Both switches start off. Use Toggle Heal for self-healing and Toggle Attack for offense. Updating a field disables its switch. TargetBot must be on for attack spells. Healing continues during Pause hunt and takes priority below or at the configured HP threshold. Toggle Heal off separately if needed. Do not enable the regular vocation Custom rotation.
+
+Use Attack words for one single-target spell, or Edit Rook rotation for a priority list. Each line accepts spell words followed by a comma and the cooldown in milliseconds. Replace these placeholders with learned server spells.
+
+    strong spell, 8000
+    regular spell, 2100
+
+Save and press Toggle Attack. Earlier ready spells win. An active list overrides Attack words. Save an empty list to return to single-spell mode. Simple entries use the configured range and check the mana percentage before casting. Use advanced rules to reserve mana after costs.
+
+    words|mana|cooldownMs|range|minimumNearby|target
+
+Use zero for a single target and a positive number for player-centered area spells. Use * for any monster. Exact names take precedence. Area rules skip if another player is visible. The client does not detect learned spells or confirm casts. Never put key names or commands in the spell fields.
+
+Rook spell limits defaults are 75,20,1100,2100,1 (heal HP%, mana reserve %, minimum heal interval in ms, minimum attack interval in ms, simple attack range). The interval is shared across attack spells. Enter your own server values. The melee/chase policy still controls target acquisition. Manual Origins multi-action hotkeys remain separate and their cooldowns cannot be tracked here.

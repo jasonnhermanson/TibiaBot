@@ -85,4 +85,35 @@ assert(not storage.combat15.rules.Rookstayer)
 local previous=#output
 HuntPaused=false enabled=true now=now+3000 cast()
 assert(not C.isCustom() and #output==previous)
-print("PASS: Rookstayer has no custom spells")
+print("PASS: Rookstayer bypasses vocation rotation")
+local entries={}
+UI.TextEdit=function(_,cb) entries[#entries+1]=cb end
+function HuntSection()return function()end end
+function TargetBot.isOn()return true end
+dofile("client/cavebot_1.4/classes/rookstayer.lua")
+local R=Rookstayer
+local hp=100
+function hppercent()return hp end
+enabled=false
+now=50000
+entries[1](nil,"test heal")
+entries[2](nil,"test strike")
+buttons["Toggle Heal"]()
+buttons["Toggle Attack"]()
+R.cast() assert(output[#output]=="test strike")
+hp=60 HuntPaused=true now=50400 R.cast() assert(output[#output]=="test heal")
+local n=#output
+hp=100 now=55000 R.cast() assert(#output==n)
+HuntPaused=false
+buttons["Edit Rook rotation"]()
+edit("test high, 8100\ntest low|5|2100|1|0|*")
+R.cast() assert(#output==n)
+buttons["Toggle Attack"]()
+R.cast() assert(output[#output]=="test high")
+now=57200 R.cast() assert(output[#output]=="test low")
+now=60000 mana=203 R.cast() assert(#output==n+2)
+mana=1000 now=65000 R.cast() assert(output[#output]=="test high")
+buttons["Edit Rook rotation"]() edit("invalid")
+assert(storage.rook16.book.rotation:find("test high"))
+buttons["Paladin"]() now=70000 R.cast() assert(#output==n+3)
+print("PASS: Rook spells, heal priority, pause, cooldown fallback, mana, class lock")

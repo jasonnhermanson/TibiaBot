@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.3 preview
+
+- Added optional Rookstayer attack and healing words, editable prioritized rotations and per-client casting limits.
 ## 1.6.2 preview
 
 - Added a dedicated Rookstayer module, three island target presets and a generator for separate per-client profiles.

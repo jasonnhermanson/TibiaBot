@@ -1,4 +1,4 @@
-# TibiaBot • 1.6.2 multi-client preview
+# TibiaBot • 1.6.3 Rookstayer spells preview
 
 [Multi-client setup and Rookstayer](MULTICLIENT.md)
 

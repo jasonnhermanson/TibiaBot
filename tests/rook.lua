@@ -10,7 +10,7 @@ local function instance(slot)
   e.hp=100 e.buttons={}
   local noop=function()end
   e.setDefaultTab=noop e.HuntSection=function()return noop end
-  e.macro=noop e.UI={Label=function()return {setText=noop}end,Button=function(k,f)e.buttons[k]=f end}
+  e.macro=noop e.fields={} e.UI={TextEdit=function(_,cb)table.insert(e.fields,cb)end,Label=function()return {setText=noop}end,Button=function(k,f)e.buttons[k]=f end}
   e.player={isWalking=function()return false end,getPosition=function()return {x=1,y=1,z=7}end}
   e.g_game={getAttackingCreature=noop,attack=function()e.attacked=true end}
   e.hppercent=function()return e.hp end

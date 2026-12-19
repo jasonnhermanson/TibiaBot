@@ -7,7 +7,7 @@ local roles={"Paladin","Knight","Druid","Sorcerer","Monk","Rookstayer"}
 if not roles[cfg.slot] then cfg.slot=1 end
 cfg.limits=cfg.limits or {}
 local templates={
-  Rookstayer={"Weapon only",0,""},
+  Rookstayer={"See Rookstayer",0,""},
   Paladin={"Ranged + holy",30,[[exori gran con|55|8100|5|0|lloyd
 exori con|25|2100|5|0|lloyd
 exevo mas san|160|4100|3|2|*
@@ -135,7 +135,7 @@ UI.Button("Attack limits",function()
   end)
 end)
 UI.Button("Edit rotation",function()
-  if cfg.slot==6 then return status:setText("Weapon only") end
+  if cfg.slot==6 then return status:setText("See Rookstayer") end
   if C.isCustom() then return status:setText("Turn rotation off") end
   local selected=key()
   UI.MultilineEditorWindow(rules(),{title=selected.." rotation",
@@ -180,7 +180,7 @@ function C.pick(list,mob,me,specs)
   end
 end
 UI.Button("Load starter",function()
-  if cfg.slot==6 then return status:setText("Weapon only") end
+  if cfg.slot==6 then return status:setText("See Rookstayer") end
   if C.isCustom() then return status:setText("Turn rotation off") end
   if rules()~="" then return status:setText("Rules already saved") end
   local text=templates[key()][3]
@@ -190,7 +190,7 @@ UI.Button("Load starter",function()
   status:setText(key().." ready")
 end)
 custom=macro(200,"Custom rotation",function()
-  if cfg.slot==6 then return status:setText("Weapon only") end
+  if cfg.slot==6 then return status:setText("See Rookstayer") end
   local me=g_game.getLocalPlayer()
   if not me then return end
   local hold=C.reason()
