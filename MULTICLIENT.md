@@ -1,16 +1,16 @@
 # Separate client profiles
 
-Profiles use version_class_slot, for example `1.9.6_Knight_03`. For an individual ZIP, use Extract All and put its named folder directly inside bot. The selected folder must contain main.lua. If you already installed the same release, close the client and rename the existing folder to preserve its contents. Check your settings when reselecting it.
+Profiles use version_class_slot, for example `1.9.7_Knight_03`. For an individual ZIP, use Extract All and put its named folder directly inside bot. The selected folder must contain main.lua. If you already installed the same release, close the client and rename the existing folder to preserve its contents. Check your settings when reselecting it.
 
 1. Close your clients. Extract the archive outside the game folder. Copy the versioned profile folders you want into the bot directory beside the existing cavebot_1.4 folder. Keep the original as a backup. Each folder is a complete profile.
-2. Open a separate game client for each character. Select a different profile folder in each bot panel. For example use 1.9.6_Paladin_01 and 1.9.6_Rookstayer_02. Verify the folder under Main → Monitor and the class on Main before enabling either bot. The suffix is a starting class only. You can select Paladin in two different folders.
-3. Set up HP items, equipment and switches individually. Select a route and a target profile in each window. Each copy starts with no personal storage. If your Paladin already works you can simply keep your existing cavebot_1.4 for that character and install only 1.9.6_Rookstayer_02 for the second one.
+2. Open a separate game client for each character. Select a different profile folder in each bot panel. For example use 1.9.7_Paladin_01 and 1.9.7_Rookstayer_02. Verify the folder under Main → Monitor and the class on Main before enabling either bot. The suffix is a starting class only. You can select Paladin in two different folders.
+3. Set up HP items, equipment and switches individually. Select a route and a target profile in each window. Each copy starts with no personal storage. If your Paladin already works you can simply keep your existing cavebot_1.4 for that character and install only 1.9.7_Rookstayer_02 for the second one.
 4. With both stopped change a setting in one, reload both and confirm only the intended folder changed. The client must save storage separately per bot folder. If a client shares config or auto-selects the last folder across sessions, use separate client write directories. Do not run two characters from one writable profile. This build does not launch clients or bind automatically to a login.
 5. Optional read-only desktop monitor: enable Export separately after each reload, then drop each tibiabot_N.status file onto the monitor. Each profile folder has its own default slot. External file export depends on client permissions. Check slot numbers if you also run older profiles.
 
 ## Rookstayer
 
-Choose Main → Classes → Rookstayer with Custom rotation off. The Rookstayer profile defaults to that class. Use [Combat controls](DASHBOARD.md#rookstayer-chase-and-rest) to select Battle list (default, includes monsters outside your profile), Profile or Adjacent. Targeting must be on.
+Choose Main → Classes → Rookstayer with Custom rotation off. The Rookstayer profile defaults to that class. Use [Combat controls](DASHBOARD.md#rookstayer-chase-and-rest) to select Battle list (default, includes monsters outside your profile) or Profile. Chase starts off. Click Main → Rook chase OFF to allow pursuit. Pause hunt before exploring. Targeting must be on.
 
 In Profile mode, choose Rook_Starter for rats, cave rats, chickens, bugs, spiders and rabbits. Rook_Wilds adds more island enemies. Rook_All accepts any eligible monster including passive creatures. These profiles do not loot. First try Target only near an adjacent rat. Start both runs the selected Cave route too.
 
@@ -20,7 +20,7 @@ HP rest holds new CaveBot walking and target pursuit at 40% HP or lower by defau
 
 From the repository run `python scripts/clients.py --individual --first 7 --classes Paladin Paladin Rookstayer` for fresh slots 7–9. The public generator includes sample profiles only. Keep personal routes, settings and character data out of Git.
 
-## 1.9.6 • Rookstayer spells
+## 1.9.7 • Rookstayer spells
 
 Use [Combat controls](DASHBOARD.md#rookstayer-autocasting) to configure repeated healing and directional Fire Wave. Auto heal stays active during Pause hunt. Turn it off separately. Use Edit basic attack for one spell or Edit Rook rotation for a priority list, then enable Auto attack. The rotation takes precedence over the basic attack. Each line accepts spell words followed by a comma and the cooldown in milliseconds. Replace these placeholders with learned server spells.
 

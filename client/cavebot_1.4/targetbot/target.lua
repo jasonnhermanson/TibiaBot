@@ -123,6 +123,7 @@ end)
 
 -- config, its callback is called immediately, data can be nil
 config = Config.setup("targetbot_configs", configWidget, "json", function(name, enabled, data)
+  if not enabled and Rookstayer and Rookstayer.chasing() then Rookstayer.stopChase() end
   if not TargetBot.Creature.validList(data) then
     TargetBot.Creature.resetConfigs()
     ui.status.right:setText(data and "Check list" or "Off")
@@ -242,10 +243,11 @@ local lastAttackSpell = 0
 TargetBot.saySpell = function(text, delay)
   if type(text) ~= 'string' or text:len() < 1 then return end
   if not delay then delay = 500 end
-  if g_game.getProtocolVersion() < 1090 then
-    lastAttackSpell = now -- pause attack spells, healing spells are more important
-  end
   if lastSpell + delay < now then
+    -- Rook healing already reserves a shared cooldown through Combat15.heal().
+    if g_game.getProtocolVersion() < 1090 and not (Combat15 and Rookstayer and Rookstayer.active()) then
+      lastAttackSpell = now
+    end
     say(text)
     if Combat15 then Combat15.heal() end
     lastSpell = now

@@ -40,6 +40,11 @@ storage={combat15={slot=6},rook16={chase=false,rest=true,restAt=50,resumeAt=85,
 TargetBot={Looting={setup=function()end,process=function()return looting end,getStatus=function()return ""end}}
 for _,path in ipairs({"classes/aim","classes/rookstayer","targetbot/creature","targetbot/creature_priority",
   "targetbot/creature_attack","targetbot/walking","targetbot/target"}) do dofile(base..path..".lua") end
+tick()
+assert(not current and #steps==0 and not Rookstayer.chasing())
+buttons["Move to aim OFF"]()
+assert(not WaveAim.track(rat,false))
+buttons["Rook chase OFF"]()
 buttons["Move to aim OFF"]()
 tick()
 assert(current==rat and steps[1]==1)
@@ -53,9 +58,27 @@ blocked=true tick() blocked=false
 pz=true tick() pz=false
 Collections18={skip=function()return true end} tick() Collections18=nil
 assert(#steps==4)
-buttons["Chase: Battle list"]() tick() assert(#steps==4)
+buttons["Targets: Battle list"]() tick() assert(#steps==4)
 TargetBot.Creature.getConfigs=function()return {{strictRange=true,maxDistance=1,priority=1,danger=1,name="rat"}}end
 tick() assert(#steps==4)
-buttons["Chase: Battle list"]() tick() assert(#steps==4)
-buttons["Chase: Battle list"]() tick() assert(#steps==5)
+buttons["Chase OFF"]() tick() assert(#steps==4)
+buttons["Targets: Battle list"]() tick() assert(#steps==4)
+buttons["Chase OFF"]() tick() assert(#steps==5)
+rat.pos.x=1 tick() assert(not WaveAim.keep(rat))
+buttons["Move to aim OFF"]() tick() assert(WaveAim.keep(rat))
+buttons["Rook chase OFF"]() assert(not WaveAim.keep(rat))
+rat.pos.x=6 tick() assert(#steps==5)
 print("PASS: visible Rook targets, wave movement handoff, rest, resume, profile, loot and blocked paths")
+getPath=function() return {1} end
+TargetBot.walkTo(rat.pos,20,{precision=1})
+TargetBot.walk()
+assert(#steps==5)
+buttons["Rook chase OFF"]()
+TargetBot.walkTo(rat.pos,20,{precision=1})
+TargetBot.walk()
+assert(#steps==6)
+buttons["Rook chase OFF"]()
+buttons["Rook chase OFF"]()
+TargetBot.walk()
+assert(#steps==6)
+print("PASS: chase off blocks loot walking and clears pending steps")

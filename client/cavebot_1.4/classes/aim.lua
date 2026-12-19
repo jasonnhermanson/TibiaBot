@@ -23,8 +23,15 @@ local function fire()
   return role()=="Rookstayer" and b and b.waveOn and b
 end
 local function active()return A.listOn() or fire() end
+function A.stopMoving()
+  moving,tracked,untilTime=nil,nil,nil
+  if refresh then refresh() end
+end
+local function movementAllowed()
+  return not (Rookstayer and Rookstayer.active()) or Rookstayer.chasing()
+end
 local function canMove()
-  return moving==role() and active() and not (ClassActions and ClassActions.active())
+  return movementAllowed() and moving==role() and active() and not (ClassActions and ClassActions.active())
 end
 local function widths(raw)
   if type(raw)~="string" then return end
@@ -220,12 +227,14 @@ refresh=function()
   if moveButton and moveButton.setText then moveButton:setText(moving==role() and "Move to aim ON" or "Move to aim OFF") end
   if listButton and listButton.setText then listButton:setText(A.listOn() and "Spell list ON" or "Spell list OFF") end
 end
+local note
 moveButton=UI.Button("Move to aim OFF",function()
+  if not movementAllowed() then return note:setText("Enable Chase first") end
   if moving==role() then moving=nil else moving=role() end
   tracked=nil
   refresh()
 end)
-local note=UI.Label("Aim ready")
+note=UI.Label("Aim ready")
 local function show(s)note:setText(s)end
 local function quick(title,shape)
   UI.Button(title,function()

@@ -151,9 +151,9 @@ local function build()
     add("Center window",function()cfg.x,cfg.y=nil,nil resize()end)
   elseif tab==2 then
     if selected=="Rookstayer" then
-      section(selected,1,11)
+      section(selected,1,12)
       section("Wave aim")
-      section(selected,12)
+      section(selected,13)
     else
       if selected=="Knight" or selected=="Paladin" then section(selected) end
       section("Wave aim")

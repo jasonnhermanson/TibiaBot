@@ -153,3 +153,14 @@ buttons["Actions on / off"]()
 now=now+9000 hp=70 size=#output actionTick() assert(#output==size)
 hp=100 actionTick() assert(output[#output]=="test high")
 print("PASS: action priorities, cycle, preview, item fallback, isolated import and HP hold")
+buttons["Actions on / off"]()
+g_game.getProtocolVersion=function()return 1050 end
+hp=90
+local b=storage.rook16.book
+b.hp=95 b.rotation="" b.attackOn=true b.healOn=true b.attack="test strike"
+now=now+5000
+local before=#output
+R.cast() assert(output[before+1]=="test heal")
+now=now+800
+R.cast() assert(output[before+2]=="test strike")
+print("PASS: Rook attack between heals on legacy protocol")

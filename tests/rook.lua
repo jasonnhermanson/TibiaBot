@@ -25,12 +25,14 @@ local r,p=instance(6),instance(1)
 local mob={getHealthPercent=function()return 100 end,getPosition=function()return {x=4,y=1,z=7}end}
 local cfg={priority=1,maxDistance=5,useSpellAttack=true}
 local function rating(e)return e.TargetBot.Creature.calculatePriority(mob,cfg,{1,1,1}) end
-assert(rating(r)>0 and rating(p)>0)
-r.buttons["Chase: Battle list"]()
+assert(rating(r)==0 and rating(p)>0)
+r.buttons["Chase OFF"]()
+r.buttons["Targets: Battle list"]()
 assert(not r.Rookstayer.battle() and rating(r)>0)
-r.buttons["Chase: Battle list"]()
+r.buttons["Chase OFF"]()
 assert(rating(r)==0)
-r.buttons["Chase: Battle list"]()
+r.buttons["Targets: Battle list"]()
+r.buttons["Chase OFF"]()
 assert(r.Rookstayer.battle() and not p.Rookstayer.battle())
 r.TargetBot.Creature.attack({creature=mob,config=cfg},1,false)
 assert(r.attacked and r.walk)

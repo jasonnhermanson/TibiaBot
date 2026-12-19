@@ -8,11 +8,10 @@ TargetBot.Creature.attack = function(params, targets, isLooting) -- params {conf
 
   local rook=Rookstayer and Rookstayer.active()
   local knight=Knight and Knight.active()
-  if knight and g_game.setChaseMode and (not g_game.getChaseMode or g_game.getChaseMode()~=0) then
+  if (knight or rook) and g_game.setChaseMode and (not g_game.getChaseMode or g_game.getChaseMode()~=0) then
     g_game.setChaseMode(0)
   end
   if g_game.getAttackingCreature() ~= creature then
-    if rook and g_game.setChaseMode then g_game.setChaseMode(0) end
     g_game.attack(creature)
   end
 

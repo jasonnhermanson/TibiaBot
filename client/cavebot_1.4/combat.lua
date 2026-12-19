@@ -115,6 +115,7 @@ for i,name in ipairs(roles) do
   UI.Button(name,function()
     if ClassActions and ClassActions.active() then return selectedStatus:setText("Turn actions off") end
     if custom and custom:isOn() then return selectedStatus:setText("Turn rotation off") end
+    if cfg.slot~=slot and Rookstayer and Rookstayer.active() then Rookstayer.stopChase() end
     if WaveAim and cfg.slot~=slot then WaveAim.disarm() end
     cfg.slot=slot
     rotation=C.parse(rules()) or {}

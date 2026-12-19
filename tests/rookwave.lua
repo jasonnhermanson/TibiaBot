@@ -47,7 +47,7 @@ assert(turns[1]==1 and #casts==1)
 facing=1 tick(200)
 assert(casts[2]=="test wave")
 tick(200) assert(casts[3]=="test heal")
-hp=50 tick(1200) tick(800)
+hp=40 tick(1200) tick(800)
 assert(#casts==4 and casts[4]=="test heal")
 hp=100 buttons["Always heal"]()
 tick(200) assert(casts[5]=="test wave")
@@ -94,4 +94,12 @@ local before=#casts
 hp=88 tick(4000) assert(#casts==before)
 hp=87 tick(200) assert(#casts==before+1 and casts[#casts]=="test heal")
 hp=88 tick(2000) assert(#casts==before+1)
+HuntPaused=false
+b.hp=95
+hp=90 tick(3000) assert(casts[#casts]=="test heal")
+tick(800) assert(casts[#casts]=="new wave")
+b.hp=75 storage.rook16.resumeAt=85
+hp=40 tick(3000) assert(R.hold())
+hp=82 local n=#casts tick(1500) assert(#casts==n+1 and casts[#casts]=="test heal" and R.hold())
+hp=85 tick(1500) assert(not R.hold() and casts[#casts]=="new wave")
 print("PASS: repeated heals and waves, all four directions, turn confirmation, target loss, player and cooldown guards")

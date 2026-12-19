@@ -1,4 +1,4 @@
-# TibiaBot • 1.9.6 Rookstayer chase and rest controls
+# TibiaBot • 1.9.7 Rookstayer chase and rest controls
 
 [Battle list pursuit and rest percentages](DASHBOARD.md#rookstayer-chase-and-rest)
 

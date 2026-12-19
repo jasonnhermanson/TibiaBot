@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.7
+
+- Added Main and Combat chase switches for Rookstayer. Chase defaults off and controls pursuit, aiming steps and TargetBot loot walking. Pause hunt also stops route following.
+- Rook Auto heal can reach the rest resume threshold and leaves gaps for attacks between heals when combat guards permit.
+
 ## 1.9.6
 
 - Rookstayer now defaults to Battle list pursuit even on upgrades. Select Profile for named targets or Adjacent for melee-only targeting. Added editable rest and resume percentages. Wave positioning yields to pursuit until melee range.

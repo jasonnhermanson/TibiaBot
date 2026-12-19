@@ -10,7 +10,7 @@ end
 
 -- called every 100ms if targeting or looting is active
 TargetBot.walk = function()
-  if Rookstayer and Rookstayer.hold() then return end
+  if Rookstayer and Rookstayer.active() and (not Rookstayer.chasing() or Rookstayer.hold()) then return end
   if not dest then return end
   if player:isWalking() then return end
   local pos = player:getPosition()

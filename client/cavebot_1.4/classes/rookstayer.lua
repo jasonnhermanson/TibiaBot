@@ -5,7 +5,32 @@ local cfg=storage.rook16 or {chase=false,rest=true}
 storage.rook16=cfg
 cfg.restAt=cfg.restAt or 40
 cfg.resumeAt=cfg.resumeAt or 70
+if cfg.chaseMode=="Adjacent" then cfg.chaseMode="Profile" end
 cfg.chaseMode=cfg.chaseMode or "Battle list"
+-- Pursuit must be armed explicitly. Do not inherit the old saved chase flag.
+local armed=false
+local shortcut,update
+function R.chasing()return armed and R.active() end
+local function paintChase()
+  if not shortcut then return end
+  if shortcut.setText then shortcut:setText(armed and "Rook chase ON" or "Rook chase OFF") end
+  if shortcut.setColor then shortcut:setColor(armed and "#77ff99" or "#ff8585") end
+end
+function R.stopChase()
+  armed=false
+  if WaveAim and WaveAim.stopMoving then WaveAim.stopMoving() end
+  if TargetBot and TargetBot.walkTo then TargetBot.walkTo(nil) end
+  if g_game.setChaseMode then pcall(g_game.setChaseMode,0) end
+  paintChase()
+  if update then update() end
+end
+local function toggleChase()
+  if not R.active() then return end
+  if armed then return R.stopChase() end
+  armed=true
+  paintChase()
+  update()
+end
 local resting=false
 function R.active()
   return storage.combat15 and storage.combat15.slot==6
@@ -20,7 +45,7 @@ function R.battle()
   return R.active() and cfg.chaseMode=="Battle list"
 end
 function R.range()
-  if HuntPaused or R.hold() or cfg.chaseMode=="Adjacent" then return 1 end
+  if not R.chasing() or HuntPaused or R.hold() then return 1 end
   return 12
 end
 function R.walk(creature,step)
@@ -32,6 +57,8 @@ function R.walk(creature,step)
   TargetBot.walkTo(q,R.range(),{precision=1,ignoreLastCreature=true,ignoreNonPathable=false})
 end
 setDefaultTab("Main")
+shortcut=UI.Button("Rook chase OFF",toggleChase)
+paintChase()
 local finish=HuntSection("Rookstayer")
 -- Keep the controls in the first two dashboard columns. The dashboard skips inline text edits.
 local nextHeal,nextAttack=0,0
@@ -43,20 +70,21 @@ local function spell(s)
 end
 local controls={}
 local report
-local function update()
+update=function()
   for _,entry in ipairs(controls) do
     local w=entry.widget
     local on=entry.key and book[entry.key]
     local title=entry.title()
     if entry.key then title=title..(on and " ON" or " OFF") end
     if w and w.setText then w:setText(title) end
+    if w and w.setColor and entry.fn==toggleChase then w:setColor(armed and "#77ff99" or "#ff8585") end
     if w and w.setColor and entry.key then w:setColor(on and "#77ff99" or "#ff8585") end
   end
 end
 local function button(title,key,tip,fn)
   local w=UI.Button(title(),function()fn() update()end)
   if w and w.setTooltip then w:setTooltip(tip) end
-  controls[#controls+1]={widget=w,title=title,key=key}
+  controls[#controls+1]={widget=w,title=title,key=key,fn=fn}
 end
 local function edit(kind,title)
   button(function()
@@ -115,9 +143,11 @@ local function showRest()
     (resting and ("Resting until "..cfg.resumeAt.."%") or "Rest ready"))
   health:setText(label)
 end
-button(function()return "Chase: "..cfg.chaseMode end,nil,
-  "Battle list includes visible monsters. Profile follows Target rules. Adjacent stays in melee range.",function()
-    cfg.chaseMode=({["Battle list"]="Profile",Profile="Adjacent",Adjacent="Battle list"})[cfg.chaseMode] or "Battle list"
+button(function()return armed and "Chase ON" or "Chase OFF" end,nil,
+  "Off holds melee range and disables wave steps. Pause hunt also stops route movement.",toggleChase)
+button(function()return "Targets: "..cfg.chaseMode end,nil,
+  "Battle list includes visible monsters. Profile follows Target rules. This does not enable chase.",function()
+    cfg.chaseMode=cfg.chaseMode=="Battle list" and "Profile" or "Battle list"
   end)
 button(function()return cfg.rest and "HP rest ON" or "HP rest OFF" end,nil,
   "Hold route movement, pursuit and offensive spells at low health.",function()
@@ -220,11 +250,12 @@ UI.Button("Edit Rook rotation",function()
     report:setText("Enable Auto attack")
   end)
 end)
-local function urgentHeal(hp)
-  return hp<100 and hp<=book.hp
+local function needsHeal(hp,held)
+  return book.healOn and spell(book.heal) and (held or hp<=book.hp or book.always)
 end
 function R.blockAttack()
-  return R.hold() or (book.healOn and spell(book.heal) and urgentHeal(hppercent()))
+  if R.hold() then return true end
+  return needsHeal(hppercent(),false) and now>=nextHeal
 end
 function R.cast()
   if not R.active() or not Combat15 then return end
@@ -234,21 +265,21 @@ function R.cast()
   if not book.healOn and not book.attackOn and not book.waveOn and not (WaveAim and WaveAim.listOn()) then return report:setText("Rook spells off") end
   local hp=hppercent()
   if hp<=0 or me:getMana()<=0 then return report:setText("Waiting") end
-  local urgent=urgentHeal(hp)
-  if book.healOn and spell(book.heal) and (hp<=book.hp or book.always) then
+  local held=R.hold()
+  if needsHeal(hp,held) then
     if now>=nextHeal then
       if TargetBot.saySpell(book.heal,500) then
         nextHeal=now+book.healDelay
         return report:setText("Heal requested")
       end
     end
-    if urgent then return report:setText("Heal priority") end
+    -- Between casts, use the shared heal cooldown instead of locking out offense.
   end
   if ClassActions and ClassActions.active() then return report:setText("Actions in control") end
   local waving=WaveAim and (WaveAim.listOn() or (book.waveOn and spell(book.wave)))
   if not waving and (not book.attackOn or (#rotation==0 and not spell(book.attack))) then return report:setText("Heal ready") end
   if HuntPaused or not TargetBot.isOn() then return report:setText("Enable Targeting") end
-  if R.hold() then return report:setText("HP rest") end
+  if held then return report:setText("HP rest") end
   local why=Combat15.reason()
   if why or now<nextAttack then return report:setText(why or "Attack cooldown") end
   if me:getMana()*100<=me:getMaxMana()*book.reserve then return report:setText("Mana reserve") end
@@ -291,7 +322,14 @@ function R.cast()
 end
 macro(200,R.cast)
 
+local lastActive
 macro(250,function()
+  local active=R.active()
+  if active~=lastActive and shortcut and shortcut.show and shortcut.hide then
+    if active then shortcut:show() else shortcut:hide() end
+    lastActive=active
+  end
+  if armed and (not active or not g_game.getLocalPlayer()) then R.stopChase() end
   if g_game.getLocalPlayer() then R.hold() end
   showRest()
 end)

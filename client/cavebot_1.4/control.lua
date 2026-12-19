@@ -11,6 +11,7 @@ end
 local function pause()
   if not ready() then return end
   HuntPaused = true
+  if Rookstayer and Rookstayer.active() then Rookstayer.stopChase() end
   CaveBot.setOff()
   TargetBot.setOff()
   CaveBot.resetWalking()
@@ -48,6 +49,7 @@ if DashboardSections191 then
   function HuntCommands191.toggle()
     if not ready() then return end
     if TargetBot.isOn() then
+      if Rookstayer and Rookstayer.active() then Rookstayer.stopChase() end
       TargetBot.setOff()
     elseif not (CaveBot.Recorder and CaveBot.Recorder.isOn()) then
       HuntPaused=false
