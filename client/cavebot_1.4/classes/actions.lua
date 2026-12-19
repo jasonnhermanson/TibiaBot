@@ -117,6 +117,7 @@ UI.Button("Preview next",function()
 end)
 UI.Button("Actions on / off",function()
   if A.active() then disarm() return hint:setText("Normal attacks") end
+  if WaveAim and WaveAim.listOn() then return hint:setText("Turn spell list off") end
   if Knight and Knight.active() then return hint:setText("Turn Knight off") end
   local b,name=book()
   if #getRows(b)==0 then return hint:setText("List empty") end

@@ -25,10 +25,11 @@ UI={Label=widget,Button=function(k,f)buttons[k]=f return widget()end,
 storage={combat15={slot=6}}
 now=10000
 local hold=0
-Combat15={parse=function()return {}end,reason=function()if hold>now then return "Healing" end end}
+Combat15={className=function()return "Rookstayer" end,parse=function()return {}end,reason=function()if hold>now then return "Healing" end end}
 TargetBot={isOn=function()return enabled end,
  saySpell=function(s)casts[#casts+1]=s hold=now+650 return true end,
  sayAttackSpell=function(s)casts[#casts+1]=s return true end}
+dofile(path.."classes/aim.lua")
 dofile(path.."classes/rookstayer.lua")
 local R,b=Rookstayer,storage.rook16.book
 local function tick(t)now=now+t R.cast() end

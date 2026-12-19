@@ -104,10 +104,10 @@ local function build()
   role=selected
   hints[2]=selected=="Rookstayer" and "Edit spell words here, then enable. Always repeats healing even at full HP."
     or "Use one rotation at a time. More controls are on Next."
-  local function section(k)
+  local function section(k,first,last)
     local list=sections[k]
     if not list then return end
-    for _,w in ipairs(list) do mirror(w) end
+    for i=first or 1,math.min(last or #list,#list) do mirror(list[i]) end
   end
   local function countLinks()
     local n=0
@@ -150,7 +150,14 @@ local function build()
     end)
     add("Center window",function()cfg.x,cfg.y=nil,nil resize()end)
   elseif tab==2 then
-    if selected=="Knight" or selected=="Rookstayer" or selected=="Paladin" then section(selected) end
+    if selected=="Rookstayer" then
+      section(selected,1,8)
+      section("Wave aim")
+      section(selected,9)
+    else
+      if selected=="Knight" or selected=="Paladin" then section(selected) end
+      section("Wave aim")
+    end
     if selected~="Knight" then section("Combat") section("Actions") end
   elseif tab==3 then
     if selected=="Paladin" then section("Paladin") end

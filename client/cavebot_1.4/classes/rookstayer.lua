@@ -28,7 +28,7 @@ end
 setDefaultTab("Main")
 local finish=HuntSection("Rookstayer")
 -- Keep the controls in the first two dashboard columns. The dashboard skips inline text edits.
-local nextHeal,nextAttack,nextTurn=0,0,0
+local nextHeal,nextAttack=0,0
 local book=cfg.book or {hp=75,reserve=20,healDelay=1100,attackDelay=2100,range=1}
 cfg.book=book
 book.waveRange=book.waveRange or 3
@@ -78,6 +78,7 @@ local function toggle(kind,title,tip)
     if not spell(book[kind]) and not rotation then return report:setText("Edit spell first") end
     if kind~="heal" then
       if ClassActions and ClassActions.active() then return report:setText("Turn Actions off") end
+      if kind=="attack" and WaveAim then WaveAim.disarm() end
       book.attackOn,book.waveOn=false,false
     end
     book[key]=true
@@ -89,7 +90,7 @@ toggle("heal","Auto heal","Repeat healing at the chosen HP or continuously in Al
 button(function()return book.always and "Heal mode: Always" or "Heal at "..book.hp.."% or less" end,nil,
   "Switch between HP threshold and repeating even at full health.",function()book.always=not book.always end)
 edit("wave","Edit Fire Wave")
-toggle("wave","Auto Fire Wave","Face the current monster before casting. Replaces regular Rook attacks.")
+toggle("wave","Auto Fire Wave","Aim at the most monsters before casting. Replaces regular Rook attacks.")
 button(function()return "Wave range: "..book.waveRange end,nil,"Cycle maximum straight-line distance from 1 to 7 tiles.",
   function()book.waveRange=book.waveRange%7+1 end)
 UI.Button("Rook spell limits",function()
@@ -165,40 +166,6 @@ local function refresh()
 end
 UI.Button("Toggle short chase",function()cfg.chase=not cfg.chase refresh()end)
 UI.Button("Toggle HP rest",function()cfg.rest=not cfg.rest resting=false refresh()end)
--- Never queue a cast after a turn. Re-evaluate target, safety and direction on the next tick.
-local function wave(me,mob,specs)
-  local p,q=me:getPosition(),mob:getPosition()
-  if not p or not q or p.z~=q.z then return "Target lost" end
-  local dx,dy=q.x-p.x,q.y-p.y
-  if math.max(math.abs(dx),math.abs(dy))>book.waveRange then return "Wave out of range" end
-  if (dx==0 and dy==0) or (dx~=0 and dy~=0) then return "Align with target" end
-  local found=false
-  for _,c in ipairs(specs) do
-    if c:isPlayer() and c:getId()~=me:getId() then return "Player nearby" end
-    if c:getId()==mob:getId() and c:getHealthPercent()>0 then found=true end
-  end
-  if not found then return "Target lost" end
-  if me:isWalking() then return "Waiting to stop" end
-  if g_map and g_map.isSightClear then
-    local ok,clear=pcall(g_map.isSightClear,p,q,true)
-    if not ok or not clear then return "Check line of sight" end
-  end
-  local dir=dx>0 and 1 or dx<0 and 3 or dy>0 and 2 or 0
-  if not me.getDirection then return "No direction API" end
-  if me:getDirection()~=dir then
-    if now>=nextTurn then
-      local rotate=turn or g_game.turn
-      nextTurn=now+500
-      if not rotate or not pcall(rotate,dir) then return "Turn unavailable" end
-    end
-    return "Facing target"
-  end
-  if TargetBot.sayAttackSpell(book.wave,book.attackDelay) then
-    nextAttack=now+book.attackDelay
-    return "Wave requested"
-  end
-  return "Wave cooldown"
-end
 function R.blockAttack()
   return R.hold() or (book.healOn and spell(book.heal) and hppercent()<=book.hp)
 end
@@ -207,7 +174,7 @@ function R.cast()
   loadRotation()
   local me=g_game.getLocalPlayer()
   if not me or me:getMaxMana()<=0 then return report:setText("No mana pool") end
-  if not book.healOn and not book.attackOn and not book.waveOn then return report:setText("Rook spells off") end
+  if not book.healOn and not book.attackOn and not book.waveOn and not (WaveAim and WaveAim.listOn()) then return report:setText("Rook spells off") end
   local hp=hppercent()
   if hp<=0 or me:getMana()<=0 then return report:setText("Waiting") end
   local urgent=hp<=book.hp and not (book.always and hp==100)
@@ -221,7 +188,7 @@ function R.cast()
     if urgent then return report:setText("Heal priority") end
   end
   if ClassActions and ClassActions.active() then return report:setText("Actions in control") end
-  local waving=book.waveOn and spell(book.wave)
+  local waving=WaveAim and (WaveAim.listOn() or (book.waveOn and spell(book.wave)))
   if not waving and (not book.attackOn or (#rotation==0 and not spell(book.attack))) then return report:setText("Heal ready") end
   if HuntPaused or not TargetBot.isOn() then return report:setText("Enable Targeting") end
   if R.hold() then return report:setText("HP rest") end
@@ -231,7 +198,11 @@ function R.cast()
   local mob=g_game.getAttackingCreature()
   if not mob or not mob:isMonster() or mob:getHealthPercent()<=0 then return report:setText("No monster") end
   local specs=getSpectators()
-  if waving then return report:setText(wave(me,mob,specs)) end
+  if waving then
+    local result,sent=WaveAim.run(me,mob,specs,me:getMana()-me:getMaxMana()*book.reserve/100,book.attackDelay)
+    if sent then nextAttack=now+book.attackDelay end
+    return report:setText(result)
+  end
   if #rotation>0 then
     local eligible={}
     for _,r in ipairs(rotation) do

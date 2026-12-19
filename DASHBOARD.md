@@ -1,4 +1,4 @@
-# Floating dashboard • 1.9.3 preview
+# Floating dashboard • 1.9.4 preview
 
 The dashboard uses the same native window factory as the TargetBot creature editor. The 1.9.2 Rookstayer screenshots confirm the native window and Combat pages render on Origins. Spell casting still needs a live check. This is a client window, independent of the width of the bot sidebar. It requires the enabled Lua bot.
 
@@ -7,8 +7,8 @@ The dashboard uses the same native window factory as the TargetBot creature edit
 In 1.9.1 the launch buttons were on Cave. Version 1.9.2 and later put them directly below Show all controls on Main for every class.
 
 1. Close the client. For a fresh install, extract an individual ZIP into its own named folder under bot. For the full bundle copy your chosen profile folders directly into bot. The selected folder must contain main.lua, cavebot.lua and the dashboard folder. Keep your existing profile as a backup.
-2. **Updating 1.9.0, 1.9.1 or 1.9.2**. Copy your existing profile to the corresponding 1.9.3 name. For example, copy 1.9.2_Rookstayer_02 to 1.9.3_Rookstayer_02. Merge the matching folder from the Dashboard Update ZIP into that copy. Replace matching files and keep all subfolders. Back up an unversioned cavebot_1.4 profile and use its matching patch folder instead. The patch cannot run alone. Keep 1.3 separate.
-3. Select the 1.9.3 profile. At a safe location with hunting stopped, open **Main → Open Dashboard → Overview → Check window**. Opening or checking the dashboard sends no hunt commands.
+2. **Updating 1.9.0 through 1.9.3**. Copy your existing profile to the corresponding 1.9.4 name. For example, copy 1.9.3_Rookstayer_02 to 1.9.4_Rookstayer_02. Merge the matching folder from the Dashboard Update ZIP into that copy. Replace matching files and keep all subfolders. Back up an unversioned cavebot_1.4 profile and use its matching patch folder instead. The patch cannot run alone. Keep 1.3 separate.
+3. Select the 1.9.4 profile. At a safe location with hunting stopped, open **Main → Open Dashboard → Overview → Check window**. Opening or checking the dashboard sends no hunt commands.
 4. Look for the width, height and sidebar callback count along the bottom. Try **Resize**, then drag the title bar, close and reopen. The initial request is 730 × 504, the larger preset is 906 × 592. They shrink to fit the game area. Drag and position persistence depend on the client. Use **Center window** to reset the location.
 5. Click **Analytics → History** to check a non-combat control. With no saved hunts the analytics status should show “No saved hunts”. If the count is zero or controls are missing, keep the original sidebar. Report the exact UI status and a screenshot of the first page.
 
@@ -20,7 +20,24 @@ Open **Main → Combat controls**. Leave **Actions** off when using the Rook spe
 2. Choose **Edit Fire Wave**, enter the exact words that cast it on your server and save. Enable **Auto Fire Wave** and **Targeting**. Wave replaces basic attacks and the Rook rotation without erasing them. Enabling Auto attack switches back. Saving new spell words disables that spell until you enable it again.
 3. **Heal interval** and **Attack interval** set minimum milliseconds between requests. The starting settings are 1100 and 2100 ms. Adjust for your server. **Wave range** cycles from 1 to 7 tiles and starts at 3. **Rook spell limits** controls the HP threshold and mana reserve. A reserve of 20% holds attacks when mana is at or below 20%.
 
-Fire Wave uses the current living monster. It waits for a straight row or column, requests a turn, then verifies facing and target conditions again before casting. It holds while walking, with other players visible, or if the client reports blocked sight. It never moves to line up a shot. Target acquisition and chase settings still apply. The status reports requests, which may fail on the server due to cooldowns, spell requirements or mana. Verify the words by casting manually first.
+## Aiming waves and beams
+
+**Rookstayer with Fire Wave already configured**. Leave Auto Fire Wave on. Aiming is automatic. Under **Main → Combat controls**, turn on **Move to aim** for repositioning. The separate Spell list switch is only needed for extra spells.
+
+**Other waves and beams**. Use **Add wave** or **Add beam** once per learned spell. Type just its casting words. Open **Edit waves + beams** to review the rows, then enable **Spell list** and **Targeting**. Use this list instead of Actions or a custom rotation. On Rookstayer, the list and Auto Fire Wave can work together. A duplicate word in the list overrides the Fire Wave entry. Other classes can find the same list under Combat or Main → Wave aim. Spell lists are saved per class within each profile. Movement and the list start off after reload.
+
+The editor accepts up to 12 distinct rows. Each row contains words, shape, cooldown in milliseconds and mana cost. These are example settings, not verified Origins values.
+
+```text
+test wave|13355|4100|30
+test beam|beam6|4100|20
+```
+
+- Each digit describes a centered row, starting one tile in front of you. For example, 13355 means widths of 1, 3, 3, 5 and 5 tiles. Use odd widths 1 through 9 and up to nine rows. A beam6 is one tile wide for six tiles.
+- **Add wave** starts with 133 and **Add beam** with beam5. Both start with 4100 ms and zero estimated mana. Set real values for cooldown and mana reserve checks. **Fire Wave shape** changes the separate Rook preset, which uses 1335555 capped by Wave range (three rows initially).
+- With a living monster targeted, the bot compares eligible spells against living monsters visible on the same floor. It scores all four directions by estimated hits, including monsters outside the target list. Ties favor staying put, then including the target, keeping the current facing and finally list order. It turns and rechecks before casting. A visible player prevents the cast. Line of sight is checked when the client exposes it.
+- **Move to aim** considers up to eight neighboring tiles while TargetBot is fighting. It takes one pathable step only for a higher score, avoiding occupied tiles and increases in adjacent monsters. It waits for movement to settle and recalculates. It does not plan multi-step detours. While aiming controls movement it overrides normal pursuit. It does not request aim steps while looting, recording, paused or below the attack HP floor. Existing movement from other modules may continue. Terrain checks depend on available client APIs.
+- The aim readout reports estimated direction and hit count, such as E x3. A request does not prove a server hit. Verify range and shape on a familiar group before enabling movement.
 
 ## Using the window
 

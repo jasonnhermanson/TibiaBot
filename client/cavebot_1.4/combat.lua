@@ -82,7 +82,7 @@ function C.castRule(r)
   say(r.word)
 end
 function C.className() return key() end
-function C.isCustom() return (ClassActions and ClassActions.active()) or cfg.slot~=6 and custom and custom:isOn() end
+function C.isCustom() return (cfg.slot~=6 and WaveAim and WaveAim.listOn()) or (ClassActions and ClassActions.active()) or cfg.slot~=6 and custom and custom:isOn() end
 function C.paladin() return cfg.slot==1 end
 function C.heal() healUntil=now+650 end
 function C.reserve(t) ammoUntil=math.max(t,ammoUntil) end
@@ -115,6 +115,7 @@ for i,name in ipairs(roles) do
   UI.Button(name,function()
     if ClassActions and ClassActions.active() then return selectedStatus:setText("Turn actions off") end
     if custom and custom:isOn() then return selectedStatus:setText("Turn rotation off") end
+    if WaveAim and cfg.slot~=slot then WaveAim.disarm() end
     cfg.slot=slot
     rotation=C.parse(rules()) or {}
     ammoUntil=0
@@ -203,6 +204,7 @@ UI.Button("Load starter",function()
   status:setText(key().." ready")
 end)
 function C.stopOverrides()
+  if WaveAim then WaveAim.disarm() end
   if ClassActions and ClassActions.active() then ClassActions.disarm() end
   if custom and custom:isOn() and custom.setOff then custom.setOff() end
   return not C.isCustom()
@@ -212,6 +214,7 @@ custom=macro(200,"Custom rotation",function()
     if custom.setOff then custom.setOff() end
     return status:setText("Knight controls")
   end
+  if WaveAim and WaveAim.listOn() then return status:setText("Wave aim active") end
   if ClassActions and ClassActions.active() then return end
   if cfg.slot==6 then return status:setText("See Rookstayer") end
   local me=g_game.getLocalPlayer()

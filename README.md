@@ -1,4 +1,6 @@
-# TibiaBot • 1.9.3 Rookstayer autocasting preview
+# TibiaBot • 1.9.4 Wave and beam aiming preview
+
+[Configure spells and optional movement](DASHBOARD.md#aiming-waves-and-beams)
 
 [Set up healing and Fire Wave](DASHBOARD.md#rookstayer-autocasting)
 
@@ -75,6 +77,7 @@ lua tests/deposits.lua
 lua tests/trade.lua
 lua tests/collections.lua
 lua tests/dashboard.lua
+lua tests/aim.lua
 lua tests/rookwave.lua
 lua tests/session.lua
 lua tests/exchange.lua

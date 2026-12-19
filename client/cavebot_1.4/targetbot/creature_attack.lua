@@ -16,6 +16,10 @@ TargetBot.Creature.attack = function(params, targets, isLooting) -- params {conf
     g_game.attack(creature)
   end
 
+  if WaveAim and WaveAim.track(creature,isLooting) then
+    if g_game.getChaseMode and g_game.setChaseMode and g_game.getChaseMode()~=0 then g_game.setChaseMode(0) end
+    return
+  end
   if knight then
     if not isLooting then Knight.walk(creature) end
     return

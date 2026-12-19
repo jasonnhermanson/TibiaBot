@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.4 preview
+
+- Added four-direction hit estimates, configurable waves and beams, optional single-step positioning, and per-class spell lists.
+
 ## 1.9.3 preview
 
 - Added Rookstayer spell editors and interval buttons on Combat, optional continuous healing, and repeat Fire Wave with confirmed facing. Kept existing spell settings and rotations.
