@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 preview
+
+- Added five direct class choices, separate attack limits and spike switches, and optional starter rotations. Existing saved rotations take precedence.
+
 ## 1.6.0 preview
 
 - Four top tabs and expandable Main controls for narrow sidebars.

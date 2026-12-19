@@ -11,6 +11,7 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.5.0 | Combat scheduling, spike guard, custom rotations and hit totals | Preview, simulated |
 | 1.5.x | Combat tuning and live validation | Open |
 | 1.6 | Navigation and recording | Preview, simulated |
+| 1.6.1 | Five class profiles and starter rotations | Preview, simulated |
 | 1.7 | Inventory and supplies | Planned |
 | 1.8 | Bestiary, tasks and collection goals | Planned |
 | 1.9 | Session analytics | Planned |

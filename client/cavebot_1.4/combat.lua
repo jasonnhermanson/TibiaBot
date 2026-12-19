@@ -1,22 +1,56 @@
 -- Shared attack scheduling. HP helpers always retain their own independent timers.
 setDefaultTab("Main")
-local closeSection=HuntSection and HuntSection("Combat") or function()end
+
 local cfg=storage.combat15 or {slot=1,guard=true,rules={}}
 storage.combat15=cfg
-local roles={"Paladin","Knight","Druid","Sorcerer"}
+local roles={"Paladin","Knight","Druid","Sorcerer","Monk"}
+if not roles[cfg.slot] then cfg.slot=1 end
+cfg.limits=cfg.limits or {}
+local templates={
+  Paladin={"Ranged + holy",30,[[exori gran con|55|8100|5|0|lloyd
+exori con|25|2100|5|0|lloyd
+exevo mas san|160|4100|3|2|*
+exori gran con|55|8100|5|0|*
+exori con|25|2100|5|0|*]]},
+  Knight={"Melee + packs",30,[[exori gran|360|6100|1|2|*
+exori|125|4100|1|2|*
+exori ico|30|6100|1|0|*]]},
+  Druid={"Ice + reserve",45,[[exori gran frigo|60|8100|3|0|*
+exori frigo|20|2100|3|0|*]]},
+  Sorcerer={"Energy strikes",30,[[exori gran vis|60|8100|3|0|*
+exori vis|20|2100|3|0|*]]},
+  Monk={"Adjacent strikes",35,[[exori pug|30|4100|1|0|*
+exori infir pug|3|2100|1|0|*]]}
+}
+local function key() return roles[cfg.slot] end
+local function limits()
+  if not cfg.limits[key()] then
+    cfg.limits[key()]={hp=80,mp=templates[key()][2],guard=cfg.guard~=false}
+  end
+  return cfg.limits[key()]
+end
 local deadline,healUntil,shockUntil,ammoUntil=0,0,0,0
 local recent,ready={},{}
 local C={}
 Combat15=C
 local role=UI.Label("")
-local guard=UI.Label("")
-local status=UI.Label("Idle")
-local function refresh()
-  role:setText(roles[cfg.slot])
-  guard:setText(cfg.guard and "Spike guard on" or "Spike guard off")
-end
-refresh()
+local endClasses=HuntSection and HuntSection("Classes") or function() end
+local hint=UI.Label("")
+local selectedStatus=UI.Label("")
+local guard,threshold,status
 local custom
+local function refresh()
+  local v=limits()
+  role:setText("Class: "..key())
+  hint:setText(templates[key()][1])
+  if guard then
+    guard:setText(v.guard and "Spike guard on" or "Spike guard off")
+    threshold:setText("HP "..v.hp.."% / MP "..v.mp.."%")
+  end
+end
+function C.hpFloor()return limits().hp end
+function C.mpReserve()return limits().mp/100 end
+
 local function trim(s) return s:match("^%s*(.-)%s*$") end
 -- Data only. Never evaluate user input as Lua.
 function C.parse(text)
@@ -35,7 +69,6 @@ function C.parse(text)
   end
   return rows
 end
-local function key() return roles[cfg.slot] end
 local function rules() return cfg.rules[key()] or "" end
 local rotation=C.parse(rules()) or {}
 function C.isCustom() return custom and custom:isOn() end
@@ -45,14 +78,14 @@ function C.reserve(t) ammoUntil=math.max(t,ammoUntil) end
 function C.sent(ms) deadline=math.max(deadline,now+ms) end
 function C.reason(ammo)
   if HuntPaused and not ammo then return "Hunt paused" end
-  if cfg.guard and now<shockUntil then return "HP spike" end
+  if limits().guard and now<shockUntil then return "HP spike" end
   if now<healUntil then return "Healing" end
   if not ammo and now<ammoUntil then return "Ammo first" end
   if now<deadline then return "Cooldown" end
 end
 function C.sample(hp)
   while recent[1] and now-recent[1].time>1000 do table.remove(recent,1) end
-  if cfg.guard then
+  if limits().guard then
     for _,sample in ipairs(recent) do
       if sample.hp-hp>=12 then
         shockUntil=now+2500
@@ -66,15 +99,39 @@ end
 macro(100,function()
   if g_game.getLocalPlayer() then C.sample(hppercent()) else recent={} end
 end)
+for i,name in ipairs(roles) do
+  local slot=i
+  UI.Button(name,function()
+    if C.isCustom() then return selectedStatus:setText("Turn rotation off") end
+    cfg.slot=slot
+    rotation=C.parse(rules()) or {}
+    ammoUntil=0
+    refresh()
+    selectedStatus:setText(#rotation.." saved rules")
+    status:setText(key())
+  end)
+end
+endClasses()
+local closeSection=HuntSection and HuntSection("Combat") or function()end
+guard=UI.Label("")
+threshold=UI.Label("")
+status=UI.Label("Idle")
+refresh()
 UI.Button("Spike guard on/off",function()
-  cfg.guard=not cfg.guard
+  local v=limits()
+  v.guard=not v.guard
   recent={} shockUntil=0 refresh()
 end)
-UI.Button("Next vocation",function()
-  if C.isCustom() then return status:setText("Turn rotation off") end
-  cfg.slot=cfg.slot%#roles+1
-  rotation=C.parse(rules()) or {}
-  refresh() status:setText(#rotation.." rules")
+UI.Button("Attack limits",function()
+  local v=limits()
+  UI.MultilineEditorWindow(v.hp..","..v.mp,{title=key().." attack limits",
+    description="Minimum HP %, mana to keep %. Example 80,30"},function(text)
+    local hp,mp=text:match("^%s*(%d+)%s*,%s*(%d+)%s*$")
+    hp,mp=tonumber(hp),tonumber(mp)
+    if not hp or hp<1 or hp>100 or mp>100 then return status:setText("Use HP,MP") end
+    v.hp,v.mp=hp,mp
+    refresh()
+  end)
 end)
 UI.Button("Edit rotation",function()
   if C.isCustom() then return status:setText("Turn rotation off") end
@@ -84,7 +141,7 @@ UI.Button("Edit rotation",function()
     local list,msg=C.parse(text)
     if not list then return status:setText(msg) end
     cfg.rules[selected]=text
-    if selected==key() then rotation=list end
+    if selected==key() then rotation=list selectedStatus:setText(#list.." saved rules") end
     status:setText(#list.." saved")
   end)
 end)
@@ -106,7 +163,7 @@ function C.pick(list,mob,me,specs)
   end
   if not visible then return end
   local name=mob:getName():lower()
-  local budget=me:getMana()-me:getMaxMana()*0.30
+  local budget=me:getMana()-me:getMaxMana()*C.mpReserve()
   for _,target in ipairs({name,"*"}) do
     for _,r in ipairs(list) do
       if r.name==target and now>=(ready[r.word] or 0) and budget>=r.mp and distance(mob)<=r.range then
@@ -120,13 +177,14 @@ function C.pick(list,mob,me,specs)
     end
   end
 end
-UI.Button("Paladin example",function()
-  if not C.paladin() or C.isCustom() then return status:setText("Select idle Paladin") end
+UI.Button("Load starter",function()
+  if C.isCustom() then return status:setText("Turn rotation off") end
   if rules()~="" then return status:setText("Rules already saved") end
-  local text="exori gran con|55|8100|5|0|lloyd\nexori con|25|2100|5|0|lloyd\nexevo mas san|160|4100|3|2|*\nexori gran con|55|8100|5|0|*\nexori con|25|2100|5|0|*"
+  local text=templates[key()][3]
   cfg.rules[key()]=text
   rotation=C.parse(text)
-  status:setText("5 rules saved")
+  selectedStatus:setText(#rotation.." saved rules")
+  status:setText(key().." ready")
 end)
 custom=macro(200,"Custom rotation",function()
   local me=g_game.getLocalPlayer()
@@ -134,7 +192,7 @@ custom=macro(200,"Custom rotation",function()
   local hold=C.reason()
   if hold then return status:setText(hold) end
   if #rotation==0 then return status:setText("Edit rotation") end
-  if hppercent()<80 then return status:setText("HP below 80%") end
+  if hppercent()<C.hpFloor() then return status:setText("Low HP") end
   local mob=g_game.getAttackingCreature()
   if not mob or not mob:isMonster() or mob:getHealthPercent()<=0 then return status:setText("No monster") end
   local r=C.pick(rotation,mob,me,getSpectators())

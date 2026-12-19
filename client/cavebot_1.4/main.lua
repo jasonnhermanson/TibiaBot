@@ -1,5 +1,5 @@
 -- main tab
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 setDefaultTab("Main")
 
 UI.Label("Config version: " .. VERSION)
@@ -567,7 +567,7 @@ damage=macro(200,"Auto Damage",function()
   if HuntPaused then return end
   finish()
   if Combat15 then
-    if not Combat15.paladin() or Combat15.isCustom() then return info("Combat tab") end
+    if not Combat15.paladin() or Combat15.isCustom() then return info("Main > Combat") end
     local hold=Combat15.reason()
     if hold then return info(hold) end
   end
@@ -580,7 +580,8 @@ damage=macro(200,"Auto Damage",function()
   if area and not (hunt or boss) then return info("AoE: learn gear") end
   if not boss and not hunt then boss=true end
   local tag=area and "AoE " or (adaptive and "Smart " or (boss and "Boss " or "Hunt "))
-  if hppercent()<80 then return info(tag.."HP <80%") end
+  local hpMin=Combat15 and Combat15.hpFloor() or 80
+  if hppercent()<hpMin then return info(tag.."HP <"..hpMin.."%") end
   if now<reserveUntil then return info(tag.."ammo first") end
   if now<nextHit then return end
   local mob=g_game.getAttackingCreature()
@@ -593,7 +594,7 @@ damage=macro(200,"Auto Damage",function()
     return math.max(math.abs(t.x-here.x),math.abs(t.y-here.y))
   end
   if distance(mob)>5 then return info(tag.."range >5") end
-  local budget=me:getMana()-0.30*me:getMaxMana()
+  local budget=me:getMana()-(Combat15 and Combat15.mpReserve() or 0.30)*me:getMaxMana()
   local words
   -- Smart estimates group damage by counting distinct nearby monsters.
   -- AoE Only always wins when both switches are on.

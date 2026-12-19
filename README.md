@@ -1,4 +1,4 @@
-# TibiaBot • 1.6.0 navigation preview
+# TibiaBot • 1.6.1 class preview
 
 [Navigation](NAVIGATION.md) · [Combat setup](COMBAT.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
@@ -16,7 +16,7 @@ An incremental Lua upgrade of CaveBot 1.3 for compatible OTClient bot loaders. T
 
 - Ranged combat keeps the six-tile scan in crowds. Dead and unmatched monsters and non-monsters are filtered before pathfinding. Per-target distance and existing priority rules still apply.
 - Target patterns are rebuilt when profiles load. Saved stale patterns no longer override edited names.
-- Main groups hunt controls. Expand **Paladin**, **Stake**, **Combat**, **Stash**, **Monitor** and **Tools** inside Main. Gear learning, spell words, corpse IDs, protected supplies and stash chest 28750 are examples for Origins. Check them before enabling on another server. Stash processes open bags, so close unrelated bags first.
+- Main groups hunt controls. Expand **Classes**, **Paladin**, **Stake**, **Combat**, **Stash**, **Monitor** and **Tools** inside Main. Gear learning, spell words, corpse IDs, protected supplies and stash chest 28750 are examples for Origins. Check them before enabling on another server. Stash processes open bags, so close unrelated bags first.
 - The optional export writes only slot, sequence, HP and mana percentages and two enable flags. No outbound network service or desktop input automation.
 
 ## Desktop monitor
