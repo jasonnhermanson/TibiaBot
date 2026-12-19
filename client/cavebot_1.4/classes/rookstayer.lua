@@ -257,6 +257,11 @@ function R.blockAttack()
   if R.hold() then return true end
   return needsHeal(hppercent(),false) and now>=nextHeal
 end
+-- Read the same rest latch used by the hunt without advancing it from the UI.
+function R.resting() return cfg.rest and resting end
+function R.spellStatus()
+  return report.getText and report:getText()
+end
 function R.cast()
   if not R.active() or not Combat15 then return end
   loadRotation()
@@ -264,7 +269,7 @@ function R.cast()
   if not me or me:getMaxMana()<=0 then return report:setText("No mana pool") end
   if not book.healOn and not book.attackOn and not book.waveOn and not (WaveAim and WaveAim.listOn()) then return report:setText("Rook spells off") end
   local hp=hppercent()
-  if hp<=0 or me:getMana()<=0 then return report:setText("Waiting") end
+  if hp<=0 or me:getMana()<=0 then return report:setText(hp<=0 and "No HP" or "No mana") end
   local held=R.hold()
   if needsHeal(hp,held) then
     if now>=nextHeal then

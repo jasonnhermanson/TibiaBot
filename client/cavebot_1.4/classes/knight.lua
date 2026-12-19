@@ -56,6 +56,7 @@ function K.sync()
   end
   refresh()
 end
+function K.spellStatus()return report:getText() end
 function K.active()
   return enabled and Combat15 and Combat15.className()=="Knight"
 end

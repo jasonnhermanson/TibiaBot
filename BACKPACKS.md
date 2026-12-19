@@ -1,8 +1,13 @@
-# Backpack organizer • 1.7.2 preview
+# Backpack organizer • 1.9.8
 
-Close the client before upgrading a 1.7.1 profile. Copy main.lua, organizer.lua, stash_fast.lua and the classes folder from the update into the bot profile. Merge the classes folder so its other files stay in place. Repeat for each client you use. Back up personal Lua edits first. The patch contains no routes, target lists, class settings or storage.
+## Dashboard picker
 
-## First sort
+1. Pause hunting. Open your own bags, then click **Main → Backpacks** or **Dashboard → Backpacks**.
+2. Click **Pick bag** repeatedly until you see the destination name, ID and free slots. Close extra copies of the same bag type.
+3. Click a category and enter only its item IDs. The title confirms the destination. Saving assigns the whole category to this bag. Clear the list to remove the assignment. Repeat for each category. **Bag IDs and contents** lists item IDs.
+4. Check **Protected IDs**, then **Preview bags**. Review the proposed moves and skips. **Sort preview** starts the reviewed batch within 60 seconds. **Stop sorting** cancels pending moves. No closed bag is opened.
+
+## Sidebar setup
 
 1. Pause the hunt. Open only your own source and destination bags. Close unrelated windows, including bags opened inside a depot or on the ground. Client window names and item IDs cannot prove ownership.
 2. Under **Main → Backpacks → Bag IDs**, find the destination ID in brackets after its name. The numbers underneath are the item IDs inside. Use a different bag type for each destination. Two open bags with the same destination ID are ambiguous.

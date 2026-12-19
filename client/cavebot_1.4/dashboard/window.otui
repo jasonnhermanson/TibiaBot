@@ -7,7 +7,7 @@ HuntCell191 < Button
   margin-bottom: 4
 
 HuntDashboard191 < MainWindow
-  text: TibiaBot 1.9.7
+  text: TibiaBot 1.9.8
   width: 730
   height: 504
 
@@ -20,11 +20,19 @@ HuntDashboard191 < MainWindow
     color: #87e7d9
     text-align: left
 
+  Label
+    id: live
+    anchors.top: headline.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 18
+    text-align: left
+
   Panel
     id: rail
     anchors.left: parent.left
-    anchors.top: headline.bottom
-    margin-top: 8
+    anchors.top: live.bottom
+    margin-top: 4
     width: 132
     anchors.bottom: foot.top
     layout:

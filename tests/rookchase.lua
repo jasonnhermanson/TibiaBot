@@ -42,6 +42,7 @@ for _,path in ipairs({"classes/aim","classes/rookstayer","targetbot/creature","t
   "targetbot/creature_attack","targetbot/walking","targetbot/target"}) do dofile(base..path..".lua") end
 tick()
 assert(not current and #steps==0 and not Rookstayer.chasing())
+assert(TargetBot.waitReason=="Chase OFF | Target beyond melee")
 buttons["Move to aim OFF"]()
 assert(not WaveAim.track(rat,false))
 buttons["Rook chase OFF"]()
@@ -54,7 +55,7 @@ hp=50 tick() hp=84 tick() assert(#steps==3)
 hp=85 tick() assert(#steps==4)
 rat.pos.x=1 tick() assert(#steps==4 and WaveAim.keep(rat))
 rat.pos.x=3 looting=true tick() looting=false
-blocked=true tick() blocked=false
+blocked=true tick() assert(TargetBot.waitReason=="No path within target range") blocked=false
 pz=true tick() pz=false
 Collections18={skip=function()return true end} tick() Collections18=nil
 assert(#steps==4)

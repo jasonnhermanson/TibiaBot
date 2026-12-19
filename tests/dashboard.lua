@@ -93,7 +93,7 @@ end
 fail=nil
 rootHeight=420 button("Open Dashboard") assert(w.dead and find(sidebar,"UI: screen small"))
 rootHeight=720 button("Open Dashboard")
-assert(w.visible and #w.nav==9 and #w.cells==16 and w.width==730 and not c and not t)
+assert(w.visible and #w.nav==10 and #w.cells==16 and w.width==730 and not c and not t)
 local function cell(name)find(w.cells,name):onClick()end
 cell("Check window") assert(w.foot.label:find("730 x 504"))
 cell("Start both") assert(c and t)
@@ -102,7 +102,7 @@ w.stopHunt:onClick() assert(not c and not t and HuntPaused)
 cell("Compact sidebar") assert(not header.visible)
 button("Restore sidebar")assert(header.visible)
 w.nav[2]:onClick() cell("Knight OFF")assert(clicks==1 and find(w.cells,"Knight ON"))
-for i=1,9 do w.nav[i]:onClick() assert(not w.dead) end
+for i=1,10 do w.nav[i]:onClick() assert(not w.dead) end
 w.nav[8]:onClick()
 w.nextPage:onClick() assert(w.cells[1].label=="Metric 17")
 w.sizing:onClick() assert(w.width==906 and w.height==592)
@@ -163,4 +163,61 @@ DashboardRows191("Monitor",{})
 button("Open Dashboard")
 cell("Compact sidebar")
 assert(header.visible and w.foot.label:find("No sidebar links"))
-print("PASS: dashboard factory, layout limits, retries, nine pages, commands, paging, position, compact fallback")
+print("PASS: dashboard factory, layout limits, retries, ten pages, commands, paging, position, compact fallback")
+button("Backpacks")
+assert(w.headline.label:find("Backpacks") and w.live.label:find("Hunt paused"))
+HuntClassView("Rookstayer")
+HuntCommands191.start()
+local hp,mp=45,18
+function hppercent()return hp end
+function manapercent()return mp end
+assert(Rookstayer.hold())
+timers[1]() assert(w.live.label:find("HP rest 45%%") and w.live.label:find("90%%"))
+hp=91 assert(not Rookstayer.hold())
+local report="Mana reserve"
+Rookstayer.spellStatus=function()return report end
+timers[1]() assert(w.live.label:find("MP 18%%") and w.live.label:find("20%%"))
+report="No monster"
+timers[1]() assert(w.live.label:find("Chase OFF"))
+report="Healing"
+TargetBot.isActive=function()return true end
+TargetBot.isCaveBotActionAllowed=function()return false end
+timers[1]() assert(w.live.label:find("combat/loot") and w.live.label:find("Healing"))
+CaveBot.Recorder.isOn=function()return true end
+timers[1]() assert(w.live.label:find("Finish recording"))
+CaveBot.Recorder.isOn=function()return false end
+TargetBot.readStatus=function()error("No API")end
+timers[1]() assert(w.live.label:find("unavailable") and w.visible and c and t)
+print("PASS: live status, HP recovery, mana, pursuit, recording and display isolation")
+w.nav[9]:onClick()
+cell("Store shortcuts OFF")
+assert(w.foot.label:find("No compatible") and w.visible)
+local function native(title,x,y)
+  local v=widget(title)
+  v.show(v) v.width=20 v.height=20
+  v.nodes={}
+  function v:getChildren()return self.nodes end
+  function v:getPosition()return {x=x,y=y}end
+  function v:destroy()self.dead=true end
+  return v
+end
+local root=native("",0,0)
+root.width=1280 root.height=720
+local grid=native("",0,25)
+root.nodes={native("Store",0,0),grid}
+g_ui.getRootWidget=function()return root end
+for i=0,21 do grid.nodes[i+1]=native("",(i%5)*23,25+math.floor(i/5)*23) end
+local added={}
+function UI.createWidget(style,parent)
+ assert(style=="Button" and parent==grid)
+ local n=native("",46+#added*23,117)
+ added[#added+1]=n
+ return n
+end
+cell("Store shortcuts OFF")
+assert(#added==2 and added[1].label=="D" and added[2].label=="B")
+added[2]:onClick() assert(w.headline.label:find("Backpacks"))
+added[1]:onClick() assert(w.headline.label:find("Overview"))
+w.nav[9]:onClick() cell("Store shortcuts ON")
+assert(added[1].dead and added[2].dead)
+print("PASS: optional native shortcuts, unsupported client fallback and removal")

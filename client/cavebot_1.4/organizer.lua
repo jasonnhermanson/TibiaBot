@@ -77,16 +77,22 @@ function B.protected(id)
   end
   return false
 end
-local function edit(name)
+local function edit(name,destination)
   if job then return status:setText("Stop sorting first") end
   local text=name and cfg.routes[name] or ""
   if not name then text=cfg.locked end
-  UI.MultilineEditorWindow(text,{title=name or "Protected IDs",
-    description=name and "Destination bag ID first, then item IDs. Clear to remove." or
+  if destination then
+    local row=ids(text) or {}
+    table.remove(row,1)
+    text=table.concat(row,",")
+  end
+  UI.MultilineEditorWindow(text,{title=destination and (name.." to bag "..destination) or name or "Protected IDs",
+    description=destination and "Item IDs only. Clear to remove this category." or name and "Destination bag ID first, then item IDs. Clear to remove." or
     "Item IDs to exclude from sorting and stash. Separate with commas or spaces."},function(value)
     if job then return end
     local nextCfg={routes={},locked=cfg.locked}
     for _,key in ipairs(categories) do nextCfg.routes[key]=cfg.routes[key] end
+    if destination and value:find("%S") then value=destination..","..value end
     if name then nextCfg.routes[name]=value else nextCfg.locked=value end
     local ok,err=apply(nextCfg)
     stop(ok and "Saved" or err)
@@ -251,5 +257,62 @@ macro(200,function()
   if job then run(tick)
   elseif preview and now>=preview.expires then stop("Preview expired") end
 end)
+-- Dashboard picker stores an explicit type ID. Never silently switch after a bag closes.
+local selected
+local function snapshot()
+  local byId,keys={},{}
+  for _,b in ipairs(windows()) do
+    if byId[b.id] then byId[b.id].duplicate=true
+    else
+      byId[b.id]=b
+      keys[#keys+1]=b.id
+    end
+  end
+  table.sort(keys)
+  return byId,keys
+end
+local function describeChoice()
+  local bags,keys=snapshot()
+  if #keys==0 then return "Open bags first" end
+  if not selected then return "Pick bag ("..#keys.." types)" end
+  local b=bags[selected]
+  if not b then return selected.." closed | Next" end
+  if b.duplicate then return selected.." duplicate | Next" end
+  return b.c:getName():sub(1,16).." ["..selected.."] "..(b.c:getCapacity()-b.c:getItemsCount()).." free"
+end
+function B.controls(add)
+  add(function()return status:getText() end)
+  add(function()
+    local ok,label=pcall(describeChoice)
+    return ok and label or "Bag API unavailable"
+  end,function()
+    local _,keys=snapshot()
+    local i=1
+    while keys[i] and selected and keys[i]<=selected do i=i+1 end
+    selected=keys[i] or keys[1]
+  end,"Click to cycle through open destination bags. Choose a category below to edit its item IDs.")
+  for _,category in ipairs(categories) do
+    local name=category
+    add(function()
+      local row=ids(cfg.routes[name] or "")
+      if not row or #row==0 then return name.." | Unassigned" end
+      return name.." > "..row[1].." ("..(#row-1).." IDs)"
+    end,function()
+      if not selected then return status:setText("Pick bag first") end
+      local b=snapshot()[selected]
+      if not b or b.duplicate then return status:setText(b and "Duplicate bag ID" or "Bag closed") end
+      edit(name,selected)
+    end,"Assign this category to the selected bag. Save item IDs only. Clear the list to remove the rule.")
+  end
+  add("Bag IDs and contents",function()run(contentsReport)end)
+  add("Protected IDs",B.editProtected)
+  add("Preview bags",function()run(plan)end)
+  add(function()return job and "Stop sorting" or "Sort preview" end,function()run(start)end)
+  add(function()
+    if job then return "Stack "..job.index.." of "..#job.q end
+    if preview then return #preview.q.." stacks | "..math.max(0,math.ceil((preview.expires-now)/1000)).."s left" end
+    return "No active preview"
+  end)
+end
 Bags172=B
 finish()

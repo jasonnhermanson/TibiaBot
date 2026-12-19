@@ -235,6 +235,7 @@ moveButton=UI.Button("Move to aim OFF",function()
   refresh()
 end)
 note=UI.Label("Aim ready")
+function A.spellStatus()return note:getText() end
 local function show(s)note:setText(s)end
 local function quick(title,shape)
   UI.Button(title,function()

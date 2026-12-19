@@ -5,7 +5,7 @@ storage.dashboard191=cfg
 local window,style,nav,cells,items,tooltips
 local page,tab,rows=1,1,8
 local role,message,stage,active
-local titles={"Overview","Combat","Equipment","Targeting","Navigation","Inventory","Collections","Analytics","Settings"}
+local titles={"Overview","Combat","Equipment","Targeting","Navigation","Inventory","Collections","Analytics","Settings","Backpacks"}
 local hints={
   "Start both uses the selected Cave and Target profiles. Pause leaves HP and Tools alone.",
   "Use one rotation at a time. Edit healing in HP. More controls are on Next.",
@@ -15,7 +15,8 @@ local hints={
   "Open your bags first. Use previews before moving or selling items.",
   "Confirm Bestiary entries before enabling Skip done.",
   "Set supply prices before starting. Pause the session before shopping.",
-  "Select a class here. The original sidebar remains available."
+  "Select a class here. The original sidebar remains available.",
+  "Pick an open bag, assign item IDs, then preview before sorting."
 }
 local summary
 local status
@@ -63,9 +64,9 @@ local function resize()
   window:setWidth(width)
   window:setHeight(height)
   assert(window:getWidth()>=540 and window:getHeight()>=430,"Window too small")
-  rows=math.min(8,math.floor((height-144)/38))
-  for _,n in ipairs(nav) do n:setHeight(math.min(34,math.floor((height-144)/9)-4)) end
-  for _,c in ipairs(cells) do c:setHeight(math.min(44,math.floor((height-144)/rows)-4)) end
+  rows=math.min(8,math.floor((height-160)/38))
+  for _,n in ipairs(nav) do n:setHeight(math.min(34,math.floor((height-160)/#titles)-4)) end
+  for _,c in ipairs(cells) do c:setHeight(math.min(44,math.floor((height-160)/rows)-4)) end
   if window.setPosition then
     local x=math.max(0,math.min(tonumber(cfg.x) or math.floor((w-width)/2),w-width))
     local y=math.max(0,math.min(tonumber(cfg.y) or math.floor((h-height)/2),h-height))
@@ -97,6 +98,122 @@ local function mirror(w)
     if styleName:find("Switch") and w.isOn then label=label..flag(w:isOn()) end
     return label
   end,click,tip)
+end
+-- Dashboard reads engine state only. Never call cast, pathfinding or route actions here.
+local function liveStatus()
+  local warn,ok,off="#ffcf78","#87e7d9","#ff9999"
+  if not g_game.getLocalPlayer() then return "Offline",off end
+  if CaveBot.Recorder and CaveBot.Recorder.isOn() then return "Recording waypoints | Finish recording to hunt",warn end
+  if HuntPaused then return "Hunt paused | Start both or Target only to resume",off end
+  local cave,target=CaveBot.isOn(),TargetBot.isOn()
+  if not cave and not target then return "Hunt off | Select Start both or Target only",off end
+  local rook=Rookstayer and Rookstayer.active()
+  local cfg=rook and storage.rook16
+  local hp,mp=math.floor(hppercent()),math.floor(manapercent())
+  if rook and Rookstayer.resting() then
+    return "HP rest "..hp.."% | Resume at "..cfg.resumeAt.."% | "..(cfg.book.healOn and "Auto heal ON" or "Auto heal OFF"),warn
+  end
+  local route="Route off"
+  if cave then
+    route="Route on"
+    if CaveBot.actionList and CaveBot.actionList:getChildCount()==0 then route="No waypoints"
+    elseif TargetBot.isActive and TargetBot.isActive() and not TargetBot.isCaveBotActionAllowed() then
+      route="Route waits for combat/loot"
+    end
+  end
+  if not target then return route.." | Targeting off",warn end
+  if isInPz and isInPz() then return route.." | Targeting in protection zone",warn end
+  local state=TargetBot.readStatus and TargetBot.readStatus() or "Targeting on"
+  if state=="Check list" then return route.." | Check target profile",off end
+  local actions=ClassActions and ClassActions.active()
+  local reason=actions and ClassActions.spellStatus() or (rook and Rookstayer.spellStatus())
+  if not reason and Combat15 then
+    reason=Combat15.reason()
+    if not reason then
+      if WaveAim and WaveAim.listOn() then reason=WaveAim.spellStatus()
+      elseif Knight and Knight.active() then reason=Knight.spellStatus()
+      elseif Combat15.spellStatus then reason=Combat15.spellStatus() end
+    end
+  end
+  if reason=="Mana reserve" or reason=="No mana" then
+    return route.." | Spells waiting for MP "..mp.."%"..(reason=="Mana reserve" and (" | Need above "..cfg.book.reserve.."%") or ""),warn
+  end
+  if reason=="Low HP" and Combat15 then reason="HP "..hp.."% needs "..Combat15.hpFloor().."%" end
+  if state=="Waiting" or reason=="No monster" then
+    local wait=rook and not Rookstayer.chasing() and "Chase OFF | Waiting for adjacent mob" or "Waiting for eligible target"
+    if TargetBot.waitReason then wait=TargetBot.waitReason end
+    return route.." | "..wait,warn
+  end
+  if reason and reason~="" and reason~="Actions in control" then
+    return route.." | "..state.." | Spells: "..reason,warn
+  end
+  return route.." | "..state,ok
+end
+-- Optional shortcuts. Add only to verified spare cells in the five-column Store grid.
+-- Never rebind game buttons or click them to discover their function.
+local dock={}
+local open
+local function removeDock()
+  for _,w in ipairs(dock) do pcall(function()w:destroy()end) end
+  dock={}
+end
+local function grid()
+  local store,grids,visited=nil,{},0
+  local function scan(w,depth)
+    if not w:isVisible() then return end
+    visited=visited+1
+    assert(depth<=24 and visited<=4000)
+    if w.getText and w:getText()=="Store" then assert(not store) store=w:getPosition() end
+    local children=w:getChildren()
+    if #children>=7 and #children<=48 and #children%5>=1 and #children%5<=3 then
+      grids[#grids+1]={parent=w,children=children}
+    end
+    for _,child in ipairs(children) do scan(child,depth+1) end
+  end
+  scan(g_ui.getRootWidget(),0)
+  assert(store)
+  local match
+  for _,g in ipairs(grids) do
+    local first=g.children[1]
+    local p=first:getPosition()
+    local dx=g.children[2]:getPosition().x-p.x
+    local dy=g.children[6]:getPosition().y-p.y
+    if math.abs(p.x-store.x)<36 and p.y>store.y and p.y-store.y<=55 and
+       dx>=17 and dx<=36 and dy>=17 and dy<=36 then
+      local valid=true
+      for i,w in ipairs(g.children) do
+        local pt=w:getPosition()
+        if not w:isVisible() or pt.x~=p.x+((i-1)%5)*dx or pt.y~=p.y+math.floor((i-1)/5)*dy
+          or w:getWidth()>dx or w:getHeight()>dy then valid=false end
+      end
+      if valid then
+        assert(not match)
+        g.x=p.x+(#g.children%5)*dx
+        g.y=p.y+math.floor(#g.children/5)*dy
+        g.dx=dx
+        match=g
+      end
+    end
+  end
+  return assert(match)
+end
+local function toggleDock()
+  if #dock>0 then removeDock() message="Shortcuts removed." return end
+  local ok=pcall(function()
+    local g=grid()
+    for i,key in ipairs({"D","B"}) do
+      local w=assert(UI.createWidget("Button",g.parent))
+      dock[i]=w
+      local dest=i==1 and 1 or 10
+      w:setText(key)
+      w:setTooltip(i==1 and "TibiaBot dashboard" or "Backpack organizer")
+      w.onClick=function()if not pcall(open,dest) then fallback() end end
+      local pos=w:getPosition()
+      assert(pos.x==g.x+(i-1)*g.dx and pos.y==g.y and w:getWidth()<=g.dx and w:getHeight()<=g.children[1]:getHeight())
+    end
+  end)
+  if ok then message="D opens Dashboard. B opens Backpacks."
+  else removeDock() message="No compatible Store grid. Use Main or the dashboard." end
 end
 local function build()
   items={}
@@ -192,7 +309,10 @@ local function build()
     for _,k in ipairs({"Inventory","Supplies","Backpacks","Stash","NPC trade"}) do section(k) end
   elseif tab==7 then section("Collections")
   elseif tab==8 then section("Analytics")
+  elseif tab==10 then
+    if Bags172 and Bags172.controls then Bags172.controls(add) else section("Backpacks") end
   else
+    add(function()return "Store shortcuts"..flag(#dock>0)end,toggleDock,"Try adding D and B to empty cells below Store. Click again to remove.")
     section("Classes")
     section("Monitor")
     add("Sidebar controls",function()DashboardCompact191(false) hide()end)
@@ -204,6 +324,11 @@ local function draw()
   local pages=math.max(1,math.ceil(#items/(2*rows)))
   page=math.max(1,math.min(page,pages))
   text(window.headline,(role or "Main").."    /    "..titles[tab].."    "..page.." of "..pages)
+  local ok,line,color=pcall(liveStatus)
+  if not ok then line,color="Hunt status unavailable","#ff9999" end
+  text(window.live,line)
+  window.live:setColor(color)
+  if window.live.setTooltip then window.live:setTooltip(line) end
   text(window.foot,message or hints[tab])
   for i,n in ipairs(nav) do
     n:setColor(i==tab and "#7cf2d1" or "#e0e4eb")
@@ -278,7 +403,7 @@ local function bind()
     if pcall(resize) then safeDraw() else fallback() end
   end
 end
-local function open(initial)
+open=function(initial)
   if not style then
     stage="style"
     importStyle("/dashboard/window.otui")
@@ -308,6 +433,9 @@ UI.Button("Open Dashboard",function()
 end)
 UI.Button("Combat controls",function()
   if not pcall(open,2) then fallback() end
+end)
+UI.Button("Backpacks",function()
+  if not pcall(open,10) then fallback() end
 end)
 status=UI.Label("Dashboard ready")
 summary=UI.Label("XP/h ?   gp/h ?")

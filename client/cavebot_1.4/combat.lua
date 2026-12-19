@@ -130,6 +130,7 @@ local closeSection=HuntSection and HuntSection("Combat") or function()end
 guard=UI.Label("")
 threshold=UI.Label("")
 status=UI.Label("Idle")
+function C.spellStatus() if custom and custom:isOn() then return status:getText() end end
 refresh()
 function C.toggleGuard()
   local v=limits()

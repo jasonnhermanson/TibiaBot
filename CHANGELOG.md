@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.8
+
+- Added live hunt and spell status to all dashboard pages and more specific target range and path feedback.
+- Added an open-bag destination picker, free slots, category assignments and sort preview countdown.
+- Added optional Dashboard and Backpacks shortcuts for compatible Store grids.
+
 ## 1.9.7
 
 - Added Main and Combat chase switches for Rookstayer. Chase defaults off and controls pursuit, aiming steps and TargetBot loot walking. Pause hunt also stops route following.

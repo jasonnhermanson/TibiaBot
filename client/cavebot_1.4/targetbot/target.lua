@@ -44,6 +44,8 @@ targetbotMacro = macro(100, function()
   local dangerLevel = 0
   local targets = 0
   local highestPriorityParams = nil
+  local distant,blocked=false,false
+  TargetBot.waitReason=nil
   for i, creature in ipairs(creatures) do
     local path
     if creature:isMonster() and creature:getHealthPercent() > 0 and
@@ -53,6 +55,9 @@ targetbotMacro = macro(100, function()
       if dest and dest.z == pos.z then
         if not rook or math.max(math.abs(pos.x-dest.x),math.abs(pos.y-dest.y))<=limit then
           path = findPath(pos, dest, limit, {ignoreLastCreature=true, ignoreNonPathable=not rook, ignoreCost=true})
+          if not path then blocked=true end
+        else
+          distant=true
         end
       end
     end
@@ -117,6 +122,11 @@ targetbotMacro = macro(100, function()
   if lootingStatus:len() > 0 then
     TargetBot.setStatus(lootingStatus)
   else
+    if distant and rook and not Rookstayer.chasing() then
+      TargetBot.waitReason="Chase OFF | Target beyond melee"
+    elseif blocked then TargetBot.waitReason="No path within target range"
+    elseif distant then TargetBot.waitReason="Outside target range"
+    else TargetBot.waitReason="Waiting for eligible target" end
     TargetBot.setStatus("Waiting")
   end
 end)
@@ -184,6 +194,8 @@ end
 TargetBot.isCaveBotActionAllowed = function()
   return cavebotAllowance > now
 end
+
+TargetBot.readStatus = function() return ui.status.right:getText() end
 
 TargetBot.setStatus = function(text)
   return ui.status.right:setText(text)

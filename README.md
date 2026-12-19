@@ -1,4 +1,6 @@
-# TibiaBot • 1.9.7 Rookstayer chase and rest controls
+# TibiaBot • 1.9.8 Live hunt status and backpack controls
+
+[Dashboard status and shortcuts](DASHBOARD.md#live-hunt-status) · [Backpack picker](BACKPACKS.md)
 
 [Battle list pursuit and rest percentages](DASHBOARD.md#rookstayer-chase-and-rest)
 

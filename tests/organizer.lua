@@ -3,7 +3,7 @@ storage={rpSets={["1"]={ammo=42,weapon=81}}}
 local buttons,ticks={},{}
 local report,edit,status
 local function label(text)
- local w={text=text,setText=function(self,v)self.text=v end}
+ local w={text=text,getText=function(self)return self.text end,setText=function(self,v)self.text=v end}
  if text=="Preview first" then status=w end
  return w
 end
@@ -96,3 +96,20 @@ assert(#dst.items==2 and #ammo.items==1 and #gear.items==1 and #src.items==3 and
 stash() assert(StashBusy172()) run(5)
 assert(#src.items==2 and #dst.items==2 and moves==6)
 print("PASS: backpack preview, duplicate IDs, protected stash, changed stacks, combat, timeout and verified transfers")
+local controls={}
+Bags172.controls(function(label,click)controls[#controls+1]={label=label,click=click}end)
+assert(#controls==12)
+controls[3].click() assert(status.text=="Pick bag first")
+controls[2].click() assert(controls[2].label():find("%[1%]"))
+controls[2].click() assert(controls[2].label():find("%[2%]"))
+bags[7]=bag(2,{})
+controls[3].click() assert(status.text=="Duplicate bag ID")
+bags[7]=nil
+controls[3].click() edit("40,41,99")
+assert(storage.bags172.routes.Potions=="2,40,41,99" and controls[3].label():find("3 IDs"))
+controls[4].click() edit("42")
+assert(status.text=="Bag ID reused")
+bags[2]=nil
+controls[3].click() assert(status.text=="Bag closed")
+assert(moves==6)
+print("PASS: destination picker, ID editor, duplicate, closed and reused bag guards")

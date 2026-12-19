@@ -8,6 +8,7 @@ local books=storage.actions164 or {}
 storage.actions164=books
 local mode=UI.Label("Actions OFF")
 local hint=UI.Label("Edit a list")
+function A.spellStatus() return hint.getText and hint:getText() end
 local function book()
   local name=Combat15.className()
   books[name]=books[name] or {text="",cycle=false}
