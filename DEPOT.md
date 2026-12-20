@@ -8,6 +8,8 @@ For a 1.7.2 update, close Origins and merge the three Lua files and classes fold
 
 ## One-click stash
 
+Eligible outfit materials now count toward [outfit goals](COLLECTIONS.md#stash-tracking) after a matching stash transfer. Add a manual lock if you want to keep a material in your bag.
+
 Open the depot or locker window containing chest 28750. Open only the carried bags you want processed and close unrelated ground or depot bags. Window names cannot prove ownership. Choose **Main → Stash → Stash All / Stop**. The default mode accepts eligible stacks and empty potion bottles. Potions, learned ammunition and weapons, quivers, containers, extra keep IDs and shared protections remain excluded. The client may reject items the server does not accept. A second click stops future transfers.
 
 ## Deposit rules

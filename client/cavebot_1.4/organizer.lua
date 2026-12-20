@@ -64,10 +64,10 @@ local function fixed(id)
 end
 -- Shared exclusion for stash and future disposal actions. Explicit sorting
 -- can organize assigned supplies, but never locked IDs or learned weapons.
-function B.protected(id)
+function B.protected(id,stash)
   id=tonumber(id)
   if not id or fixed(id) then return true end
-  if Collections18 and Collections18.protect(id) then return true end
+  if not stash and Collections18 and Collections18.protect(id) then return true end
   if routes[id] and routes[id].name~="Products" then return true end
   for _,set in pairs(storage.rpSets or {}) do
     if type(set)=="table" and tonumber(set.ammo)==id then return true end
@@ -137,7 +137,7 @@ local function contentsReport()
       if not seen[id] and not it:isContainer() then
         seen[id]=true
         local name=it.getName and it:getName() or ""
-        local note=fixed(id) and " [locked]" or B.protected(id) and " [keep]" or ""
+        local note=fixed(id) and " [locked]" or B.protected(id,true) and " [keep]" or ""
         lines[#lines+1]="  "..id.." "..name..note
       end
     end

@@ -43,6 +43,34 @@ local function current()
   end
   return profile
 end
+-- String ID keys survive storage JSON round trips. Keep stash estimates separate
+-- from quantities a user has already assigned to individual goals.
+local function stored(id)
+  return (profile.stashCounts or {})[tostring(id)] or 0
+end
+local function stashShares()
+  local left,shares={},{}
+  for _,key in ipairs(keys(profile.items)) do
+    local r=profile.items[key]
+    local available=left[r.id] or stored(r.id)
+    local take=math.min(available,math.max(0,r.goal-r.banked))
+    left[r.id]=available-take
+    shares[key]=take
+  end
+  return shares
+end
+function C.stashOwner()
+  if current() then return owner end
+end
+function C.recordDeposit(name,id,n)
+  if not current() or name~=owner or not id or not n or n<=0 then return false end
+  profile.stashCounts=profile.stashCounts or {}
+  profile.stashCounts[tostring(id)]=stored(id)+n
+  dirty=true
+  -- Discard pre-transfer bag totals before the next dashboard redraw.
+  if Inventory17 and Inventory17.refresh then pcall(Inventory17.refresh) end
+  return true
+end
 local function rebuild()
   allowed,protected={},{}
   for name,r in pairs(profile.bosses) do
@@ -51,9 +79,10 @@ local function rebuild()
   for _,r in pairs(profile.tasks) do
     if r.done<r.goal then for _,n in ipairs(r.names) do allowed[n]=true end end
   end
-  for _,r in pairs(profile.items) do
-    if r.banked<r.goal then
-      protected[r.id]=true
+  local shares=stashShares()
+  for key,r in pairs(profile.items) do
+    if r.banked<r.goal then protected[r.id]=true end
+    if r.banked+shares[key]<r.goal then
       for _,n in ipairs(r.names) do allowed[n]=true end
     end
   end
@@ -254,14 +283,15 @@ button("Material report",function()
   Inventory17.refresh()
   local s=Inventory17.snapshot()
   local lines,goals,stock={},{},{}
+  local shares=stashShares()
   for _,key in ipairs(keys(profile.items)) do
     local r=profile.items[key]
-    local have=math.max(0,r.goal-r.banked)
+    local have=math.max(0,r.goal-r.banked-shares[key])
     local spare=stock[r.id]
     if spare==nil and s and s.bags>0 then spare=Inventory17.count(r.id,"bags") end
     local take=spare and math.min(spare,have) or 0
     if spare then stock[r.id]=spare-take end
-    lines[#lines+1]=r.label.." ["..r.id.."] need "..r.goal..", stored "..r.banked..
+    lines[#lines+1]=r.label.." ["..r.id.."] need "..r.goal..", set aside "..r.banked..", stash est. "..shares[key]..
       (spare and (", allocated "..take..", short "..(have-take)) or ", bags unknown")
     goals[r.id]=(goals[r.id] or 0)+have
   end
@@ -393,11 +423,11 @@ local function recommend()
   for n,r in pairs(profile.bosses) do
     if r.done<r.goal and (not profile.timers[n] or (clock() and profile.timers[n]<=clock())) then want(n,"boss "..n) end
   end
-  local needs={}
-  for _,r in pairs(profile.items) do needs[r.id]=(needs[r.id] or 0)+math.max(0,r.goal-r.banked) end
+  local needs,shares={},stashShares()
+  for key,r in pairs(profile.items) do needs[r.id]=(needs[r.id] or 0)+math.max(0,r.goal-r.banked-shares[key]) end
   if #keys(needs)>0 then Inventory17.refresh() end
-  for _,r in pairs(profile.items) do
-    if r.banked<r.goal and needs[r.id]>(Inventory17.count(r.id,"bags") or 0) then
+  for key,r in pairs(profile.items) do
+    if r.banked+shares[key]<r.goal and needs[r.id]>(Inventory17.count(r.id,"bags") or 0) then
       for _,mob in ipairs(r.names) do want(mob,"item "..r.id) end
     end
   end
@@ -445,7 +475,6 @@ button("Collection guide",function()
 end)
 macro(1000,refresh)
 refresh()
-finish()
 -- The dashboard only keeps the selected view. Journal data follows the logged-in character.
 dofile("/collection/guide.lua")
 local guide=HuntGuide1910
@@ -561,15 +590,15 @@ local function questList(add)
   end
 end
 local function allocated()
-  local totals,left={},{}
+  local totals,left,shares={},{},stashShares()
   local snap=Inventory17 and Inventory17.snapshot()
   for _,k in ipairs(keys(profile.items)) do
     local r=profile.items[k]
     local spare=left[r.id]
     if spare==nil and snap and snap.bags>0 then spare=Inventory17.count(r.id,"bags") end
-    local take=math.min(spare or 0,math.max(0,r.goal-r.banked))
+    local take=math.min(spare or 0,math.max(0,r.goal-r.banked-shares[k]))
     if spare then left[r.id]=spare-take end
-    totals[r.label]={have=r.banked+take,goal=r.goal,unknown=not spare}
+    totals[r.label]={have=r.banked+shares[k]+take,goal=r.goal,unknown=not spare,stash=shares[k]}
   end
   return totals
 end
@@ -629,7 +658,7 @@ local function outfitList(add)
         local r=inventory[label] or profile.manual[label]
         if not r then return amount.." x "..item end
         local missing=math.max(0,r.goal-r.have)
-        return item.." "..(missing==0 and "ready" or missing..(r.unknown and " left*" or " left"))
+        return item.." "..(missing==0 and ((r.stash or 0)>0 and "ready ~" or "ready") or missing..(r.unknown and " left*" or " left"))
       end,function()
         local old=profile.manual[label] or {have=0,goal=tonumber(amount)}
         local prev
@@ -640,7 +669,7 @@ local function outfitList(add)
             old={have=r.banked,goal=r.goal,id=r.id}
           end
         end
-        journalEdit(item,"Owned | need | optional item ID. With ID, owned excludes open bags.",
+        journalEdit(item,"Set aside | need | optional ID. With ID exclude bags and tracked stash.",
           old.have.."|"..old.goal..(old.id and ("|"..old.id) or ""),function(raw)
           local f=split(raw,"|")
           local have,goal,id=number(f[1]),number(f[2]),number(f[3])
@@ -661,6 +690,80 @@ local function outfitList(add)
     end
   end
 end
+-- Draft only exact item quantities from a uniquely identified, visible stash.
+-- A filtered or paged window cannot establish that missing IDs have zero stock.
+local function visibleStash()
+  local root=g_ui and g_ui.getRootWidget and g_ui.getRootWidget()
+  if not root then return end
+  local result,seen={},{}
+  local windows,budget=0,2500
+  local function visit(w,depth,inside)
+    if not w.isVisible or not w:isVisible() then return end
+    budget=budget-1
+    assert(depth<=20 and budget>=0)
+    if not inside then
+      local id=clean(tostring(w.getId and w:getId() or ""))
+      local isWindow=w.getClassName and tostring(w:getClassName()):find("Window",1,true)
+      local title=isWindow and clean(w.getText and w:getText() or "") or ""
+      if title=="supply stash" or title=="stash" or id=="stashwindow" or id=="supplystashwindow" then
+        windows=windows+1
+        inside=true
+      end
+    end
+    if inside and w.getItem then
+      local it=w:getItem()
+      if it and it.getId and it.getCount then
+        local id,n=it:getId(),it:getCount()
+        if type(id)=="number" and id>0 and id<=65535 then
+          local k=tostring(id)
+          if not seen[k] and type(n)=="number" and n>0 and n<=10000000 and n%1==0 then result[k]=n
+          else result[k]=nil end
+          seen[k]=true
+        end
+      end
+    end
+    for _,child in ipairs(w.getChildren and w:getChildren() or {}) do visit(child,depth+1,inside) end
+  end
+  visit(root,0,false)
+  if windows==1 and next(result) then return result end
+end
+local function stashEditor(readWindow)
+  local function busy()return StashBusy172 and StashBusy172() end
+  if busy() then feedback="Finish stashing first" revision=revision+1 return end
+  local snapshot,lines={},{}
+  for id,n in pairs(profile.stashCounts or {}) do snapshot[id]=n end
+  for _,r in pairs(profile.items) do snapshot[tostring(r.id)]=stored(r.id) end
+  local draft=snapshot
+  if readWindow then
+    local ok,counts=pcall(visibleStash)
+    if not ok or not counts then
+      feedback="No readable stash. Open Stash or use Stash counts."
+      revision=revision+1
+      return
+    end
+    draft=counts
+  end
+  for _,id in ipairs(keys(draft)) do lines[#lines+1]=id.."|"..draft[id] end
+  journalEdit(readWindow and "Review visible stash" or "Stash counts (estimated)",
+    readWindow and "Verify ID | total. Save replaces listed counts. Remove uncertain lines." or
+      "Item ID | stash total. Set 0 to clear. Omitted IDs stay unchanged.",table.concat(lines,"\n"),function(raw)
+    if busy() then return false,"Finish stashing first" end
+    local changes={}
+    for line in raw:gmatch("[^\r\n]+") do
+      if line:find("%S") then
+        local f=split(line,"|")
+        local id,n=number(f[1]),number(f[2])
+        if #f~=2 or not id or id<1 or id>65535 or not n or changes[id] then return false,"Check stash rows" end
+        if stored(id)~=(snapshot[tostring(id)] or 0) then return false,"Stash changed. Reopen counts." end
+        changes[id]=n
+      end
+    end
+    profile.stashCounts=profile.stashCounts or {}
+    for id,n in pairs(changes) do profile.stashCounts[tostring(id)]=n>0 and n or nil end
+    return true,"Stash counts saved"
+  end)
+end
+
 local function overview()
   local lines={"GRIZZLY ADAMS"}
   for _,n in ipairs(keys(profile.tasks)) do
@@ -707,10 +810,12 @@ function C.dashboard(add)
   end
   if view=="home" then
     control("My progress",overview)
+    control("Read stash",function()stashEditor(true)end,"Open the game stash first. Review the visible totals before saving.")
+    control("Stash counts",stashEditor,"Estimated Stash All totals. Correct manual deposits or withdrawals by ID.")
     control("Outfit guide",function()navigate("outfits")end)
     control("Grizzly Adams",function()navigate("tasks")end)
     control("Quest log",function()navigate("quests")end)
-    return "Collections",true
+    return "Collections",true,feedback~="" and feedback or nil
   end
   control("Collections home",C.resetView)
   if view=="tasks" or view=="library" then taskList(control)
@@ -720,3 +825,5 @@ function C.dashboard(add)
   return focus or titles[view],false,feedback~="" and feedback or
     ((view=="quest" or view=="quests") and "Click a step to mark it complete or reopen it." or "Reference goals may differ on Origins. Click an entry to edit.")
 end
+button("Edit stash totals",stashEditor)
+finish()

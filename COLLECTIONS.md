@@ -1,4 +1,4 @@
-# Collections • 1.9.10
+# Collections • 1.9.11
 
 Use the [dashboard update instructions](DASHBOARD.md#install-and-check). Keep the collection folder when merging the update. Each character has its own journal in its profile. Use separate folders for identical names on different worlds.
 
@@ -10,9 +10,18 @@ Use the [dashboard update instructions](DASHBOARD.md#install-and-check). Keep th
 
 Search by outfit, item or NPC. Choose an outfit and open its guide or **Missing items**. The guide is a standard Tibia reference for 14 outfits. It covers selected access notes and materials. It cannot verify your unlocks. The **Mark outfit done** flag is personal and leaves material locks untouched.
 
-Click any material to edit its counts. For instance, in Druid → demon dust, save `30|100` to record 30 of 100 set aside. To count open bags too, append a third field with the numeric item ID from your client. In this mode the first value is the amount stored elsewhere. Each linked ID shares bag inventory with existing Material report goals in label order. An asterisk means open bag stock was unavailable. Record manual quantities only once per assignment. The shopping list distinguishes uncounted requirements from measured shortages.
+Click any material to edit its counts. For instance, in Druid → demon dust, save `30|100` to record 30 of 100 set aside. To count open bags too, append a third field with the numeric item ID from your client. In this mode the first value is the amount set aside outside open bags and tracked stash. Each linked ID shares bag inventory with existing Material report goals in label order. An asterisk means open bag stock was unavailable. Record manual quantities only once per assignment. The shopping list distinguishes uncounted requirements from measured shortages.
 
-Linking an ID creates a goal in Outfit materials and enables its stash and sale protections until the stored amount meets the goal. Some common materials also have starter source creatures for hunt suggestions. Check the source list in Outfit materials. Saving only two fields again removes that link and its protection for this entry. Use the existing Outfit materials editor for additional server items and outfits.
+Linking an ID creates a goal in Outfit materials and protects it from NPC sales and box deposits until the stored amount meets the goal. Some common materials also have starter source creatures for hunt suggestions. Check the source list in Outfit materials. Saving only two fields again removes that link and its protection for this entry. Use the existing Outfit materials editor for additional server items and outfits.
+
+### Stash tracking
+
+1. Link each material once using the item ID from Origins. For example, for demon dust enter `0|100|ID` with the numeric ID in place of ID. The first number counts only separately reserved items outside your open bags and tracked stash. If upgrading, subtract any quantities previously entered manually before importing the same stock.
+2. Run **Stash All / Stop** as usual. Eligible outfit items may now enter chest 28750. Manual locks, keep IDs, reserves, deposit filters, potion and ammo rules still apply. Use **Protected IDs** to keep a material in your bag. Named depot boxes never credit the stash.
+3. **Material report** shows the amount assigned from stash. **Ready ~** means a goal uses estimated stash quantities. A stack is counted once across goals in label order. The guide marks materials ready and leaves outfit completion to you.
+4. For earlier deposits, manual moves, withdrawals or turn-ins, open the game stash and choose **Collections → Read stash**. Review the draft carefully. Widget counts may be capped or differ from displayed totals. Only saving updates listed IDs. Missing and duplicate entries are ignored. If Origins hides item data, use **Stash counts** and enter `itemID|total`. Set an ID to zero to clear it. Omitted IDs remain unchanged.
+
+Counts are local to each character and profile. A matching decrease in the source and open bags after a stash request is evidence of a transfer. The bot cannot independently confirm server acceptance. Avoid other inventory changes during a run. A stopped or failed run may need reconciliation. Stash counts persist for later links and are independent of per-outfit allocations.
 
 ### Grizzly Adams
 
@@ -53,7 +62,7 @@ Use one line per row. These numbers and item IDs are examples only. Use the name
 
 **Confirm progress** can also update existing tasks and bosses using `task|sea hunt|12|100` or `boss|lloyd|2|5`. The journal does not accept or turn in quests. Boss timers start from matching loot messages and use the local clock. Check actual eligibility in game.
 
-**Material report** allocates open bag stock once across goals in label order. Allocate stored stock only once too. Until the stored amount meets each requirement or you remove that goal, its item ID stays protected from automatic stashing and NPC sales, and its sources remain targetable. Update the stored amount when you put supplies away or use them.
+**Material report** allocates open bag stock once across goals in label order. Allocate stored stock only once too. Outstanding goals keep their sources targetable until separate reserves and estimated stash stock meet the requirement. Keep stash totals current after manual changes.
 
 **Suggest hunts** ranks spots by distinct unfinished goals. A task with two matching species earns one point. Shared materials count once per missing ID. Open bags reduce shortages. Boss goals with an active timer are omitted. Regional matches may span multiple caves. Verify local spawns and access before traveling. This report does not change routes.
 

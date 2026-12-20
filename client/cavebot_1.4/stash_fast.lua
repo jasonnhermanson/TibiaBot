@@ -52,10 +52,10 @@ do
       storage.stowKeep=s
     end)
   end
-  local function eligible(it,box)
+  local function eligible(it,box,stash)
     local id=it:getId()
     if id==chestID or (it.isContainer and it:isContainer()) then return false end
-    if Bags172 and Bags172.protected(id) then return false end
+    if Bags172 and Bags172.protected(id,stash) then return false end
     if keep[id] then return false end
     for _,set in pairs(storage.rpSets or {}) do
       if type(set)=="table" and (tonumber(set.ammo)==id or tonumber(set.weapon)==id) then return false end
@@ -148,7 +148,10 @@ do
     if not rules then return nil,"Invalid rules" end
     if Bags172 and Bags172.busy() then return nil,"Sorting active" end
     if storage.bags172 and not Bags172 then return nil,"Check organizer" end
-    local j={q={},sources={},m=0,s=0,units=0}
+    local tracker=Collections18 and Collections18.stashOwner and Collections18
+    local owner=tracker and tracker.stashOwner()
+    if tracker and not owner then return nil,"Character unavailable" end
+    local j={q={},sources={},m=0,s=0,units=0,tracker=tracker,character=owner}
     local lines,remaining,slots={}, {},{}
     local chestError
     j.d,chestError,j.owner=destination(chestID)
@@ -160,7 +163,7 @@ do
         for i,it in ipairs(c:getItems()) do
           local id=it:getId()
           local rule=rules[id]
-          if (rule or not cfg.listed) and eligible(it,rule and rule.box) then
+          if (rule or not cfg.listed) and eligible(it,rule and rule.box,owner and not (rule and rule.box)) then
             local n=quantity(it)
             local hold=math.min(n,remaining[id] or (rule and rule.reserve or 0))
             remaining[id]=(remaining[id] or (rule and rule.reserve or 0))-hold
@@ -212,6 +215,7 @@ do
   end
   local function tick()
     local j=job
+    if j.tracker and j.tracker.stashOwner()~=j.character then return stop("Character changed") end
     if g_game.getAttackingCreature() then return stop("Combat stopped job") end
     if j.pending and now<j.wait then return end
     local live={}
@@ -225,6 +229,15 @@ do
       local delta=a.before-total(a.c,a.id)
       local gain=a.box and total(a.dest,a.id)-a.into or 0
       if delta==a.n and (not a.box or gain==a.n) then
+        if not a.box and j.tracker then
+          local d,_,locker=destination(chestID)
+          if not d or locker~=j.owner or d.y~=j.d.y or d.z~=j.d.z then return stop("Chest changed") end
+          local left=a.visible
+          for c in pairs(j.sources) do left=left-total(c,a.id) end
+          if left~=a.n then return stop("Bag totals changed") end
+          if not j.tracker.recordDeposit(j.character,a.id,a.n) then return stop("Check stash counts") end
+          report[#report+1]="Stash estimate +"..a.n.." for ID "..a.id
+        end
         j.m=j.m+1
         j.units=j.units+a.n
         report[#report+1]=(a.box and "Verified " or "Left bag ")..describe(a)
@@ -238,12 +251,13 @@ do
     local v=table.remove(j.q)
     if not v then return stop("Done "..j.m.." / skip "..j.s) end
     local it=v.c:getItems()[v.i]
-    if not it or (v.box and it~=v.item) or it:getId()~=v.id or quantity(it)~=v.original or not eligible(it,v.box) then
+    if not it or (v.box and it~=v.item) or it:getId()~=v.id or quantity(it)~=v.original or not eligible(it,v.box,j.character and not v.box) then
       return skip(j,v,"changed or locked")
     end
-    if v.reserve>0 then
+    if v.reserve>0 or (j.tracker and not v.box) then
       local visible=0
       for c in pairs(j.sources) do visible=visible+total(c,v.id) end
+      v.visible=visible
       if visible-v.n<v.reserve then return skip(j,v,"reserve") end
     end
     local pos

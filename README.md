@@ -1,4 +1,4 @@
-# TibiaBot • 1.9.10 • Dashboard and field journal
+# TibiaBot • 1.9.11 • [Stash tracking for outfits](COLLECTIONS.md#stash-tracking)
 
 [Outfits, tasks and quests](COLLECTIONS.md) · [Game Interface](DASHBOARD.md#game-interface)
 

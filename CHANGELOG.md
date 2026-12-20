@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.11
+
+- Stash All now accepts eligible outfit materials and estimates deposits from observed bag changes. Linked goals share the stock. Existing manual locks, sale exclusions and reserve rules remain.
+- Added Read stash for reviewing exposed item totals and Stash counts for correcting withdrawals or other manual changes.
+
 ## 1.9.10
 
 - Added a taller framed dashboard, compact screen layout and health, mana and session readouts.
