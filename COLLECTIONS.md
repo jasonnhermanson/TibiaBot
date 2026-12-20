@@ -1,8 +1,8 @@
-# Collections • 1.9.14
+# Collections • 1.9.15
 
 Use the [dashboard update instructions](DASHBOARD.md#install-and-check). Keep the collection folder when merging the update. Each character has its own journal in its profile. Use separate folders for identical names on different worlds.
 
-Use **Main → Quest Tracker** or **Dashboard → Collections** for the [card interface](JOURNAL.md). The older controls below remain available as a fallback.
+Use **Main → Bot Journal** or **Dashboard → Collections** for the [card interface](JOURNAL.md). The older controls below remain available as a fallback.
 
 ## Classic Collections
 

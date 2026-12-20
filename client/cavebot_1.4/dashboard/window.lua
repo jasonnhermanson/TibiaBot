@@ -5,7 +5,7 @@ storage.dashboard191=cfg
 local window,style,nav,cells,items,tooltips
 local page,tab,rows=1,1,8
 local role,message,stage,active
-local journal,launchJournal
+local journal,launchJournal,journalError
 local titles={"Overview","Combat","Equipment","Targeting","Navigation","Inventory","Collections","Analytics","Settings","Backpacks","Game Interface"}
 local hints={
   "Start both uses the selected Cave and Target profiles. Pause leaves HP and Tools alone.",
@@ -525,8 +525,9 @@ local function bind()
   end
 end
 launchJournal=function(section,report)
+  journalError="Check collections.lua"
   if not (Collections18 and Collections18.library) then return false end
-  local ok=pcall(function()
+  local ok,why=pcall(function()
     if not journal then
       if not Journal1912 then dofile("/dashboard/journal.lua") end
       journal=Journal1912(window,function()page,message=1,nil build() safeDraw() end)
@@ -534,6 +535,10 @@ launchJournal=function(section,report)
     journal.open(section,report)
   end)
   if not ok and journal then journal.close() end
+  if not ok or not journal.visible then
+    journalError="Journal: "..tostring(not ok and why or journal.error or "UI unavailable"):sub(-68)
+    tell(journalError)
+  end
   return ok and journal and journal.visible
 end
 open=function(initial)
@@ -568,16 +573,31 @@ end)
 function OpenCards1914(section,report)
   if not pcall(open,(section==9 or report and report.shop) and 6 or 1) then fallback() return false end
   if launchJournal(section,report) then return true end
-  message="Card view unavailable. Check dashboard and collection files."
+  message=journalError
   safeDraw()
   return false
 end
-UI.Button("Quest Tracker",function()
-  if not pcall(open) then return fallback() end
-  if not launchJournal() then
-    page,tab,message=1,7,"Card view unavailable. Showing classic controls."
-    if pcall(build) then safeDraw() else fallback() end
+UI.Button("Bot Journal",function()OpenCards1914(1)end)
+local logWait,logOwner
+local function scanLog()
+  if not Collections18 or not Collections18.readLog then logWait=nil tell("Update collections.lua") return end
+  if logOwner~=Collections18.stashOwner() then logWait=nil tell("Character changed") return end
+  local rows,why=Collections18.readLog()
+  if rows then
+    logWait=nil
+    OpenCards1914(11,rows)
+  elseif why=="Open the game Quest Log" and logWait>0 then
+    tell("Open Quest Log "..logWait.."s")
+    logWait=logWait-1
+  else
+    logWait=nil tell(why or "No quest rows")
   end
+end
+UI.Button("Read Quest Log",function()
+  if logWait then logWait=nil tell("Scan cancelled") return end
+  logOwner=Collections18 and Collections18.stashOwner and Collections18.stashOwner()
+  logWait=30
+  scanLog()
 end)
 UI.Button("Suggest Hunts",function()OpenCards1914(8)end)
 UI.Button("Combat controls",function()
@@ -592,6 +612,7 @@ end)
 status=UI.Label("Dashboard ready")
 summary=UI.Label("XP/h ?   gp/h ?")
 macro(1000,function()
+  if logWait then scanLog() end
   if SessionReadout191 then
     local ok,_,xp,gp=pcall(SessionReadout191)
     if ok and xp and gp then text(summary,xp.."  "..gp:gsub("Est ","")) end

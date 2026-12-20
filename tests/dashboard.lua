@@ -286,3 +286,11 @@ saveSpell("hydra|7|10|hydra")
 timers[1]()
 assert(find(w.cells,"hydra 7/10"))
 print("PASS: dashboard journal navigation, quest steps, task search and editable outfit goals")
+local scans=0
+Collections18.readLog=function()scans=scans+1 return nil,"Open the game Quest Log" end
+button("Read Quest Log") timers[1]() assert(scans==2)
+button("Read Quest Log") timers[1]() assert(scans==2)
+button("Read Quest Log") for i=1,35 do timers[1]() end
+assert(scans==33)
+assert(find(sidebar,"Bot Journal"))
+print("PASS: Quest Log reader cancels and times out")

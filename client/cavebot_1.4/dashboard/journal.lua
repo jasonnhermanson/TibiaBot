@@ -12,7 +12,7 @@ local icons={ -- hand-drawn 9x9 silhouettes
  {"000111000","011111110","110010011","110111011","110010011","011111110","001111100","011000110","110000011"},
  {"000010000","001111100","010010010","010011010","110111011","010110010","010010010","001111100","000010000"}
 }
-colors[9]="#e8bc69" colors[10]="#9cd0dc"
+colors[11]="#e0b36f" colors[9]="#e8bc69" colors[10]="#9cd0dc"
 local function title(s)return (s:gsub("^%l",string.upper))end
 local function parts(s)
   local a={}
@@ -278,6 +278,34 @@ local function goals(s,d)
     end
   elseif s.tab==9 then
     Shop175.cards(card,fields)
+  elseif s.tab==11 then
+    local rows=s.report
+    if not rows or rows.owner~=s.owner then error("Quest Log character changed") end
+    local function apply(v)
+      local route=p.routes1912[v.name] or {}
+      route.started=true
+      if v.complete then route.finished=true end
+      p.routes1912[v.name]=route
+    end
+    if rows.done>0 then
+      card("summary","Quest Log",#rows.." matched",rows.done.." completed",rows.done/#rows,
+        "Apply done marks only rows labelled (completed). Other quests and existing checks stay unchanged.",
+        nil,"Apply done",function()
+          for _,v in ipairs(rows)do if v.complete then apply(v) end end
+          s.report.applied=true
+        end)
+    end
+    for _,entry in ipairs(rows)do
+      local v=entry
+      local route=p.routes1912[v.name] or {}
+      local label=route.finished and "Complete" or route.started and "Tracking" or "Not tracked"
+      local canApply=not route.finished and (v.complete or not route.started)
+      card(v.name,v.name,v.complete and "Log complete" or "Listed",label,route.finished and 1 or 0,
+        v.complete and "The game marks this quest completed. Save updates your local journal only." or
+        "No completion label. Track locally if you want to follow this quest. This does not accept it in game.",
+        nil,canApply and (v.complete and "Save done" or "Track") or nil,function()apply(v)end,
+        "Details",function()s.tab=1 open(v.name)end)
+    end
   elseif s.tab==10 then
     for i,text in ipairs(s.report.lines)do
       local line=tostring(text)
@@ -319,7 +347,7 @@ local subjects={
  {22,"map","island","journey","travel","explor","expedition","desert","cave","path"},
  {1,"tome","book","knowledge","library","spell"},{17,"bag","pack","supplies"}
 }
-local defaults={1,11,23,16,18,17,21,22,21,1}
+local defaults={1,11,23,16,18,17,21,22,21,1,1}
 local function picture(s,row)
   local n=row.name:lower()
   local item=row.itemId or s.tab==6 and tonumber(row.key) or
@@ -515,7 +543,7 @@ function Journal1912(window,back)
       s.filter=3 s.page=1
     elseif s.tab==8 then
       s.hunts=s.data.hunts() s.page=1 s.filter=1 s.query="" choose(nil) paint(search,"")
-    elseif s.tab==9 or s.tab==10 then selectTab(1) return
+    elseif s.tab>=9 then selectTab(1) return
     else s.filter=3 s.page=1 end
     changed()
   end
@@ -537,7 +565,11 @@ function Journal1912(window,back)
       s.filter=s.filter%(s.tab==1 and not s.parent and 5 or 4)+1 s.page=1 choose(nil) end)
     bind(extra,tool)
   bind(utility,function()
-    if s.tab==1 then
+    if s.tab==11 then
+      local rows,msg=Collections18.readLog()
+      if not rows then s.notice=msg return end
+      s.report=rows selectTab(11) return
+    elseif s.tab==1 then
       s.filter=s.filter==5 and 1 or 5 s.page=1 choose(nil)
     elseif s.tab==2 then
       local rows=s.data.tracker()
@@ -588,7 +620,7 @@ function Journal1912(window,back)
     local fx=sw+(rich and 59 or 12)
     place(filter,fx,34,92,23)
     place(utility,fx+96,34,85,23)
-    paint(utility,s.tab==1 and not s.parent and "Rookgaard" or s.tab==2 and "Read tracker" or "Clear")
+    paint(utility,s.tab==11 and "Rescan" or s.tab==1 and not s.parent and "Rookgaard" or s.tab==2 and "Read tracker" or "Clear")
     show(utility,s.tab~=1 or not s.parent)
     place(extra,w-102,34,96,23)
     place(heading,fx+187,34,w-fx-291,23)
@@ -690,15 +722,16 @@ function Journal1912(window,back)
     end
     if active and s.bound~=active.key then s.originalCount=active.count end
     s.bound=active and active.key
-    paint(window.foot,s.notice or s.tab==8 and s.hunts.hint or s.tab==10 and s.report.title.."  /  "..#s.report.lines.." rows. Select a card to review." or s.tab==9 and "NPC shop. Saving edits the plan only. Preview and confirm in Inventory." or (s.tab==1 and "Search by name or item. Start tracks locally. Origins opens access routes." or
+    paint(window.foot,s.notice or s.tab==11 and (s.report.applied and "Completed quests saved locally." or "Quest Log review. Check the matches before saving.") or s.tab==8 and s.hunts.hint or s.tab==10 and s.report.title.."  /  "..#s.report.lines.." rows. Select a card to review." or s.tab==9 and "NPC shop. Saving edits the plan only. Preview and confirm in Inventory." or (s.tab==1 and "Search by name or item. Start tracks locally. Origins opens access routes." or
       "Select a card for details. Estimates use local observations. Back and Next change pages."))
   end
   local function restore()
     pane:hide() s.visible=false
   end
   redraw=function()
-    local ok=pcall(render)
-    if not ok then restore() back() paint(window.foot,"Journal unavailable. Use Main > Collections.") end
+    local ok,why=pcall(render)
+    s.error=not ok and tostring(why):sub(-68) or nil
+    if not ok then restore() back() paint(window.foot,"Journal: "..s.error) end
   end
   function s.close()restore()end
   function s.refresh()
@@ -707,7 +740,7 @@ function Journal1912(window,back)
   function s.turn(n)s.page=s.page+n choose(nil) redraw()end
   function s.open(section,report)
     s.report=report
-    s.visible=true pane:show() pane:raise()
+    s.visible=true pane:show() if pane.raise then pane:raise() end
     s.owner=Collections18.stashOwner()
     selectTab(section or 1) redraw()
   end

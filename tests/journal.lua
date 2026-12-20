@@ -73,7 +73,7 @@ local function input(index,str)
 end
 s.open()
 local p=storage.collections18.pally
-assert(s.visible and #s.list==363 and not next(p.quests) and not next(p.routes1912))
+assert(s.visible and #s.list==365 and not next(p.quests) and not next(p.routes1912))
 input(0,"Forgotten Knowledge")
 click("Start") assert(p.routes1912["Forgotten Knowledge"].started)
 click("Details") assert(#s.list>12)
@@ -149,3 +149,65 @@ s.open(10,{title="Preview buy",lines={"Total 100","buy 2 x 268 potion @ 50 = 100
 assert(s.row.name=="Total 100" and #s.list==2)
 click("Item 268") assert(s.row.itemId==268)
 print("PASS: direct Hunts, Rookgaard, Grizzly preset, NPC order forms and report cards")
+-- Native Quest Log screenshot, including a contradictory footer.
+local function node(text,children,id,visible,class)
+  return {getText=function()return text end,getId=function()return id end,
+    getClassName=function()return class or "Label" end,isVisible=function()return visible~=false end,
+    getChildren=function()return children or {} end}
+end
+local native={}
+for text in ([[
+Adventurers Guild (completed)
+Bigfoot's Burden
+Children of the Revolution (completed)
+Cults of Tibia
+Dangerous Depths (completed)
+Dawnport
+Ferumbras' Ascendant
+Forgotten Knowledge
+Friends and Traders (completed)
+Grave Danger
+In Service of Yalahar
+Killing in the Name of...
+Oramond (completed)
+Outfit and Addon Quests
+The Ape City (completed)
+The Djinn War - Efreet Faction (completed)
+The Djinn War - Marid Faction (completed)
+The Explorer Society
+The Hidden City of Beregar
+The Ice Islands Quest
+The Inquisition
+The Liquid Black Quest
+The New Frontier
+The Shattered Isles
+The Thieves Guild
+The Travelling Trader Quest (completed)
+The Ultimate Challenges
+The White Raven Monastery
+Threatened Dreams
+Tibia Tales
+Quests completed: 0
+]]):gmatch("[^\n]+")do native[#native+1]=node(text) end
+native[#native+1]=node("Forgotten Knowledge (completed)",nil,nil,false)
+native[#native+1]=node("Dawnport (completed)",nil,nil,true,"TextEdit")
+local root=node("",{node("Quest Tracker",{node("Tibia Tales (completed)")})})
+g_ui={getRootWidget=function()return root end}
+assert(not Collections18.readLog())
+root=node("",{root,node("Quest Log",native,"questLogWindow",true,"MainWindow")})
+local data=assert(Collections18.readLog())
+assert(#data==30 and data.done==9,#data.." rows / "..data.done.." complete")
+local routes=storage.collections18.knight.routes1912
+local old=routes["Forgotten Knowledge"]
+s.open(11,data)
+assert(s.visible and s.row.name=="Quest Log" and not routes["Adventurers Guild"])
+click("Apply done")
+assert(routes["Oramond (Quest)"].finished and not routes["Dawnport Quest"])
+assert(routes["Forgotten Knowledge"]==old and not old.finished)
+input(0,"Dawnport") click("Track") assert(routes["Dawnport Quest"].started)
+click("Details") assert(s.parent=="Dawnport Quest")
+native[#native+1]=node("Oramond")
+assert( (#Collections18.readLog())==29 )
+s.open(11,data) player="Pally" click("Apply done")
+assert(not p.routes1912["Oramond (Quest)"])
+print("PASS: 30 Quest Log rows, 9 completed, hidden/conflict guards and character switch")

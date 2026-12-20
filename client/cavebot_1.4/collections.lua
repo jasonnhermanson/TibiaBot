@@ -354,6 +354,69 @@ local function reconcile(initial)
   end)
 end
 button("Confirm progress",function()reconcile("")end)
+-- Read only visible native Quest Log rows. No quest protocol requests.
+local function readQuestLog()
+  local root=(g_ui and g_ui.getRootWidget and g_ui.getRootWidget()) or rootWidget
+  if not root then return nil,"Quest Log UI unavailable" end
+  if not QuestIndex1912 then dofile("/collection/index.lua") end
+  local lookup={}
+  for name in pairs(QuestIndex1912)do lookup[clean(name)]=name end
+  for label,key in pairs({
+    ["dawnport"]="Dawnport Quest",["ferumbras' ascendant"]="Ferumbras' Ascension Quest",
+    ["oramond"]="Oramond (Quest)",["the ice islands quest"]="The Ice Islands",
+    ["the liquid black quest"]="Liquid Black"
+  }) do lookup[label]=key end
+  local function read(w,method)
+    if w[method] then
+      local ok,v=pcall(w[method],w)
+      if ok then return v end
+    end
+  end
+  local seen,insideLog,budget={},false,4500
+  local function visit(w,depth,inside)
+    budget=budget-1
+    if budget<0 or depth>18 or read(w,"isVisible")==false then return end
+    local id=clean(tostring(read(w,"getId") or ""))
+    local class=clean(tostring(read(w,"getClassName") or ""))
+    if id=="questtracker" or class:find("edit",1,true) then return end
+    local text=clean(tostring(read(w,"getText") or "")):gsub("’","'"):gsub("…","...")
+    if text:find("^tibiabot ") then return end
+    if not inside then
+      inside=id=="questlog" or id=="questlogwindow" or
+        (text=="quest log" and (class:find("window",1,true) or id:find("questlog",1,true)))
+      if inside then insideLog=true end
+    elseif text~="" then
+      local name,done=text:gsub("%s*%(completed%)$","")
+      local key=lookup[name]
+      if key then
+        local state=done==1 and "done" or "listed"
+        if seen[key] and seen[key]~=state then state="conflict" end
+        seen[key]=state
+      end
+    end
+    for _,child in ipairs(read(w,"getChildren") or {}) do
+      if budget<=0 then break end
+      visit(child,depth+1,inside)
+    end
+  end
+  visit(root,0,false)
+  if not insideLog then return nil,"Open the game Quest Log" end
+  local result={done=0,owner=owner}
+  for _,key in ipairs(keys(seen)) do
+    if seen[key]~="conflict" then
+      result[#result+1]={name=key,complete=seen[key]=="done"}
+      if seen[key]=="done" then result.done=result.done+1 end
+    end
+  end
+  if #result==0 then return nil,"No readable quest rows" end
+  return result
+end
+function C.readLog()
+  if not current() then return nil,"Offline" end
+  local ok,rows,msg=pcall(readQuestLog)
+  if not ok then return nil,"Cannot read Quest Log" end
+  return rows,msg
+end
 local function readTracker(draft)
   if not g_ui or not g_ui.getRootWidget then return note:setText("Use Confirm") end
   local result,conflicts={},{}

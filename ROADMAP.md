@@ -48,6 +48,7 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.9.12 | [Quest Tracker and Origins journal](JOURNAL.md) | Simulated |
 | 1.9.13 | Illustrated journal, native item and monster previews | Simulated |
 | 1.9.14 | Direct hunt browser, local goal matches, shop forms and report cards | Simulated |
+| 1.9.15 | Native Quest Log review and Bot Journal shortcut | Simulated |
 | 2.0 | Multi-client desktop application | Read-only prototype |
 
 ## 1.5 • Combat

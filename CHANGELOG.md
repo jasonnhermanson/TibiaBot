@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.15
+
+- Rename the bot shortcut to Bot Journal. Add Read Quest Log with a bounded scan, review cards and local completion import. Match the supplied Origins labels, including two additional category titles.
+
 ## 1.9.14
 
 - Add Main → Suggest Hunts with a location browser for empty profiles, session matches, Rookgaard priority and creature links. Grizzly presets supply the species list on first tracking.

@@ -1,5 +1,7 @@
 -- Quest facts and source attributions in JOURNAL.md. Progress lives only in storage.
 QuestIndex1912={
+  ["Outfit and Addon Quests"]={0,"","","",false,false},
+  ["The Ultimate Challenges"]={0,"","","",false,false},
   ["20 Years a Cook"]={0,"Spike Sword|The Shattered Isles|Stone Skin Amulet (optional)|Might Ring (optional)","","13.30",false,false},
   ["25 Years of Tibia"]={20,"White Silk Flower|Bronze Gear Wheel|Copper Valve (Item)|Dwarven Ring (optional)","","12.85",false,false},
   ["A Father's Burden"]={25,"Spiderwebs|The New Frontier|The White Raven Monastery|Rope + Shovel + Pick","","8.60",false,false},

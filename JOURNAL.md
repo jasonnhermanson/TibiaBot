@@ -1,10 +1,10 @@
-# Quest Tracker and Origins journal • 1.9.14
+# Bot Journal and Origins journal • 1.9.15
 
 ## Upgrade from 1.9.x
 
-Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.14_Rookstayer_02` under bot. Merge the matching folder from `1.9.14_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
+Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.15_Rookstayer_02` under bot. Merge the matching folder from `1.9.15_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
 
-Select the new profile, leave hunting paused and open **Main → Quest Tracker** or **Open Dashboard → Collections**. The enabled Origins Lua bot is required. If the card view fails to load, check that dashboard/journal.lua, dashboard/journal.otui and collection/index.lua were copied. The classic [Collections controls](COLLECTIONS.md) are the fallback.
+Select the new profile, leave hunting paused and open **Main → Bot Journal** or **Open Dashboard → Collections**. The enabled Origins Lua bot is required. If the card view fails to load, check that dashboard/journal.lua, dashboard/journal.otui and collection/index.lua were copied. The classic [Collections controls](COLLECTIONS.md) are the fallback.
 
 ## Card pictures
 
@@ -24,7 +24,7 @@ Bestiary uses region names and observed kills. Bossiary includes 319 Origins bos
 
 ## Coverage and sources
 
-The reference catalog includes 363 quest and event titles, 207 with item or access hints and 39 with mission steps. These groups overlap. The 24 Rookgaard entries are a curated subset. Some missions are partial. Tools, alternative items and access requirements may be optional on Origins. Standard Tibia 13.5 is the requested baseline. The index filters known later versions and labels missing release data where available. This is not a complete historical snapshot or a live server database.
+The reference catalog includes 365 quest and event titles, 207 with item or access hints and 39 with mission steps. These groups overlap. The 24 Rookgaard entries are a curated subset. Some missions are partial. Tools, alternative items and access requirements may be optional on Origins. Standard Tibia 13.5 is the requested baseline. The index filters known later versions and labels missing release data where available. This is not a complete historical snapshot or a live server database.
 
 - [TibiaGG quest index](https://tibia.gg/en/wiki/quests), [The Rookie Guard](https://tibia.gg/en/wiki/the-rookie-guard) and [Forgotten Knowledge](https://tibia.gg/en/wiki/forgotten-knowledge) supplied reference facts for titles, versions, supplies and mission labels.
 - Tibia Origins Wiki contributors supplied [quest changes](https://tibia-origins.fandom.com/wiki/Quests), [boss tiers](https://tibia-origins.fandom.com/wiki/Bosses) and [attribute objectives](https://tibia-origins.fandom.com/wiki/Quest_Attribute_Rewards). Origins-specific notes take priority where available. Wiki-derived data was filtered, condensed and reorganized for cards. Adapted Origins wiki material in collection/index.lua is shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
@@ -33,8 +33,16 @@ Run `lua tests/journal.lua` and `lua tests/collections.lua` from the repository 
 
 ## Finding the menu and suggestions
 
-Check **Config version 1.9.14** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Quest Tracker** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
+Check **Config version 1.9.15** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
 
 With an empty character, browse locations immediately. Rookstayers see Rookgaard first. Select **Creatures**, choose a species and use **View goal** to open Bestiary. For a preset task use **Grizzly → select a task → Track**. Verify the target count against Origins. Tracking does not accept an NPC task. **Hunts → Refresh** recalculates the list. Session matches are observations from loot messages. Goal matches come from open Bestiary entries, Grizzly tasks, eligible bosses and missing materials with creature mappings. Browsing does not check access or character safety or start walking. The game quest log is not imported.
 
 Open **Dashboard → Inventory → NPC shop cards**. Use Shop settings, New buy or New sell. Saving updates the order plan. Return via Menu and use Inventory to preview and confirm. The classic editors remain available as a fallback when the journal cannot be opened.
+
+## Read the Origins Quest Log
+
+Press **Main → Read Quest Log**. If the game log is closed, open the game's **Quest Tracker → Add Tracked Quest** within 30 seconds. Press the bot button again to cancel a pending scan. If the native window covers the review cards, close it after the scan. Use **Bot Journal** for ordinary browsing.
+
+The reader checks visible English labels exposed to Lua under the Quest Log window. It ignores the footer count, unknown names, conflicting labels and hidden controls. Search filters, unloaded rows or client restrictions can limit the matches. Clear the search and enable Show Completed for the widest coverage. If the UI is unavailable, use the local cards manually. The 30-row screenshot is a test fixture only. No character progress is preloaded.
+
+**Apply done** saves matched rows explicitly marked completed. **Save done** handles one entry. **Track** starts local tracking of an unmarked row. **Details** opens the checklist. Unmarked and missing rows never clear existing completions. This does not read mission text, claim rewards, accept quests or change the native tracker. Re-scan to check for changes.
