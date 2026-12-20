@@ -143,6 +143,7 @@ local function contentsReport()
     end
   end
   if #lines==0 then return status:setText("Open bags first") end
+  if OpenCards1914 and OpenCards1914(10,{title="Bag contents",lines=lines}) then return end
   UI.MultilineEditorWindow(table.concat(lines,"\n"),{title="Open bag IDs and contents",
     description="Bag IDs in brackets. Locked blocks sorting and stash. Keep blocks stash."},function()end)
 end
@@ -184,6 +185,7 @@ local function plan()
   end
   if #q>0 then preview={q=q,index=1,expires=now+60000} end
   status:setText(#q.." stacks ready")
+  if OpenCards1914 and OpenCards1914(10,{title="Bag preview / "..#q.." moves",lines=lines}) then return end
   UI.MultilineEditorWindow(table.concat(lines,"\n"),{title="Preview • "..#q.." moves",
     description="Review open bags. Close, then use Sort / Stop within 60 seconds. Edits discarded."},function()end)
 end
@@ -314,5 +316,144 @@ function B.controls(add)
     return "No active preview"
   end)
 end
+-- Explicit selection. Rules persist by type, so identical open bags are ambiguous.
+local choice
+function B.resetPicker()
+  choice=nil
+end
+function B.browser(add,change,columns,keypad)
+  local bags,order=snapshot()
+  local function pick(nextChoice,msg)
+    choice=nextChoice
+    change(msg)
+  end
+  local function home()pick(nil)end
+  local function commit(name,items,id)
+    if job then return change("Stop sorting first") end
+    if id then
+      local bag=snapshot()[id]
+      if not bag or bag.duplicate then return pick(nil,"Bag closed or duplicate. Select again.") end
+      if #items==0 then return change("Choose at least one item first.") end
+    end
+    local nextCfg={locked=cfg.locked,routes={}}
+    for _,cat in ipairs(categories)do nextCfg.routes[cat]=cfg.routes[cat] end
+    nextCfg.routes[name]=id and (id..","..table.concat(items,",")) or ""
+    local ok,why=apply(nextCfg)
+    if not ok then return change(why) end
+    stop(id and "Rule saved" or "Rule removed")
+    pick(nil,name..(id and " saved. Preview before sorting." or " removed."))
+  end
+  local function bagRows(category)
+    if #order==0 then add("Open a backpack first") return end
+    for _,key in ipairs(order)do
+      local id=key
+      local b=bags[id]
+      local function selectBag()
+        if b.duplicate then return change("Close all but one bag with ID "..id..".") end
+        pick({id=id,category=category})
+      end
+      add(b.c:getName():sub(1,20).."  #"..id,selectBag,describe(b))
+      add(b.duplicate and "Duplicate ID" or (b.c:getCapacity()-b.c:getItemsCount()).." free slots")
+      if columns==3 then add(b.duplicate and "Resolve duplicate" or "Select this bag",selectBag) end
+    end
+  end
+  local function categoryRows(id)
+    for _,key in ipairs(categories)do
+      local cat=key
+      local data=ids(cfg.routes[cat] or "") or {}
+      local function selectCat()pick({id=id,category=cat})end
+      add(cat,selectCat)
+      add(data[1] and ("Bag #"..data[1].." / "..(#data-1).." items") or "Unassigned",selectCat)
+      if columns==3 then
+        if data[1] then add("Remove rule",function()pick({remove=cat})end)
+        else add(id and "Assign here" or "Choose bag",selectCat) end
+      end
+    end
+  end
+  if not choice then
+    add("  OPEN BAGS  ("..#order..")")
+    add("Refresh bags",home)
+    if columns==3 then add(function()return status:getText()end)end
+    bagRows()
+    add("  SORT RULES")
+    add("Preview moves",function()run(plan)end)
+    if columns==3 then add(function()return job and "Stop sorting" or "Sort preview" end,function()run(start)end)end
+    categoryRows()
+    if columns==2 then add(function()return job and "Stop sorting" or "Sort preview" end,function()run(start)end) add(function()return status:getText()end)end
+    add("Protected IDs",B.editProtected)
+    add("Bag contents",function()run(contentsReport)end)
+    if columns==2 then
+      for _,cat in ipairs(categories)do
+        local name=cat
+        if (cfg.routes[name] or "")~="" then add("Remove "..name,function()pick({remove=name})end)end
+      end
+    end
+    return "Backpacks","Select an open bag, then a category. Open other bags separately and refresh."
+  end
+  local state=choice
+  if state.remove then
+    add("Cancel",home)
+    add("Confirm removal",function()commit(state.remove,{})end)
+    return "Remove "..state.remove.."?", "This removes the rule only. No items will move."
+  end
+  local bag=bags[state.id]
+  if state.id and (not bag or bag.duplicate) then
+    add("Refresh bags",home)
+    return "Bag unavailable","Select a unique open bag."
+  end
+  if not state.category then
+    add("All bags",home) add("  CHOOSE CATEGORY")
+    if columns==3 then add("#"..state.id)end
+    categoryRows(state.id)
+    return describe(bag),"Select which items belong in this bag."
+  end
+  if not bag then
+    add("All bags",home) add("  DESTINATION")
+    if columns==3 then add(state.category)end
+    bagRows(state.category)
+    return state.category,"Choose a destination. Duplicate IDs cannot be used."
+  end
+  local counts,names,all={},{},{}
+  for _,b in ipairs(windows())do
+    for _,item in ipairs(b.c:getItems())do
+      if not item:isContainer() then
+        local id=item:getId()
+        counts[id]=(counts[id] or 0)+(item:isStackable() and item:getCount() or 1)
+        names[id]=item.getName and item:getName() or ""
+        all[id]=true
+      end
+    end
+  end
+  if not state.ids then
+    state.ids={}
+    local saved=ids(cfg.routes[state.category] or "") or {}
+    for i=2,#saved do state.ids[saved[i]]=true end
+  end
+  local chosen,options={},{}
+  for id in pairs(state.ids)do chosen[#chosen+1]=id all[id]=true end
+  for id in pairs(all)do options[#options+1]=id end
+  table.sort(options) table.sort(chosen)
+  add("Cancel",home)
+  add("Save rule ("..#chosen..")",function()commit(state.category,chosen,state.id)end)
+  if columns==3 then add("  SELECT ITEMS") end
+  local function manual()
+    keypad("Item ID",function(value)
+      local id=tonumber(value)
+      if not id or id<1 or id>65535 then return change("Check the item ID.") end
+      state.ids[id]=true change()
+    end)
+  end
+  add("Add by ID",manual)
+  for _,key in ipairs(options)do
+    local id=key
+    local name=names[id] or ""
+    add((state.ids[id] and "[x] " or "")..(name~="" and name:sub(1,15).." " or "").."#"..id,function()
+      state.ids[id]=not state.ids[id] or nil
+      change(nil,true)
+    end,"Item "..id.." / "..(counts[id] or 0).." visible"..(fixed(id) and " / protected" or ""))
+  end
+  return state.category.."  >  "..describe(bag),"Check items from any open bag. Save rule keeps your choices. Preview before sorting."
+end
+
 Bags172=B
 finish()

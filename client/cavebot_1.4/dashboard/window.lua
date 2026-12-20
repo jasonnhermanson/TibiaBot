@@ -310,6 +310,7 @@ end
 -- Reuse the original dashboard cells when custom styles are unsupported.
 local sheet,renderSheet,classic,readNative
 local function sheetPage(title,hint,content)
+  sheet.grid,sheet.turn,sheet.pin,sheet.focus=nil,nil,nil,nil
   sheet.title,sheet.hint,sheet.content=title,hint,content
   page,message=1,nil
   items={}
@@ -390,22 +391,52 @@ local function shopList()
     Shop175.cards(entry,function(...)return {...}end)
   end)
 end
-local function outfitPage(name,missing)
+local function padRow()
+  while #items%columns~=0 do add(" ") end
+end
+local function pinRows()
+  padRow()
+  sheet.grid=true sheet.pin=#items
+end
+local function bagPage(reason,keep)
+  local original=page
+  sheetPage("Backpacks","Choose an open bag.",function()
+    sheet.grid=true
+    sheet.title,sheet.hint=Bags172.browser(add,bagPage,columns,function(label,accept)
+      editAmount(label,"",accept,function()bagPage()end)
+    end)
+  end)
+  if keep then page=original end
+  message=reason
+end
+local function outfitPage(name,missing,part)
   local d=Collections18.library()
   local p=d.p
   local stock=d.allocated()
   local catalog=d.guide.outfits
+  local order=d.keys(catalog)
+  local pos=1
+  for i,n in ipairs(order)do if name==n then pos=i end end
+  local function move(delta)
+    local n=order[pos+delta]
+    if n then outfitPage(n,missing,delta<0 and 999 or 1) end
+  end
   sheetPage(name or "Outfit materials",name and "Choose an item to update its count. Next shows more materials." or "Choose an outfit. The numbers show ready materials and total materials.",function()
+    sheet.grid=true
     if name then
+      sheet.turn=move
       add("All outfits",function()outfitPage()end)
       add(missing and "Show all" or "Missing only",function()outfitPage(name,not missing)end)
       add(p.finished[name] and "Reopen outfit" or "Mark outfit done",function()
-        p.finished[name]=not p.finished[name] d.commit() outfitPage(name,missing)
+        p.finished[name]=not p.finished[name] d.commit() outfitPage(name,missing,page)
       end)
+      add("Previous outfit",function()if pos>1 then outfitPage(order[pos-1],missing)end end)
       add("NPC / access",function()sheetPage(name,"Verify requirements in Origins.",function()
         add("Materials",function()outfitPage(name,missing)end)
         rowText(catalog[name][1])
       end)end)
+      add("Next outfit",function()move(1)end)
+      pinRows()
     end
     for _,key in ipairs(d.keys(catalog))do
       local n=key
@@ -422,9 +453,10 @@ local function outfitPage(name,missing)
             total=total+1
             if r.have>=r.goal then ready=ready+1 end
             if name and (not missing or r.have<r.goal) then
-              if not groupShown then add("   "..group[1]:upper()) groupShown=true end
+              if not groupShown then padRow() groupShown=true end
               shown=shown+1
               local function edit()
+                local returnPage=page
                 local prev,link
                 for k,v in pairs(p.items)do
                   if v.label==label then
@@ -439,11 +471,11 @@ local function outfitPage(name,missing)
                   if not count or count<0 or count>10000000 or not need or need<1 or need>10000000 or
                     (itemId and (itemId<1 or itemId>65535)) then message="Check the amount or item ID." return end
                   d.material(label,item,count,need,itemId,prev)
-                  d.commit() outfitPage(name,missing)
+                  d.commit() outfitPage(name,missing,returnPage)
                   message=item.." saved"
                 end
                 sheetPage(item,"Set aside excludes linked bags and stash. Changes save on this character.",function()
-                  add("Back to "..name,function()outfitPage(name,missing)end)
+                  add("Back to "..name,function()outfitPage(name,missing,returnPage)end)
                   add("Have  "..r.have.." / "..goal)
                   add("Set aside  "..have,function()
                     editAmount("Set aside",have,function(v)save(tonumber(v),goal,id)end,edit)
@@ -460,9 +492,15 @@ local function outfitPage(name,missing)
                   add("Clear manual count",function()save(0,goal,id)end)
                 end)
               end
+              add(group[1]:upper(),nil,label)
               add((r.have>=r.goal and "[x] " or "")..item.."  "..r.have.."/"..r.goal,edit,label)
+              if columns==3 then add(r.have>=r.goal and "[x] Ready" or (r.goal-r.have).." remaining",edit,label) end
             end
           end
+        end
+        if name then
+          sheet.title=n.."   /   "..ready.." of "..total.." ready    /    Outfit "..pos.." of "..#order
+          sheet.hint="Select a material to update it. Back and Next continue through all outfits."
         end
         if not name then
           add((p.finished[n] and "[x] " or "")..n.."  "..(total==0 and "NPC" or ready.."/"..total),function()outfitPage(n)end,info[1])
@@ -471,6 +509,7 @@ local function outfitPage(name,missing)
       end
     end
   end)
+  if part then page=part end
 end
 local function activityPage(kind,group)
   local d=Collections18.library()
@@ -479,6 +518,7 @@ local function activityPage(kind,group)
   local history=p.once16[kind]
   local boss=kind=="bosses"
   local specs=boss and d.guide.bossInfo or d.guide.tasks
+  if not boss then group=group or d.guide.groups[1][1] end
   local function recorded(n)
     local r=p[kind][n]
     return history[n] or (boss and r and r.done>0)
@@ -537,9 +577,12 @@ local function activityPage(kind,group)
     end)
   end
   sheetPage(boss and "Bosses" or "Grizzly Adams","Standard task levels. [x] means done once. A blank means no confirmed record.",function()
-    if not group then
+    sheet.grid=true
+    local groups={}
+    if not group or not boss then
       for _,g in ipairs(d.guide.groups)do
         local range=g[1]
+        groups[#groups+1]=range
         add("Level "..range,function()activityPage(kind,range)end)
       end
       if boss then
@@ -553,9 +596,17 @@ local function activityPage(kind,group)
       end
       add("All",function()activityPage(kind,"all")end)
       add("Done once",function()activityPage(kind,"done")end)
-      return
-    end
-    add("All groups",function()activityPage(kind)end)
+      if boss then return end
+      pinRows()
+      groups[#groups+1]="all" groups[#groups+1]="done"
+      sheet.title="Grizzly Adams   /   "..(group=="all" and "All tasks" or group=="done" and "Done once" or "Level "..group)
+      sheet.focus=group=="all" and "All" or group=="done" and "Done once" or "Level "..group
+      sheet.turn=function(delta)
+        for i,v in ipairs(groups)do
+          if v==group and groups[i+delta] then activityPage(kind,groups[i+delta]) if delta<0 then page=999 end return end
+        end
+      end
+    else add("All groups",function()activityPage(kind)end) end
     local list={}
     for k in pairs(specs)do list[k]=true end
     if boss then for k in pairs(OriginBossTiers)do list[k]=true end end
@@ -565,10 +616,16 @@ local function activityPage(kind,group)
       local range=spec and (boss and spec[1] or spec.level)
       if group=="all" or group=="done" and recorded(n) or group==range or
         boss and (OriginBossTiers[n]==group or group=="special" and spec and spec[2]=="Trophy Hunter") then
-        add((recorded(n) and "[x] " or "")..n..(boss and "" or "  "..spec[1]),function()detail(n)end)
+        local function selectTask()detail(n)end
+        add((recorded(n) and "[x] " or "")..n..(boss and "" or "  "..spec[1]),selectTask)
+        if not boss then
+          local r=p.tasks[n]
+          add((r and ((r.seen>0 and "~" or "")..(r.done+r.seen).."/"..r.goal) or "Not tracked").."  |  "..spec.points.." pts",selectTask)
+          if columns==3 then add(spec[2] or "No boss",selectTask) end
+        end
       end
     end
-    if #items==1 then add("No confirmed records") end
+    if #items==(sheet.pin or 1) then add("No confirmed records") end
   end)
 end
 local function questPage(filter)
@@ -577,15 +634,49 @@ local function questPage(filter)
   local function detail(n)
     local r=p.routes1912[n] or {}
     local spec=QuestIndex1912[n]
-    local function save()p.routes1912[n]=r d.commit() detail(n)end
-    sheetPage(n,"Local checks only. Use Read Quest Log to review native completions.",function()
+    local wiki=QuestWiki17[n]
+    local function save()
+      local last=page
+      p.routes1912[n]=r d.commit() detail(n) page=last
+    end
+    local function guide()
+      sheetPage(n,"Standard references may differ on Origins. Use Next for additional details.",function()
+        sheet.grid=true
+        add("Checklist",function()detail(n)end)
+        add("All quests",function()questPage(filter)end)
+        padRow()
+        local function field(caption,value)
+          if value and value~="" then
+            add("  "..caption)
+            rowText(value)
+            padRow()
+          end
+        end
+        field("ORIGINS","Access routes are open. Level checks, encounter rules and reward conditions can still apply.")
+        if spec[5] then field("SERVER STEPS",spec[3]:gsub("|"," / ")) end
+        field("NOTES",wiki[5])
+        field("PLACES",wiki[3])
+        field("REWARD HIGHLIGHTS",wiki[4])
+        field("SUPPLIES / ACCESS",spec[2]:gsub("|"," / "))
+        if not spec[5] then field("MISSIONS",spec[3]:gsub("|"," / ")) end
+      end)
+    end
+    sheetPage(n,"Wiki guide opens locations and rewards. Checklist edits are local.",function()
+      sheet.grid=true
       add("All quests",function()questPage(filter)end)
       if not r.finished then add(r.started and "Pause" or "Start",function()r.started=not r.started save()end) end
       add(r.finished and "Reopen" or "Complete",function()r.finished=not r.finished r.started=true save()end)
-      if spec[1]>0 then add("Level "..spec[1]) end
+      add("Wiki guide",guide)
+      if spec[1]>0 then add("Level "..spec[1]) elseif wiki[1]~="" and wiki[1]~="0" then add("Level "..wiki[1]) end
+      if wiki[2]~="" then add("Suggested "..wiki[2]) end
+      if wiki[3]~="" then add("Where: "..wiki[3]:match("^[^,]+"),guide,wiki[3]) end
+      if wiki[4]~="" then add("Reward: "..wiki[4]:match("^[^,]+"),guide,wiki[4]) end
+      if wiki[5] then rowText(wiki[5]) end
+      if spec[5] then add("  ORIGINS RULES",guide) end
+      padRow()
       for i=3,2,-1 do
         local index=0
-        if spec[i]~="" then add(i==3 and "MISSIONS" or "MATERIALS / ACCESS") end
+        if spec[i]~="" then padRow() add(i==3 and "  MISSIONS" or "  MATERIALS / ACCESS") end
         for entry in spec[i]:gmatch("[^|]+")do
           index=index+1
           local key=(i==3 and "m" or "i")..index
@@ -598,6 +689,7 @@ local function questPage(filter)
     end)
   end
   sheetPage("Quests","Choose a group. Use Next for more titles. [x] is complete, + is active.",function()
+    sheet.grid=true
     if not filter then
       for _,t in ipairs({"Rookgaard","Active","Complete","All","A-D","E-H","I-L","M-P","Q-T","U-Z"})do
         local group=t
@@ -745,7 +837,7 @@ local function build()
     if c and c.library and not classic then
       local d=c.library()
       journalVersion=c.version()
-      journalTitle="Collections    /    1.9.16"
+      journalTitle="Collections    /    1.9.17"
       journalHint="Choose a section. Green checks indicate recorded completions."
       if not d then add("Waiting for login") return end
       local p=d.p
@@ -788,7 +880,12 @@ local function build()
   elseif tab==8 then section("Analytics")
   elseif tab==11 then gameControls()
   elseif tab==10 then
-    if Bags172 and Bags172.controls then Bags172.controls(add) else section("Backpacks") end
+    if Bags172 and Bags172.browser then
+      Bags172.resetPicker()
+      tab=12
+      sheet={section=10,owner=Collections18 and Collections18.stashOwner()}
+      bagPage()
+    elseif Bags172 and Bags172.controls then Bags172.controls(add) else section("Backpacks") end
   else
     add(function()return "Store shortcuts"..flag(#dock>0)end,toggleDock,"Try adding D and B to empty cells below Store. Click again to remove.")
     section("Classes")
@@ -813,6 +910,19 @@ local function meters()
   text(window.sessionXp,xp)
   text(window.sessionGold,gp)
 end
+local function indexOfCell(i)
+  local row,col=(i-1)%8+1,math.floor((i-1)/8)
+  if tab==12 and sheet.grid then
+    local slot=(row-1)*columns+col+1
+    local pin=sheet.pin or 0
+    return slot<=pin and slot or slot+(page-1)*(columns*rows-pin)
+  end
+  return (page-1)*columns*rows+row+col*rows
+end
+local function pageCount()
+  local pin=tab==12 and sheet.pin or 0
+  return math.max(1,math.ceil((#items-pin)/(columns*rows-pin)))
+end
 local function draw()
   local _,selected=DashboardSections191()
   if role~=selected or (tab==7 and Collections18 and Collections18.version and journalVersion~=Collections18.version()) then
@@ -822,10 +932,10 @@ local function draw()
   if tab==12 and sheet.owner~=(Collections18 and Collections18.stashOwner()) then
     items={} sheet={title="Character changed",hint="Reopen the section.",owner=Collections18.stashOwner()}
   end
-  local pages=math.max(1,math.ceil(#items/(columns*rows)))
+  local pages=pageCount()
   page=math.max(1,math.min(page,pages))
   text(window.actionTitle,(tab==12 and sheet.title or tab==7 and journalTitle or titles[tab]).."    "..page.." / "..pages)
-  text(window.headline,(role or "Main").."   /   "..(tab==12 and "TibiaBot 1.9.16" or titles[tab]))
+  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.17") or titles[tab]))
   pcall(meters)
   local ok,line,color=pcall(liveStatus)
   if not ok then line,color="Hunt status unavailable","#ff9999" end
@@ -839,7 +949,7 @@ local function draw()
   end
   for i,c in ipairs(cells) do
     local row=(i-1)%8+1
-    local index=(page-1)*columns*rows+row+math.floor((i-1)/8)*rows
+    local index=indexOfCell(i)
     local item=items[index]
     if i>columns*8 or row>rows or not item or item.caption=="" then c:hide()
     else
@@ -855,6 +965,8 @@ local function draw()
       if (tab==7 or tab==12) and title:sub(1,2)=="  " then
         color=title:find("02    ") and "#8fdbbd" or title:find("03    ") and "#c5a5ec" or "#e6c182"
       end
+      if tab==12 and sheet.focus==title then color="#8ee2bf" end
+      if tab==12 and sheet.grid and title:match("^%u[%u ]+$") then color="#dbb980" end
       if c.setBorderColor then
         pcall(function()c:setBorderColor(tab==12 and (title:sub(1,3)=="[x]" and "#508066" or item.run and "#656260" or "#414143") or "#555555")end)
       end
@@ -874,7 +986,7 @@ local function safeDraw()
 end
 local function click(i)
   if not active then return end
-  local item=items[(page-1)*columns*rows+(i-1)%8+1+math.floor((i-1)/8)*rows]
+  local item=items[indexOfCell(i)]
   if tab==12 and sheet.owner~=(Collections18 and Collections18.stashOwner()) then safeDraw() return end
   if not item or not item.run then return end
   message=nil
@@ -902,8 +1014,16 @@ local function bind()
     cells[i]=c
     c.onClick=function()click(index)end
   end
-  window.prevPage.onClick=function()if journal and journal.visible then return journal.turn(-1) end page=page-1 message=nil safeDraw()end
-  window.nextPage.onClick=function()if journal and journal.visible then return journal.turn(1) end page=page+1 message=nil safeDraw()end
+  local function turn(delta)
+    if journal and journal.visible then return journal.turn(delta) end
+    if tab==12 and sheet.owner~=(Collections18 and Collections18.stashOwner()) then safeDraw() return end
+    local dest=page+delta
+    if tab==12 and sheet.turn and (dest<1 or dest>pageCount()) then sheet.turn(delta)
+    else page=dest end
+    message=nil safeDraw()
+  end
+  window.prevPage.onClick=function()turn(-1)end
+  window.nextPage.onClick=function()turn(1)end
   window.dismiss.onClick=hide
   window.onEscape=hide
   window.stopHunt.onClick=function()
@@ -915,7 +1035,7 @@ local function bind()
     cfg.large=cfg.large==false
     page=1
     stage="resize"
-    if pcall(resize) then if tab==7 then build() end if journal and journal.visible then journal.refresh() else safeDraw() end else fallback() end
+    if pcall(resize) then if tab==7 or tab==12 and sheet.grid then build() end if journal and journal.visible then journal.refresh() else safeDraw() end else fallback() end
   end
 end
 launchJournal=function(section,report)

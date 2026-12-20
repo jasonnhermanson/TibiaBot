@@ -321,3 +321,33 @@ assert(w.cells[1].label=="  01    QUESTS" and w.cells[9].label=="  02    HUNTING
 cell("Task history") assert(find(w.cells,"[x] high class lizards  800"))
 w.nav[7]:onClick() cell("Outfit Materials") assert(find(w.cells,"Druid  1/6"))
 print("PASS: three-column landing, history and outfit navigation")
+local function visibleCell(label)
+  for _,v in ipairs(w.cells)do if v.visible and v.label==label then return v end end
+  error("Cannot see "..label.." on "..w.actionTitle.label)
+end
+local function press(label)visibleCell(label):onClick() end
+button("Outfit Materials")
+press("Afflicted  0/8")
+assert(w.cells[1].label=="All outfits" and w.cells[9].label=="Missing only")
+assert(w.cells[3].label=="CLOTH" and w.cells[11].label=="dubious piece of cloth  0/1")
+w.nextPage:onClick()
+assert(w.actionTitle.label:find("Afflicted") and w.actionTitle.label:find("2 / 2")) visibleCell("plague bell  0/1")
+w.nextPage:onClick()
+assert(w.actionTitle.label:find("Assassin") and w.actionTitle.label:find("1 / 3"))
+w.nextPage:onClick() assert(w.actionTitle.label:find("2 / 3"))
+press("All outfits") press("Assassin  0/16")
+w.prevPage:onClick() assert(w.actionTitle.label:find("Afflicted"))
+button("Grizzly Tasks")
+assert(w.cells[1].label=="Level 6-49" and w.cells[9].label=="Level 50-79")
+w.nextPage:onClick() assert(w.actionTitle.label:find("2 / 2"))
+w.nextPage:onClick() assert(w.actionTitle.label:find("50%-79"))
+press("Level 80-129") visibleCell("Fazzrah")
+button("Quests") press("All") press("A Father's Burden")
+press("Wiki guide") visibleCell("  PLACES") press("Checklist")
+for name in pairs(QuestIndex1912)do assert(QuestWiki17[name],name) end
+print("PASS: row-major controls, 3 outfit pages, task ranges and quest guide")
+local bag={getName=function()return "Blue backpack"end,getContainerItem=function()return {getId=function()return 2869 end}end,getCapacity=function()return 20 end,getItemsCount=function()return 1 end,getItems=function()return {{getId=function()return 268 end,isContainer=function()return false end,isStackable=function()return true end,getCount=function()return 9 end,getName=function()return "Mana potion"end}}end}
+g_game.getContainers=function()return {bag}end
+loadFile(path.."organizer.lua")
+button("Backpacks") press("Blue backpack  #2869") press("Potions") press("Mana potion #268") press("Save rule (1)") assert(storage.bags172.routes.Potions=="2869,268")
+print("PASS: dashboard bag selection and item assignment")

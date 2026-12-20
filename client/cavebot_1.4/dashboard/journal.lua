@@ -33,6 +33,11 @@ local species={}
 for _,line in pairs(CollectionRegions18 or {})do
   for n in line:gmatch("[^,]+")do species[n]=true end
 end
+local function reference(n)
+  local w=QuestWiki17 and QuestWiki17[n]
+  if not w then return "" end
+  return (w[3]~="" and "Where: "..w[3]..". " or "")..(w[4]~="" and "Rewards: "..w[4]..". " or "")..(w[5] or "")
+end
 local function goals(s,d)
   local p=d.p
   local list={}
@@ -86,7 +91,7 @@ local function goals(s,d)
         r.finished=not r.finished r.started=true persist()
       end
       local state=r.finished and "Complete" or r.started and "In progress" or "Not started"
-      local info=(ref[5] and "Origins adjustments. " or "Reference only. Origins opens access routes. ")..
+      local info=reference(n).." "..(ref[5] and "Origins adjustments. " or "Reference only. Origins opens access routes. ")..
         (ref[3]=="" and "No mission sequence loaded. " or "Check steps as you go. ")..
         (ref[2]=="" and "No item list loaded. " or "Supplies can include alternatives. ").."Mark complete after claiming the reward."
       card("summary",n,done.." / "..#steps.." checked",state,r.finished and 1 or done/math.max(#steps,1),
@@ -140,7 +145,7 @@ local function goals(s,d)
             r.started=complete or state~="In progress" r.finished=false p.routes1912[n]=r
           end)
         row.rook=ref[6]
-        row.search=(ref[6] and "rookgaard " or "")..ref[2].." "..ref[3]..(ref[5] and " origins" or "")
+        row.search=reference(n).." "..(ref[6] and "rookgaard " or "")..ref[2].." "..ref[3]..(ref[5] and " origins" or "")
       end
     end
   elseif s.tab<=4 then

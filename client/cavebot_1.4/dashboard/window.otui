@@ -20,7 +20,7 @@ HuntHeading < Label
   text-align: center
 
 HuntDashboard191 < MainWindow
-  text: TibiaBot 1.9.16
+  text: TibiaBot 1.9.17
   width: 700
   height: 750
 

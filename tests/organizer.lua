@@ -113,3 +113,23 @@ bags[2]=nil
 controls[3].click() assert(status.text=="Bag closed")
 assert(moves==6)
 print("PASS: destination picker, ID editor, duplicate, closed and reused bag guards")
+bags[2]=dst
+local function view()
+  local rows={}
+  Bags172.browser(function(label,cb)
+    if type(label)=="function" then label=label() end
+    rows[label]=cb or true
+  end,function(msg)notice=msg end,3,function(label,accept)accept("526")end)
+  return rows
+end
+Bags172.resetPicker()
+view()["Backpack  #2"]() view().Potions()
+view()["Add by ID"]() view()["Save rule (4)"]()
+assert(storage.bags172.routes.Potions=="2,40,41,99,526")
+view()["Backpack  #2"]() view().Potions()
+bags[7]=bag(2,{})
+assert(view()["Refresh bags"])
+bags[7]=nil
+bags[2]=nil
+assert(view()["Refresh bags"] and moves==6)
+print("PASS: open bag selection, rules, keypad and duplicate/closed destinations")

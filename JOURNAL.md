@@ -1,8 +1,16 @@
-# Bot Journal and Origins journal • 1.9.16
+# Bot Journal and Origins journal • 1.9.17
+
+## Dashboard lists
+
+- **Main → Outfit Materials** opens the directory. Choose an outfit to see each material, count and shortage. Use **Next** to continue through its pages and then the following outfit.
+- **Main → Grizzly Tasks** keeps level ranges, All and Done once above the task rows. Next continues to the next range after the last page.
+- **Main → Quests → All → select a quest → Wiki guide** shows available reference details. Checklist returns to local progress.
+
+The reference data in collection/wiki.lua adapts [TibiaWiki's quest tables](https://tibia.fandom.com/wiki/Quests) by its contributors, abbreviated and reorganized under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). 294 entries match table rows. The remaining 71 have shorter event, access or log notes. Additional references include [Tibia Origins Wiki](https://tibia-origins.fandom.com/wiki/Quests), [TibiaWiki Brasil](https://www.tibiawiki.com.br/Quest_Log) and [Tibia.gg](https://tibia.gg/en/articles/mini-world-changes). These are summaries. Standard levels and rewards may differ on Origins or from version 13.5. Verify against the in-game log.
 
 ## Upgrade from 1.9.x
 
-Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.16_Rookstayer_02` under bot. Merge the matching folder from `1.9.16_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
+Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.17_Rookstayer_02` under bot. Merge the matching folder from `1.9.17_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
 
 Select the new profile, leave hunting paused and open **Main → Bot Journal** or **Open Dashboard → Collections**. The enabled Origins Lua bot is required. If the card view fails to load, check that dashboard/journal.lua, dashboard/journal.otui and collection/index.lua were copied. The classic [Collections controls](COLLECTIONS.md) are the fallback.
 
@@ -33,7 +41,7 @@ Run `lua tests/journal.lua` and `lua tests/collections.lua` from the repository 
 
 ## Finding the menu and suggestions
 
-Check **Config version 1.9.16** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
+Check **Config version 1.9.17** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
 
 With an empty character, browse locations immediately. Rookstayers see Rookgaard first. Select **Creatures**, choose a species and use **View goal** to open Bestiary. For a preset task use **Grizzly → select a task → Track**. Verify the target count against Origins. Tracking does not accept an NPC task. **Hunts → Refresh** recalculates the list. Session matches are observations from loot messages. Goal matches come from open Bestiary entries, Grizzly tasks, eligible bosses and missing materials with creature mappings. Browsing does not check access or character safety or start walking. The game quest log is not imported.
 
@@ -47,7 +55,7 @@ The reader checks visible English labels exposed to Lua under the Quest Log wind
 
 **Apply done** saves matched rows explicitly marked completed. **Save done** handles one entry. **Track** starts local tracking of an unmarked row. **Details** opens the checklist. Unmarked and missing rows never clear existing completions. This does not read mission text, claim rewards, accept quests or change the native tracker. Re-scan to check for changes.
 
-## 1.9.16 quick access
+## 1.9.17 quick access
 
 Main has four direct buttons for Quests, Grizzly Tasks, Bosses and Outfit Materials. The standard dashboard has a three-column Collections home with a compact fallback. Bot Journal opens the illustrated view. Use Classic controls only for older tools. The standard pages use existing dashboard widgets even if journal styles fail.
 

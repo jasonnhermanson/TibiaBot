@@ -1,11 +1,11 @@
-# Backpack organizer • 1.9.8
+# Backpack organizer • 1.9.17
 
 ## Dashboard picker
 
-1. Pause hunting. Open your own bags, then click **Main → Backpacks** or **Dashboard → Backpacks**.
-2. Click **Pick bag** repeatedly until you see the destination name, ID and free slots. Close extra copies of the same bag type.
-3. Click a category and enter only its item IDs. The title confirms the destination. Saving assigns the whole category to this bag. Clear the list to remove the assignment. Repeat for each category. **Bag IDs and contents** lists item IDs.
-4. Check **Protected IDs**, then **Preview bags**. Review the proposed moves and skips. **Sort preview** starts the reviewed batch within 60 seconds. **Stop sorting** cancels pending moves. No closed bag is opened.
+1. Pause hunting. Open only your own bags and close depot and loot windows. Open **Dashboard → Backpacks**.
+2. Choose the destination by name and ID. If two open bags share that ID, close the duplicate or choose a distinct type.
+3. Choose a category, select items from your open bags or use **Add by ID**, then **Save rule**. Check existing selections when reassigning a category.
+4. Review protected IDs and **Preview moves**. Return to **Backpacks → Sort preview** within 60 seconds to run the reviewed batch.
 
 ## Sidebar setup
 

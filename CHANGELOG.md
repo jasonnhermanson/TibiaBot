@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.17
+
+- Keep outfit and Grizzly controls above paginated materials and tasks. Add quest reference pages and a named bag picker with selectable items.
+
 ## 1.9.16
 
 - Add direct Quests, Grizzly Tasks, Bosses and Outfit Materials buttons. Group 42 tasks by level, 319 bosses by Origins tier and 127 material lines under 29 outfits. Track confirmed history per character.
