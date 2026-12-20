@@ -1,4 +1,4 @@
-# TibiaBot • 1.9.11 • [Stash tracking for outfits](COLLECTIONS.md#stash-tracking)
+# TibiaBot • 1.9.12 • [Quest Tracker and Origins journal](JOURNAL.md)
 
 [Outfits, tasks and quests](COLLECTIONS.md) · [Game Interface](DASHBOARD.md#game-interface)
 
@@ -83,6 +83,7 @@ lua tests/deposits.lua
 lua tests/trade.lua
 lua tests/collections.lua
 lua tests/dashboard.lua
+lua tests/journal.lua
 lua tests/aim.lua
 lua tests/rookwave.lua
 lua tests/session.lua

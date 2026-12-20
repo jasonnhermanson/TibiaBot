@@ -1,8 +1,10 @@
-# Collections • 1.9.11
+# Collections • 1.9.12
 
 Use the [dashboard update instructions](DASHBOARD.md#install-and-check). Keep the collection folder when merging the update. Each character has its own journal in its profile. Use separate folders for identical names on different worlds.
 
-## Dashboard → Collections
+Use **Main → Quest Tracker** or **Dashboard → Collections** for the [card interface](JOURNAL.md). The older controls below remain available as a fallback.
+
+## Classic Collections
 
 **My progress** shows active and finished tasks, next quest steps, tracked material shortages and boss timers. Use **Back** and **Next** for more controls. Clicking Collections in the left menu returns to the journal home.
 

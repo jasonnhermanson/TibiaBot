@@ -129,7 +129,7 @@ print("PASS: editable tasks, quest steps, outfit search, bag links and profile i
 char="Pally" tick()
 use("My progress")
 assert(report:find("Kill Lloyd") and report:find("hydra") and report:find("demon dust") and report:find("lloyd"))
-assert(nt==40 and no==14)
+assert(nt==40 and no==18)
 for outfit,info in pairs(HuntGuide1910.outfits) do
   use("Outfit guide") use(p.finished[outfit] and ("[x] "..outfit) or outfit) use("Missing items")
   assert(#report>0)

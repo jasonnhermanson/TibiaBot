@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.12
+
+- Add Main → Quest Tracker and a searchable eight-section card view in Collections. Retain classic controls for fallback.
+- Include a 13.5 reference catalog, Origins overrides, boss tiers and attribute objectives. Track local starts, steps, materials and finishes separately per character.
+- Guard stale stash edits and test the journal with simulated widgets. Live Origins verification pending.
+
 ## 1.9.11
 
 - Stash All now accepts eligible outfit materials and estimates deposits from observed bag changes. Linked goals share the stock. Existing manual locks, sale exclusions and reserve rules remain.

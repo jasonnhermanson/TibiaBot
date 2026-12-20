@@ -38,6 +38,7 @@ def build(out, classes, first=1, profiles=None):
         z.write(root/'TRADE.md','TRADE.md')
         z.write(root/'EXCHANGE.md','EXCHANGE.md')
         z.write(root/'COLLECTIONS.md','COLLECTIONS.md')
+        z.write(root/'JOURNAL.md','JOURNAL.md')
         z.write(root/'ANALYTICS.md','ANALYTICS.md')
         z.write(root/'DASHBOARD.md','DASHBOARD.md')
         for slot,role in enumerate(classes,first):

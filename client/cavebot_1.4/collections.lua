@@ -341,7 +341,7 @@ local function reconcile(initial)
   end)
 end
 button("Confirm progress",function()reconcile("")end)
-local function readTracker()
+local function readTracker(draft)
   if not g_ui or not g_ui.getRootWidget then return note:setText("Use Confirm") end
   local result,conflicts={},{}
   local function add(n,value)
@@ -387,6 +387,7 @@ local function readTracker()
   local lines={}
   for _,n in ipairs(keys(result)) do if not conflicts[n] then lines[#lines+1]=result[n] end end
   if #lines==0 then return note:setText("Use Confirm") end
+  if draft==true then return lines end
   reconcile(table.concat(lines,"\n"))
 end
 button("Read tracker",readTracker)
@@ -408,7 +409,7 @@ local locations={
   ["Formorgar Glacier"]={"crystal spider","frost giant","frost giantess","ice golem","ice witch","mammoth","penguin","polar bear","silver rabbit","winter wolf"},
   ["Formorgar Mines"]={"demon","destroyer","ice witch","juggernaut","plaguesmith","nightmare","hellspawn","twisted shaper","shaper matriarch","yakchal"}
 }
-local function recommend()
+local function recommend(cards)
   local wants={}
   local function want(n,key)
     wants[n]=wants[n] or {}
@@ -447,6 +448,7 @@ local function recommend()
     end
     table.sort(rows,function(a,b) if a[2]==b[2] then return a[1]<b[1] end return a[2]>b[2] end)
     lines[#lines+1]=title
+    if type(cards)=="table" then for _,r in ipairs(rows) do cards[#cards+1]=r end end
     for _,r in ipairs(rows) do lines[#lines+1]=r[2].." goals | "..r[1].." | "..r[3] end
   end
   local spots,regions={},{}
@@ -456,7 +458,7 @@ local function recommend()
   rank("Hunt suggestions",spots)
   rank("Regional leads (may span multiple caves)",regions)
   for _,n in ipairs(keys(wants)) do if not found[n] then lines[#lines+1]="Unmapped: "..n end end
-  show("Goal matches",lines)
+  if type(cards)~="table" then show("Goal matches",lines) end
 end
 button("Suggest hunts",recommend)
 button("Collection guide",function()
@@ -609,6 +611,18 @@ function C.prepare()
     inventory=ok and result or {}
   end
 end
+local function saveMaterial(label,item,have,goal,id,prev)
+  local defaults={["demon dust"]={"demon"},["vampire dust"]={"vampire","vampire bride","vampire viscount"},
+    ["bear paw"]={"bear"},["wolf paw"]={"wolf"},["turtle shell"]={"tortoise","thornback tortoise"},
+    ["hardened bone"]={"bonebeast"},["perfect behemoth fang"]={"behemoth"},["holy orchid"]={"elf arcanist"},
+    ["ape fur"]={"kongra","merlkin","sibang"},["banana staff"]={"merlkin"},["chicken feather"]={"chicken"}}
+  local sources=prev and profile.items[prev] and profile.items[prev].names or defaults[item] or {}
+  if prev then profile.items[prev]=nil end
+  if id then
+    profile.items[label.."|"..id]={label=label,id=id,banked=have,goal=goal,names=sources}
+    profile.manual[label]=nil
+  else profile.manual[label]={have=have,goal=goal} end
+end
 local function outfitList(add)
   if view=="outfits" then
     filterList(add)
@@ -674,16 +688,7 @@ local function outfitList(add)
           local f=split(raw,"|")
           local have,goal,id=number(f[1]),number(f[2]),number(f[3])
           if (#f~=2 and #f~=3) or not have or not goal or goal==0 or (#f==3 and (not id or id<1 or id>65535)) then return false end
-          local defaults={["demon dust"]={"demon"},["vampire dust"]={"vampire","vampire bride","vampire viscount"},
-            ["bear paw"]={"bear"},["wolf paw"]={"wolf"},["turtle shell"]={"tortoise","thornback tortoise"},
-            ["hardened bone"]={"bonebeast"},["perfect behemoth fang"]={"behemoth"},["holy orchid"]={"elf arcanist"},
-            ["ape fur"]={"kongra","merlkin","sibang"},["banana staff"]={"merlkin"},["chicken feather"]={"chicken"}}
-          local sources=prev and profile.items[prev] and profile.items[prev].names or defaults[item] or {}
-          if prev then profile.items[prev]=nil end
-          if id then
-            profile.items[label.."|"..id]={label=label,id=id,banked=have,goal=goal,names=sources}
-            profile.manual[label]=nil
-          else profile.manual[label]={have=have,goal=goal} end
+          saveMaterial(label,item,have,goal,id,prev)
           return true,"Saved "..item
         end)
       end,label.." | Default "..amount..". Edit counts or link an item ID. * Open bags unavailable.")
@@ -827,3 +832,16 @@ function C.dashboard(add)
 end
 button("Edit stash totals",stashEditor)
 finish()
+
+-- The card view and the sidebar share a single character journal.
+function C.library()
+  if not current() then return end
+  profile.quests,profile.finished,profile.manual=profile.quests or {},profile.finished or {},profile.manual or {}
+  profile.routes1912=profile.routes1912 or {}
+  local p=profile
+  return {p=p,session=session,guide=guide,keys=keys,split=split,valid=valid,number=number,clean=clean,
+    allocated=allocated,material=saveMaterial,timer=timer,clock=clock,stored=stored,skip=filter,
+    toggle=function()filter=not filter end, tracker=function()return readTracker(true)end,stash=visibleStash,
+    hunts=function()local rows={} recommend(rows) return rows end,
+    commit=function()dirty=true refresh()end}
+end

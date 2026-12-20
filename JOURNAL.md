@@ -1,0 +1,28 @@
+# Quest Tracker and Origins journal • 1.9.12
+
+## Upgrade from 1.9.x
+
+Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.12_Rookstayer_02` under bot. Merge the matching folder from `1.9.12_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
+
+Select the new profile, leave hunting paused and open **Main → Quest Tracker** or **Open Dashboard → Collections**. The enabled Origins Lua bot is required. If the card view fails to load, check that dashboard/journal.lua, dashboard/journal.otui and collection/index.lua were copied. The classic [Collections controls](COLLECTIONS.md) are the fallback.
+
+## Track a quest
+
+1. Search by name or listed supply. Cycle **All +** to filter. Rookstayers see Rookgaard entries first.
+2. Select the card and choose **Start** to track it on this character. **Pause** keeps checks. **Details** opens the summary, missions and supplies. Use **Back** and **Next** to page, **Return** to leave details and **Menu** for the regular dashboard.
+3. Select a mission and use **Check** or **Undo**. Use **Add step** to record missing requirements. An empty checklist means information is missing. It does not establish that a quest is free of prerequisites.
+4. For a counted material, enter the amount set aside, target amount and optional numeric item ID from the client. Save to link the material to inventory tracking. Exclude open bags and tracked stash stock from the manual quantity. [Stash estimates](COLLECTIONS.md#stash-tracking) need reconciliation after withdrawals or manual moves.
+5. After confirming the reward in game, select the summary and choose **Complete**. Use **Reopen** for corrections. These actions change local records only. They do not accept quests, contact NPCs, turn in materials or read server quest flags.
+
+## Other sections
+
+Bestiary uses region names and observed kills. Bossiary includes 319 Origins boss entries with tiers. Grizzly tracks task targets. Outfits includes 18 guides. Stash lets you correct estimated totals. Rewards lists 84 attribute objectives. Hunts shows location suggestions. Confirm loot-based estimates against game counters, especially after party hunts. Keep a separate profile for each client.
+
+## Coverage and sources
+
+The reference catalog includes 363 quest and event titles, 207 with item or access hints and 39 with mission steps. These groups overlap. The 24 Rookgaard entries are a curated subset. Some missions are partial. Tools, alternative items and access requirements may be optional on Origins. Standard Tibia 13.5 is the requested baseline. The index filters known later versions and labels missing release data where available. This is not a complete historical snapshot or a live server database.
+
+- [TibiaGG quest index](https://tibia.gg/en/wiki/quests), [The Rookie Guard](https://tibia.gg/en/wiki/the-rookie-guard) and [Forgotten Knowledge](https://tibia.gg/en/wiki/forgotten-knowledge) supplied reference facts for titles, versions, supplies and mission labels.
+- Tibia Origins Wiki contributors supplied [quest changes](https://tibia-origins.fandom.com/wiki/Quests), [boss tiers](https://tibia-origins.fandom.com/wiki/Bosses) and [attribute objectives](https://tibia-origins.fandom.com/wiki/Quest_Attribute_Rewards). Origins-specific notes take priority where available. Wiki-derived data was filtered, condensed and reorganized for cards. Adapted Origins wiki material in collection/index.lua is shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+Run `lua tests/journal.lua` and `lua tests/collections.lua` from the repository root. Simulated widgets test interactions and storage. Check actual font widths, focus and window fit in Origins before hunting.

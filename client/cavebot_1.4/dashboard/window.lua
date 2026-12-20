@@ -5,6 +5,7 @@ storage.dashboard191=cfg
 local window,style,nav,cells,items,tooltips
 local page,tab,rows=1,1,8
 local role,message,stage,active
+local journal,launchJournal
 local titles={"Overview","Combat","Equipment","Targeting","Navigation","Inventory","Collections","Analytics","Settings","Backpacks","Game Interface"}
 local hints={
   "Start both uses the selected Cave and Target profiles. Pause leaves HP and Tools alone.",
@@ -42,11 +43,13 @@ local function pos()
   end
 end
 local function hide()
+  if journal then journal.close() end
   active=false
   if window then pcall(pos) window:hide() end
   tell("Dashboard closed")
 end
 local function fallback()
+  journal=nil
   active=false
   if window then
     pcall(function()window:hide()end)
@@ -490,6 +493,7 @@ local function bind()
     nav[i]=n
     local index=i
     n.onClick=function()
+      if index==7 and launchJournal and launchJournal() then return end
       if index==7 and Collections18 and Collections18.resetView then Collections18.resetView() end
       page,tab,message=1,index,nil
       stage="section"
@@ -503,23 +507,36 @@ local function bind()
     cells[i]=c
     c.onClick=function()click(index)end
   end
-  window.prevPage.onClick=function()page=page-1 message=nil safeDraw()end
-  window.nextPage.onClick=function()page=page+1 message=nil safeDraw()end
+  window.prevPage.onClick=function()if journal and journal.visible then return journal.turn(-1) end page=page-1 message=nil safeDraw()end
+  window.nextPage.onClick=function()if journal and journal.visible then return journal.turn(1) end page=page+1 message=nil safeDraw()end
   window.dismiss.onClick=hide
   window.onEscape=hide
   window.stopHunt.onClick=function()
     if pcall(function()commands().pause()end) then message="Hunt paused. HP and independent tools can still run."
     else message="Use Pause hunt in Main." end
-    safeDraw()
+    if journal and journal.visible then journal.refresh() local _,line=pcall(liveStatus) text(window.live,line) else safeDraw() end
   end
   window.sizing.onClick=function()
     cfg.large=not cfg.large
     page=1
     stage="resize"
-    if pcall(resize) then safeDraw() else fallback() end
+    if pcall(resize) then if journal and journal.visible then journal.refresh() else safeDraw() end else fallback() end
   end
 end
+launchJournal=function()
+  if not (Collections18 and Collections18.library) then return false end
+  local ok=pcall(function()
+    if not journal then
+      if not Journal1912 then dofile("/dashboard/journal.lua") end
+      journal=Journal1912(window,function()page,tab,message=1,1,nil build() safeDraw() end)
+    end
+    journal.open()
+  end)
+  if not ok and journal then journal.close() end
+  return ok and journal.visible
+end
 open=function(initial)
+  if journal then journal.close() end
   if not style then
     stage="style"
     importStyle("/dashboard/window.otui")
@@ -547,6 +564,13 @@ end
 UI.Button("Open Dashboard",function()
   if not pcall(open) then fallback() end
 end)
+UI.Button("Quest Tracker",function()
+  if not pcall(open) then return fallback() end
+  if not launchJournal() then
+    page,tab,message=1,7,"Card view unavailable. Showing classic controls."
+    if pcall(build) then safeDraw() else fallback() end
+  end
+end)
 UI.Button("Combat controls",function()
   if not pcall(open,2) then fallback() end
 end)
@@ -569,6 +593,10 @@ macro(1000,function()
     if window.isVisible and not window:isVisible() then hide() return end
     if window:getWidth()<540 or window:getHeight()<430 then stage="size limited" fallback() return end
     pos()
-    draw()
+    if journal and journal.visible then
+      local ok,line,color=pcall(liveStatus)
+      if ok then text(window.live,line) window.live:setColor(color) end
+      journal.refresh()
+    else draw() end
   end) then fallback() end
 end)

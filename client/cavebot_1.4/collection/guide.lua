@@ -1,6 +1,13 @@
 -- Standard Tibia reference facts. See COLLECTIONS.md for sources and server differences.
 HuntGuide1910={
 outfits={
+ ["Crystal Warlord"]={"Origins. Exchange tokens at Gnomally. Use the base voucher first. Look in Gnomish Supply Packages for the final voucher.",
+ "Base|20 Major crystal token","First|70 Minor crystal token","Second|1 Addon voucher"},
+ Poltergeist={"Origins. At level 250, defeat The Dread Maiden, The Fear Feaster, The Unwelcome and The Pale Worm for the base.",
+ "First|1 Spooky hood","Second|1 Ghost claw"},
+ Jester={"Origins. Follow Bozo's missions through the toy mouse. Asking about mission 8 gives the full outfit. See What a foolish Quest.",
+ "Early errands|1 Water squirt flower|1 Special flask|1 Whoopee cushion|1 Toy mouse"},
+ ["Glooth Engineer"]={"Origins. Speak to Elizabeth for the outfit and both addons. No material delivery required."},
  Assassin={"Base: Vescu. Cloth: Erayo, enter invisible. Access via The Shattered Isles.",
  "Base|30 Bonelord eye|10 Red dragon scale|30 Lizard scale|20 Fish fin|20 Vampire dust|10 Demon dust|1 Flask of warrior's sweat",
  "Cloth|50 Blue cloth|50 Green cloth|50 Red cloth|50 Brown cloth|50 Yellow cloth|50 White cloth|10 Spool of yarn",

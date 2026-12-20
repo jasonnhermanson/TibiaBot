@@ -45,6 +45,7 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.9.9 | Game Interface panel for native buttons | Simulated |
 | 1.9.10 | Framed dashboard, task library, quest checklists and outfit guides | Simulated |
 | 1.9.11 | Stash estimates and outfit material reconciliation | Simulated |
+| 1.9.12 | [Quest Tracker and Origins journal](JOURNAL.md) | Simulated |
 | 2.0 | Multi-client desktop application | Read-only prototype |
 
 ## 1.5 • Combat
