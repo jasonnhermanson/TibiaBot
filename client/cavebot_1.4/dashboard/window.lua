@@ -635,6 +635,38 @@ local function questPage(filter)
     local r=p.routes1912[n] or {}
     local spec=QuestIndex1912[n]
     local wiki=QuestWiki17[n]
+    local steps=QuestWalk18[n]
+    local function progress()
+      local count=0
+      for _,v in ipairs(steps)do if r["walk_"..v[1]] then count=count+1 end end
+      return count.."/"..#steps
+    end
+    local function walk()
+      sheetPage(n,"Standard Tibia. Check steps locally. Confirm the reward before marking Complete.",function()
+        sheet.title=n.."   "..progress().." checked"
+        add("Checklist",function()detail(n)end)
+        add("Walkthroughs",function()questPage("Walkthroughs")end)
+        if columns==3 then add("  ROOKGAARD") end
+        pinRows()
+        for i,v in ipairs(steps)do
+          local key="walk_"..v[1]
+          local line=v[2].." "..v[3]
+          local function check()
+            local last=page
+            r[key]=not r[key]
+            if not r.finished then r.started=true end
+            p.routes1912[n]=r
+            d.commit() walk() page=last
+          end
+          local label=(r[key] and "[x] " or "[ ] ")..i
+          if columns==3 then
+            add(label.."   Step",check,line)
+            add(v[2],check,line)
+          else add(label.." "..v[2],check,line) end
+          add(v[3],check,line)
+        end
+      end)
+    end
     local function save()
       local last=page
       p.routes1912[n]=r d.commit() detail(n) page=last
@@ -666,6 +698,7 @@ local function questPage(filter)
       add("All quests",function()questPage(filter)end)
       if not r.finished then add(r.started and "Pause" or "Start",function()r.started=not r.started save()end) end
       add(r.finished and "Reopen" or "Complete",function()r.finished=not r.finished r.started=true save()end)
+      if steps then add("Walkthrough "..progress(),walk) end
       add("Wiki guide",guide)
       if spec[1]>0 then add("Level "..spec[1]) elseif wiki[1]~="" and wiki[1]~="0" then add("Level "..wiki[1]) end
       if wiki[2]~="" then add("Suggested "..wiki[2]) end
@@ -691,7 +724,7 @@ local function questPage(filter)
   sheetPage("Quests","Choose a group. Use Next for more titles. [x] is complete, + is active.",function()
     sheet.grid=true
     if not filter then
-      for _,t in ipairs({"Rookgaard","Active","Complete","All","A-D","E-H","I-L","M-P","Q-T","U-Z"})do
+      for _,t in ipairs({"Rookgaard","Walkthroughs","Active","Complete","All","A-D","E-H","I-L","M-P","Q-T","U-Z"})do
         local group=t
         add(t,function()questPage(group)end)
       end
@@ -702,7 +735,7 @@ local function questPage(filter)
       local n=k
       local r=p.routes1912[n] or {}
       local letter=n:gsub("^The ",""):sub(1,1):upper()
-      if filter=="All" or filter=="Rookgaard" and QuestIndex1912[n][6] or
+      if filter=="All" or filter=="Walkthroughs" and QuestWalk18[n] or filter=="Rookgaard" and QuestIndex1912[n][6] or
         filter=="Active" and r.started and not r.finished or filter=="Complete" and r.finished or
         filter:find("-") and letter>=filter:sub(1,1) and letter<=filter:sub(3,3) then
         add((r.finished and "[x] " or r.started and "+ " or "")..n,function()detail(n)end,n)
@@ -837,7 +870,7 @@ local function build()
     if c and c.library and not classic then
       local d=c.library()
       journalVersion=c.version()
-      journalTitle="Collections    /    1.9.17"
+      journalTitle="Collections    /    1.9.18"
       journalHint="Choose a section. Green checks indicate recorded completions."
       if not d then add("Waiting for login") return end
       local p=d.p
@@ -935,7 +968,7 @@ local function draw()
   local pages=pageCount()
   page=math.max(1,math.min(page,pages))
   text(window.actionTitle,(tab==12 and sheet.title or tab==7 and journalTitle or titles[tab]).."    "..page.." / "..pages)
-  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.17") or titles[tab]))
+  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.18") or titles[tab]))
   pcall(meters)
   local ok,line,color=pcall(liveStatus)
   if not ok then line,color="Hunt status unavailable","#ff9999" end

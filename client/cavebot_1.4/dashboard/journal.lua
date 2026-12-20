@@ -59,6 +59,9 @@ local function goals(s,d)
     local route=p.routes1912[name] or {}
     local ref=QuestIndex1912[name] or {0,"","",""}
     local out={}
+    for i,v in ipairs(QuestWalk18[name] or {})do
+      out[#out+1]={"walk_"..v[1],v[2].." "..v[3],"Step "..i}
+    end
     for i,v in ipairs(parts(ref[3]))do out[#out+1]={"m"..i,v,"Mission"} end
     for i,v in ipairs(parts(ref[2]))do
       local qty,item=v:match("^(%d+) x (.+)$")
@@ -92,7 +95,7 @@ local function goals(s,d)
       end
       local state=r.finished and "Complete" or r.started and "In progress" or "Not started"
       local info=reference(n).." "..(ref[5] and "Origins adjustments. " or "Reference only. Origins opens access routes. ")..
-        (ref[3]=="" and "No mission sequence loaded. " or "Check steps as you go. ")..
+        (QuestWalk18[n] and "Standard Tibia walkthrough. " or ref[3]=="" and "No mission sequence loaded. " or "Check steps as you go. ")..
         (ref[2]=="" and "No item list loaded. " or "Supplies can include alternatives. ").."Mark complete after claiming the reward."
       card("summary",n,done.." / "..#steps.." checked",state,r.finished and 1 or done/math.max(#steps,1),
         info,nil,r.finished and "Reopen" or r.started and "Pause" or "Start",r.finished and finish or toggle,
@@ -122,6 +125,7 @@ local function goals(s,d)
         card(v[1],short,qty or (v[3]=="Mission" and "Mission "..v[1]:sub(2) or v[3]),v.checked and "Complete" or "Outstanding",v.checked and 1 or ratio or 0,n.." / "..v[3].." / "..v[2],
          input,r[v[1]] and "Undo" or v.checked and not input and "Undo" or "Check",function()
           if v[4] then v[4].done=not v.checked else r[v[1]]=not v.checked end
+          if v[1]:match("^walk_") and r.finished then persist() return end
           r.started=true r.finished=false persist()
          end,save and "Save" or nil,save)
       end

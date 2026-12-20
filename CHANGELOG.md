@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.18
+
+- Add 16 Rookgaard walkthroughs. Share step progress between the native dashboard and illustrated journal.
+
 ## 1.9.17
 
 - Keep outfit and Grizzly controls above paginated materials and tasks. Add quest reference pages and a named bag picker with selectable items.

@@ -124,6 +124,10 @@ assert(storage.collections18.knight.items["forgotten knowledge heavy old tome|45
 click("Outfits") input(0,"Glooth Engineer") click("Materials") assert(s.row.name=="Elizabeth")
 click("Quests") click("Rookgaard")
 assert(not next(storage.collections18.knight.quests))
+click("Quests") input(0,"Doublet Quest") click("Details") input(0,"North of Tom") click("Check")
+assert(storage.collections18.knight.routes1912["Doublet Quest"].walk_stable)
+click("Undo") assert(not storage.collections18.knight.routes1912["Doublet Quest"].walk_stable)
+click("Quests")
 print("PASS: Rookgaard filter, quest item tracking and Origins outfit override")
 storage.combat15={slot=6}
 s.open(8)

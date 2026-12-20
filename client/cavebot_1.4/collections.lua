@@ -595,6 +595,7 @@ refresh()
 dofile("/collection/guide.lua")
 local guide=HuntGuide1910
 dofile("/collection/wiki.lua")
+dofile("/collection/walks.lua")
 if not QuestIndex1912 then dofile("/collection/index.lua") end
 local view,focus,query,journalOwner,revision="home",nil,"",nil,0
 local feedback=""

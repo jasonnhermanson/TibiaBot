@@ -351,3 +351,24 @@ g_game.getContainers=function()return {bag}end
 loadFile(path.."organizer.lua")
 button("Backpacks") press("Blue backpack  #2869") press("Potions") press("Mana potion #268") press("Save rule (1)") assert(storage.bags172.routes.Potions=="2869,268")
 print("PASS: dashboard bag selection and item assignment")
+local total,steps=0,0
+for name,list in pairs(QuestWalk18)do
+  assert(QuestIndex1912[name][6] and QuestWiki17[name])
+  total=total+1
+  local keys={}
+  for _,step in ipairs(list)do
+    assert(not keys[step[1]] and #step[2]<=26 and #step[3]<=26,name)
+    keys[step[1]]=true steps=steps+1
+  end
+end
+assert(total==16)
+local routes=Collections18.library().p.routes1912
+local k="Katana Quest"
+button("Quests") press("Walkthroughs") press(k) press("Walkthrough 0/13")
+assert(not routes[k])
+press("[ ] 1   Step") assert(routes[k].walk_prep and routes[k].started and not routes[k].m1)
+w.nextPage:onClick() press("Use 4603 on the door.")
+assert(routes[k].walk_lock and w.actionTitle.label:find("2 / 2"))
+press("Checklist") press("Complete") press("Walkthrough 2/13") press("[x] 1   Step")
+assert(routes[k].finished and not routes[k].walk_prep)
+print("PASS: walkthroughs",total,steps)
