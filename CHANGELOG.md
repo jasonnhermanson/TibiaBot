@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.9.22
+
+- Add 303 condensed guides, 1,211 checkable rows and 103 chapter links. Preserve all 884 earlier rows.
+- Add themed filters and first-unchecked resume. Label event, group and incomplete notes. See JOURNAL.md for sources and limits.
+- Exercise all new routes and chapter jumps at both dashboard widths. Live Origins verification remains open.
+
+## 1.9.21
+
+- Add Access chains with chapter and resume buttons. Track both Djinn factions separately and cover the Explorer Society, Yalahar and Shattered Isles. Preserve all 587 older walkthrough step keys.
+
 ## 1.9.20
 
 - Add 24 mainland guides and 262 checkable steps, including Spike Sword and the Svargrond quest chain. Add chapter selection for The Ice Islands and Barbarian Arena. Keep established walkthrough IDs.

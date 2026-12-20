@@ -1,4 +1,6 @@
-# Collections • 1.9.20
+# Collections • 1.9.22
+
+**Main → Quests** now covers 366 entries. Select a category and title, then use Steps or Walkthrough. See [route details and limitations](JOURNAL.md#using-the-366-entry-catalog).
 
 Use the [dashboard update instructions](DASHBOARD.md#install-and-check). Keep the collection folder when merging the update. Each character has its own journal in its profile. Use separate folders for identical names on different worlds.
 

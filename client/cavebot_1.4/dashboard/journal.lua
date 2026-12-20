@@ -95,7 +95,7 @@ local function goals(s,d)
       end
       local state=r.finished and "Complete" or r.started and "In progress" or "Not started"
       local info=reference(n).." "..(ref[5] and "Origins adjustments. " or "Reference only. Origins opens access routes. ")..
-        (QuestWalk18[n] and (QuestWalkArea19(n).." walkthrough. ") or ref[3]=="" and "No mission sequence loaded. " or "Check steps as you go. ")..
+        (QuestGuide22[n] and (QuestGuide22[n].." summary. ") or QuestWalk18[n] and (QuestWalkArea19(n).." walkthrough. ") or ref[3]=="" and "No mission sequence loaded. " or "Check steps as you go. ")..
         (ref[2]=="" and "No item list loaded. " or "Supplies can include alternatives. ").."Mark complete after claiming the reward."
       card("summary",n,done.." / "..#steps.." checked",state,r.finished and 1 or done/math.max(#steps,1),
         info,nil,r.finished and "Reopen" or r.started and "Pause" or "Start",r.finished and finish or toggle,

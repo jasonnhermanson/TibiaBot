@@ -1,4 +1,6 @@
-# TibiaBot • 1.9.20 • [Bot Journal and Origins journal](JOURNAL.md)
+# TibiaBot • 1.9.22 • [Bot Journal and Origins journal](JOURNAL.md)
+
+**Main → Quests** now covers 366 entries. Select a category and title, then use Steps or Walkthrough. See [route details and limitations](JOURNAL.md#using-the-366-entry-catalog).
 
 [Grizzly tasks and all bosses](TASKS.md) · [Forge controls](EXCHANGE.md) · [Dashboard](DASHBOARD.md)
 [Outfits, tasks and quests](COLLECTIONS.md) · [Game Interface](DASHBOARD.md#game-interface)

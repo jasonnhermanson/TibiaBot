@@ -631,11 +631,29 @@ end
 local function questPage(filter)
   local d=Collections18.library()
   local p=d.p
-  local function detail(n)
+  local function nextStep(n,r)
+    for i,v in ipairs(QuestWalk18[n])do
+      if not r["walk_"..v[1]] then return i end
+    end
+  end
+  local function detail(n,mode)
     local r=p.routes1912[n] or {}
+    local access=false
+    for _,entry in ipairs(QuestAccess21)do if entry[1]==n then access=true break end end
     local spec=QuestIndex1912[n]
     local wiki=QuestWiki17[n]
     local steps=QuestWalk18[n]
+    local kind=QuestGuide22[n]
+    local guideHint=kind and "Route summary. See JOURNAL.md for maps and puzzle details. Check credit in game."
+    if kind=="Events" or kind=="World changes" then
+      guideHint="Check the current server stage first. Timings and availability can differ on Origins."
+    elseif kind=="Quest groups" then
+      guideHint="Group overview. Track individual quests separately and verify completion in the game log."
+    elseif kind=="Reference" then
+      guideHint="Partial notes only. Check availability and progress in the game before marking complete."
+    elseif kind and spec[5] then
+      guideHint="Origins notes included. Check server steps in Wiki guide and confirm your reward in game."
+    end
     local function progress()
       local count=0
       for _,v in ipairs(steps)do if r["walk_"..v[1]] then count=count+1 end end
@@ -644,10 +662,14 @@ local function questPage(filter)
     local chapters
     local function walk(target)
       local area=QuestWalkArea19(n)
-      local first=1
-      while first<=#steps and r["walk_"..steps[first][1]] do first=first+1 end
+      local first=nextStep(n,r) or #steps+1
       sheetPage(n,"Standard Tibia. Check steps locally. Confirm the reward before marking Complete.",function()
-        sheet.title=area.." / "..n.."   "..progress().." checked"
+        if guideHint then sheet.hint=guideHint end
+        sheet.title=(kind or area).." / "..n.."   "..progress().." checked"
+        if access then
+          sheet.hint="Origins opens travel and doors. Check encounter rules and reward requirements."
+          if n=="In Service Of Yalahar" then sheet.hint="Choose P (Palimuth) or A (Azerus) per mission. Follow only that side of each row." end
+        end
         if area=="Legacy" then sheet.hint="Historical route only. Check availability on Origins before starting." end
         add("Checklist",function()detail(n)end)
         if columns==3 then
@@ -727,14 +749,19 @@ local function questPage(filter)
         if not spec[5] then field("MISSIONS",spec[3]:gsub("|"," / ")) end
       end)
     end
-    sheetPage(n,"Wiki guide opens locations and rewards. Checklist edits are local.",function()
+    if mode=="chapters" then chapters() return end
+    if mode=="resume" then walk(nextStep(n,r) or 1) return end
+    local help=access and "Origins opens travel and doors. Level, fight and reward rules still apply." or
+      "Wiki guide opens locations and rewards. Checklist edits are local."
+    sheetPage(n,guideHint or help,function()
       sheet.grid=true
       add("All quests",function()questPage(filter)end)
       if not r.finished then add(r.started and "Pause" or "Start",function()r.started=not r.started save()end) end
       add(r.finished and "Reopen" or "Complete",function()r.finished=not r.finished r.started=true save()end)
       if steps then
-        add("Walkthrough "..progress(),walk)
-        if chapters then add("Chapters",chapters) else add("  "..QuestWalkArea19(n):upper(),walk) end
+        add((kind and "Steps " or "Walkthrough ")..progress(),walk)
+        if kind and nextStep(n,r) then add("Resume step "..nextStep(n,r),function()walk(nextStep(n,r))end) end
+        if chapters then add("Chapters",chapters) else add("  "..(kind or QuestWalkArea19(n)):upper(),walk) end
       end
       add("Wiki guide",guide)
       if spec[1]>0 then add("Level "..spec[1]) elseif wiki[1]~="" and wiki[1]~="0" then add("Level "..wiki[1]) end
@@ -761,18 +788,42 @@ local function questPage(filter)
   sheetPage("Quests","Choose a group. Use Next for more titles. [x] is complete, + is active.",function()
     sheet.grid=true
     if not filter then
-      for _,t in ipairs({"Rookgaard","Walkthroughs","Mainland guides","Active","Complete","All","A-D","E-H","I-L","M-P","Q-T","U-Z"})do
+      for _,t in ipairs({"Rookgaard","Walkthroughs","Mainland guides","Access chains","Active","Complete","All","Endgame","Outfits","Events","World changes","Quest groups","Origins","Reference","Routes","A-D","E-H","I-L","M-P","Q-T","U-Z"})do
         local group=t
         add(t,function()questPage(group)end)
       end
       return
     end
     add("Groups",function()questPage()end)
+    sheet.title="Quests / "..filter
+    if filter=="Access chains" then
+      sheet.title="Access chains"
+      sheet.hint="Origins opens doors and travel. Use these steps for missions and rewards."
+      add("  CHAPTERS")
+      if columns==3 then add("  FIRST UNCHECKED") end
+      pinRows()
+      for _,entry in ipairs(QuestAccess21)do
+        local name,short=entry[1],entry[2]
+        local record=p.routes1912[name] or {}
+        local first=nextStep(name,record)
+        local count=#QuestWalk18[name]
+        add((record.finished and "[x] " or record.started and "+ " or "")..short,function()detail(name)end,name)
+        add(short.." chapters",function()detail(name,"chapters")end,name)
+        if columns==3 then
+          if record.finished or not first then
+            add(record.finished and "[x] Complete" or "Review reward",function()detail(name)end)
+          else
+            add("Step "..first.." of "..count,function()detail(name,"resume")end,name)
+          end
+        end
+      end
+      return
+    end
     for _,k in ipairs(d.keys(QuestIndex1912))do
       local n=k
       local r=p.routes1912[n] or {}
       local letter=n:gsub("^The ",""):sub(1,1):upper()
-      if filter=="All" or filter=="Mainland guides" and QuestWalk18[n] and QuestWalkArea19(n)=="Mainland" or filter=="Walkthroughs" and QuestWalk18[n] or filter=="Rookgaard" and QuestIndex1912[n][6] or
+      if filter=="All" or filter==QuestGuide22[n] or filter=="Origins" and QuestIndex1912[n][5] or filter=="Mainland guides" and QuestWalk18[n] and QuestWalkArea19(n)=="Mainland" or filter=="Walkthroughs" and QuestWalk18[n] or filter=="Rookgaard" and QuestIndex1912[n][6] or
         filter=="Active" and r.started and not r.finished or filter=="Complete" and r.finished or
         filter:find("-") and letter>=filter:sub(1,1) and letter<=filter:sub(3,3) then
         add((r.finished and "[x] " or r.started and "+ " or "")..n,function()detail(n)end,n)
@@ -907,7 +958,7 @@ local function build()
     if c and c.library and not classic then
       local d=c.library()
       journalVersion=c.version()
-      journalTitle="Collections    /    1.9.20"
+      journalTitle="Collections    /    1.9.22"
       journalHint="Choose a section. Green checks indicate recorded completions."
       if not d then add("Waiting for login") return end
       local p=d.p
@@ -1005,7 +1056,7 @@ local function draw()
   local pages=pageCount()
   page=math.max(1,math.min(page,pages))
   text(window.actionTitle,(tab==12 and sheet.title or tab==7 and journalTitle or titles[tab]).."    "..page.." / "..pages)
-  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.20") or titles[tab]))
+  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.22") or titles[tab]))
   pcall(meters)
   local ok,line,color=pcall(liveStatus)
   if not ok then line,color="Hunt status unavailable","#ff9999" end

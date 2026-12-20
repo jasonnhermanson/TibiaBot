@@ -361,7 +361,16 @@ for name,list in pairs(QuestWalk18)do
     keys[step[1]]=true steps=steps+1
   end
 end
-assert(total==58)
+assert(total==366)
+local function seek(label)
+  for page=1,32 do
+    for _,v in ipairs(w.cells)do
+      if v.visible and v.label==label then return v end
+    end
+    w.nextPage:onClick()
+  end
+  error("Missing quest control "..label)
+end
 local rook=0
 for name,spec in pairs(QuestIndex1912)do
   if spec[6] then
@@ -380,11 +389,11 @@ assert(routes[k].walk_lock and w.actionTitle.label:find("2 / 2"))
 press("Checklist") press("Complete") press("Walkthrough 2/13") press("[x] 1   Step")
 assert(routes[k].finished and not routes[k].walk_prep)
 print("PASS: walkthroughs",total,steps)
-button("Quests") press("Mainland guides") press("Black Knight Quest") press("Walkthrough 0/13")
+button("Quests") press("Mainland guides") seek("Black Knight Quest"):onClick() press("Walkthrough 0/13")
 assert(w.actionTitle.label:find("Mainland") and not routes["Black Knight Quest"])
 for i=1,7 do press("[ ] "..i.."   Step") end
 press("Jump to step 8") visibleCell("[ ] 8   Step")
-press("Checklist") press("All quests") visibleCell("+ Black Knight Quest")
+press("Checklist") press("All quests") seek("+ Black Knight Quest")
 button("Quests") press("Rookgaard") press("Brave New World") press("Walkthrough 0/3")
 assert(w.actionTitle.label:find("Legacy") and not routes["Brave New World"])
 button("Quests") press("Rookgaard") press("The Rookie Guard")
@@ -392,11 +401,34 @@ press("Walkthrough 0/46")
 for i=1,6 do w.nextPage:onClick() end
 visibleCell("[ ] 46   Step") press("Jump to step 1") visibleCell("[ ] 1   Step")
 print("PASS: starter coverage, legacy labels, mainland filtering and resume")
-assert(steps==587)
-local function testChapters(name,secondPage,count)
+assert(steps==2095)
+local added,newSteps=0,0
+for name,kind in pairs(QuestGuide22)do
+  local list=QuestWalk18[name]
+  assert(#list>0 and #kind>0,name)
+  added=added+1 newSteps=newSteps+#list
+  for _,v in ipairs(list)do
+    assert(#v[2]>0 and #v[3]>0 and (not v[4] or (list[1][4] and #v[4]<=17)),name)
+  end
+end
+assert(added==303 and steps-newSteps==884)
+for _,pair in ipairs({{"Endgame","The Pits of Inferno"},{"Events","Bewitched"},{"World changes","Awash World Change"},
+  {"Outfits","Afflicted Outfits Quest"},{"Quest groups","Friends and Traders"},{"Reference","Serpentine Tower Quest"},
+  {"Origins","Forgotten Knowledge"},{"Routes","A Father's Burden"}})do
+  button("Quests") press(pair[1]) seek(pair[2]):onClick()
+  local list=QuestWalk18[pair[2]]
+  press("Steps 0/"..#list)
+  assert(not routes[pair[2]])
+  visibleCell(list[1][2])
+end
+button("Quests") press("Endgame") seek("The Pits of Inferno"):onClick()
+press("Resume step 1") press("[ ] 1   Prepare") press("Checklist") press("Resume step 2")
+visibleCell("[ ] 2   Step")
+assert(routes["The Pits of Inferno"].walk_c01 and not routes["The Pits of Inferno"].finished)
+print("PASS: catalog filters, untouched older step count and local resume")
+local function testChapters(name,count)
   button("Quests") press("Mainland guides")
-  if secondPage then w.nextPage:onClick() end
-  press(name) press("Chapters")
+  seek(name):onClick() press("Chapters")
   local visited=0
   for i,v in ipairs(QuestWalk18[name])do
     if v[4] then
@@ -410,10 +442,87 @@ local function testChapters(name,secondPage,count)
   end
   assert(visited==count)
 end
-testChapters("The Ice Islands",true,12)
-testChapters("Barbarian Arena Quest",false,4)
+testChapters("The Ice Islands",12)
+testChapters("Barbarian Arena Quest",4)
 press("30. Warlord") press("Webster")
 assert(routes["Barbarian Arena Quest"].walk_w1 and not routes["Barbarian Arena Quest"].finished)
 press("Chapters") press("30. Warlord") visibleCell("[x] 31   Step")
-button("Quests") press("Walkthroughs") visibleCell("Battle Axe Quest")
+button("Quests") press("Walkthroughs") seek("Battle Axe Quest")
 print("PASS: chapter jumps, unchanged progress on read, per-boss checks and guide directory")
+local function accessMenu()
+  button("Quests") press("Access chains")
+  assert(w.foot.label:find("Origins"))
+end
+local accessible=0
+for _,chain in ipairs(QuestAccess21)do
+  local name,short=chain[1],chain[2]
+  accessMenu() press(short.." chapters")
+  for j,v in ipairs(QuestWalk18[name])do
+    if v[4] then
+      press(j..". "..v[4])
+      visibleCell("[ ] "..j.."   "..v[4])
+      visibleCell(v[2])
+      assert(not routes[name])
+      accessible=accessible+1
+      press("Chapters")
+    end
+  end
+end
+assert(accessible==55)
+accessMenu() w.cells[18]:onClick()
+assert(w.actionTitle.label:find("Efreet"))
+press("Green side. Standard")
+accessMenu() press("Step 2 of 25")
+assert(w.actionTitle.label:find("Efreet"))
+accessMenu() press("Step 1 of 25")
+assert(w.actionTitle.label:find("Marid") and not routes[QuestAccess21[2][1]])
+accessMenu() press("Step 1 of 97")
+for i=1,7 do press(QuestWalk18["The Explorer Society"][i][2]) end
+accessMenu() press("Step 8 of 97") visibleCell("[ ] 8   Step")
+accessMenu() w.sizing:onClick()
+press("Explorer Society chapters") w.nextPage:onClick()
+local list=QuestWalk18["The Explorer Society"]
+for i,v in ipairs(list)do
+  if v[4]=="Astral portals" then
+    press(i..". "..v[4])
+    visibleCell("[ ] "..i.." "..v[2])
+    assert(not routes["The Explorer Society"]["walk_"..v[1]])
+  end
+end
+print("PASS: 55 access chapters, two-column navigation, independent factions and resume")
+
+-- Exercise both layouts with real titles, including the last page of long groups.
+local seen=0
+for width=2,3 do
+  if width==3 then w.sizing:onClick() end
+  for name,kind in pairs(QuestGuide22) do
+    local old=routes[name]
+    local list=QuestWalk18[name]
+    button("Quests") seek(kind):onClick()
+    seek((old and old.started and "+ " or "")..name):onClick()
+    if list[1][4] then
+      press("Chapters")
+      for j,v in ipairs(list)do
+        if v[4] then
+          seek(j..". "..v[4]):onClick()
+          visibleCell(v[3])
+          if width==3 then visibleCell(v[2]) end
+          if width==2 then press("Checklist") end
+          press("Chapters")
+          seen=seen+1
+        end
+      end
+      press("Walkthrough")
+    else
+      press("Steps 0/"..#list)
+    end
+    for j,v in ipairs(list)do
+      if j>1 and (j-1)%7==0 then w.nextPage:onClick() end
+      visibleCell(v[3])
+      if width==3 then visibleCell(v[2]) end
+    end
+    assert(routes[name]==old,name)
+  end
+end
+assert(seen==206)
+print("PASS: all 303 new guides and 103 chapter links in two and three columns")

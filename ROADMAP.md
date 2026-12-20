@@ -54,6 +54,8 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.9.18 | First 16 Rookgaard walkthroughs with shared step tracking | Simulated |
 | 1.9.19 | All 25 starter entries, first 9 mainland routes and first unchecked step jump | Simulated |
 | 1.9.20 | 24 additional mainland guides, chapter navigation and 30 arena opponents | Simulated |
+| 1.9.21 | Five mainland access chains, 55 chapters and independent faction progress | Simulated |
+| 1.9.22 | 366 catalog checklists, themed filters, endgame chapters and local resume | Simulated |
 | 2.0 | Multi-client desktop application | Read-only prototype |
 
 ## 1.5 • Combat
