@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.13
+
+- Add 25 original journal illustrations and client item previews for linked IDs. Observe visible monsters while browsing Bestiary and Bossiary for session portraits. Keep the small emblems for clients missing artwork APIs.
+
 ## 1.9.12
 
 - Add Main → Quest Tracker and a searchable eight-section card view in Collections. Retain classic controls for fallback.

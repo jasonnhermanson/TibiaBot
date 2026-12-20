@@ -88,3 +88,20 @@ JournalCard < JournalButton
     height: 15
     text-align: center
     phantom: true
+
+JournalPicture < UIWidget
+  anchors.top: parent.top
+  anchors.left: parent.left
+  phantom: true
+  image-smooth: true
+
+JournalItem < UIItem
+  anchors.top: parent.top
+  anchors.left: parent.left
+  phantom: true
+  virtual: true
+
+JournalCreature < UICreature
+  anchors.top: parent.top
+  anchors.left: parent.left
+  phantom: true

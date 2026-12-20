@@ -19,7 +19,7 @@ def build(out, classes, first=1, profiles=None):
     if not classes or not 1<=first<=100-len(classes):
         raise ValueError("Use slots 1 through 99")
     files={p.relative_to(base).as_posix():p.read_bytes() for p in base.rglob('*')
-           if p.is_file() and p.suffix in ('.lua','.otui') and 'storage' not in p.parts
+           if p.is_file() and p.suffix in ('.lua','.otui','.png') and 'storage' not in p.parts
            and 'targetbot_configs' not in p.parts and 'cavebot_configs' not in p.parts}
     for name in ['cavebot_configs/Sample.cfg','targetbot_configs/Sample.json',
                  'targetbot_configs/All_5.json','targetbot_configs/Adjacent.json',
@@ -50,6 +50,8 @@ def build(out, classes, first=1, profiles=None):
                 if name.count('/')!=1 or not name.endswith(('.cfg','.json')):continue
                 items.setdefault(name,raw)
             for name,data in items.items():
+                if name=='dashboard/journal.lua':
+                    data=data.replace(b'cavebot_1.4',folder.encode())
                 if name=='combat.lua':
                     data=data.replace(b'or {slot=1,guard=true',f'or {{slot={roles[role]},guard=true'.encode(),1)
                 if name=='control.lua':

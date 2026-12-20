@@ -11,6 +11,13 @@ function importStyle(p)assert(io.open(base..p)):close()end
 local loot
 function onTextMessage(f)loot=f end
 local nodes={}
+local artEnabled=true
+local function shown(style)
+  for _,v in ipairs(nodes)do if v.style==style and v.visible and v.parent.visible then return v end end
+end
+function getSpectators()
+  return {{isMonster=function()return true end,getName=function()return "Hydra" end,getOutfit=function()return {type=121} end}}
+end
 local function widget(style,parent)
   local v={style=style,parent=parent,captionText="",visible=true}
   nodes[#nodes+1]=v
@@ -24,6 +31,13 @@ local function widget(style,parent)
   function v:hide()self.visible=false end
   function v:raise()end
   function v:destroy()self.dead=true end
+  function v:setImageSource(path)self.source=path end
+  function v:setImageClip(clip)
+    if not artEnabled then error("unsupported") end
+    self.clip=clip
+  end
+  function v:setItemId(id)self.itemId=id end
+  function v:setOutfit(o)self.look=o.type end
   if style=="JournalCard" then
     v.caption=widget("caption",v) v.state=widget("state",v) v.count=widget("count",v)
     v.meter={fill=widget("fill",v)}
@@ -63,6 +77,12 @@ assert(s.visible and #s.list==363 and not next(p.quests) and not next(p.routes19
 input(0,"Forgotten Knowledge")
 click("Start") assert(p.routes1912["Forgotten Knowledge"].started)
 click("Details") assert(#s.list>12)
+assert(shown("JournalPicture").source=="/bot/cavebot_1.4/dashboard/journal.png")
+input(0,"Zyrtarch") assert(shown("JournalPicture").clip.x==999)
+artEnabled=false
+input(0,"Halls of Hope") assert(shown("JournalInk"))
+artEnabled=true
+input(0,"Zyrtarch") assert(not shown("JournalInk"))
 input(0,"Halls of Hope") click("Check") assert(p.routes1912["Forgotten Knowledge"].m1)
 click("Return")
 input(0,"forgotten knowledge")
@@ -75,13 +95,13 @@ click("Grizzly") input(0,"hydra") input(1,"10") input(2,"20") s.refresh() click(
 assert(p.tasks.hydra.done==10)
 loot(1,"Loot of a hydra: nothing") s.refresh() assert(s.row.count=="~11 / 20")
 click("Bestiary") input(0,"hydra") input(1,"1") input(2,"500") click("Track")
-assert(p.book.hydra.goal==500)
+assert(p.book.hydra.goal==500 and shown("JournalCreature").look==121)
 click("Bossiary") assert(#s.list==319) input(0,"Lloyd") input(2,"5") input(3,"60") click("Track")
 assert(p.bosses.lloyd.minutes==60)
 click("Outfits") input(0,"Druid") click("Materials") input(0,"demon dust")
 input(1,"17") input(2,"100") input(3,"5021") click("Save")
 assert(p.items["druid fur demon dust|5021"].banked==17)
-click("Stash") input(1,"30") click("Save") assert(p.stashCounts["5021"]==30)
+click("Stash") assert(shown("JournalItem").itemId==5021) input(1,"30") click("Save") assert(p.stashCounts["5021"]==30)
 input(1,"35") p.stashCounts["5021"]=40 s.refresh() click("Save") assert(p.stashCounts["5021"]==40)
 click("Rewards") assert(#s.list==84) input(1,"1")click("Save")assert(next(p.ap1912))
 click("Hunts") click("Refresh")

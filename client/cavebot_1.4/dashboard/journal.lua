@@ -267,11 +267,124 @@ local function paint(w,v)
   v=tostring(v or "")
   if w:getText()~=v then w:setText(v) end
 end
-local function emblem(card,idx,w,h)
+-- Atlas numbered left to right. Boundaries follow the gutters in journal.png.
+local xs={0,252,501,750,999,1254}
+local ys={0,250,496,743,985,1239}
+local subjects={
+ {15,"hydra"},{24,"tortoise","turtle"},{12,"spider","arachn","tarantula"},
+ {11,"wolf","wolves","hound","warg"},{13,"orc ","^orc$","orc$","troll","goblin"},
+ {5,"zyrtarch","dragon","drake","wyrm"},{14,"demon","devil","hell","infernal"},
+ {4,"chalice","goblet","wine"},{2,"halls of hope","portal","gate","temple"},
+ {25,"potion","vial","flask","blood","phial"},{6,"energy","lightning","thunder","lloyd"},
+ {7,"death","dead","skull","bone","skeleton","undead","vampir","ghost","crypt","tenebris"},
+ {8,"ice","frost","frozen","crystal","glacier","snow","svargrond"},
+ {9,"earth","tree","forest","root","wood","thorn","plant","jungle"},
+ {10,"holy","light ","sun","angel","divine"},{3,"fire","flame","lava","burn"},
+ {23,"king","queen","royal","crown","noble","prince","emperor"},
+ {19,"knight","warrior","guard","helmet","armor","armour","shield","barbarian"},
+ {20,"wizard","witch","magic","mage","druid","sorcer","jester","shaman"},
+ {18,"hunter","assassin","ranger","hood","archer","rogue","thief"},
+ {16,"sword","weapon","blade","axe","arena","battle","spear","war "},
+ {21,"treasure","gold","chest","coin","jewel","riches","vault"},
+ {22,"map","island","journey","travel","explor","expedition","desert","cave","path"},
+ {1,"tome","book","knowledge","library","spell"},{17,"bag","pack","supplies"}
+}
+local defaults={1,11,23,16,18,17,21,22}
+local function picture(s,row)
+  local n=row.name:lower()
+  local item=s.tab==6 and tonumber(row.key) or
+    (row.inputs[5]=="Item ID" and tonumber(row.inputs[6]))
+  local fallback=defaults[s.tab]
+  if s.tab==1 and s.parent and row.key:sub(1,1)=="i" or s.tab==5 and s.parent then fallback=17 end
+  for _,match in ipairs(subjects)do
+    for i=2,#match do
+      if n:find(match[i]) then return match[1],item end
+    end
+  end
+  return fallback,item
+end
+local function atlasPath()
+  local folder="cavebot_1.4"
+  local ok,current=pcall(function()return modules.game_bot.contentsPanel.config:getCurrentOption().text end)
+  if ok and type(current)=="string" and current:match("^[%w_. %-]+$") then folder=current end
+  local file="/bot/"..folder.."/dashboard/journal.png"
+  if g_resources and g_resources.fileExists and not g_resources.fileExists(file) then
+    file="/bot/cavebot_1.4/dashboard/journal.png"
+    if not g_resources.fileExists(file) then return nil end
+  end
+  return file
+end
+local sightings={}
+local function observe()
+  for _,mob in ipairs(getSpectators()) do
+    if mob:isMonster() then
+      local outfit=mob:getOutfit()
+      if outfit and type(outfit.type)=="number" and outfit.type>0 then
+        sightings[mob:getName():lower()]=outfit
+      end
+    end
+  end
+end
+local function illustrate(a,parent,id,item,w,h,outfit)
+  local side=math.min(w-16,h-80,112)
+  if side<24 then return false end
+  local function center(v,d)
+    place(v,math.floor((w-d)/2),24+math.floor((h-70-d)/2),d,d)
+    v:show()
+  end
+  if outfit and side>=48 then
+    local ok=pcall(function()
+      a.mob=a.mob or UI.createWidget("JournalCreature",parent)
+      if a.mob:setOutfit(outfit)==false then return end
+      center(a.mob,math.min(88,side))
+      a.displayed=true
+    end)
+    if ok and a.displayed then return true end
+    if a.mob then a.mob:hide() end
+  end
+  if item and item>0 and item<=65535 and side>=32 then
+    local ok=pcall(function()
+      if g_things and g_things.isValidDatId and not g_things.isValidDatId(item,0) then return end
+      a.item=a.item or UI.createWidget("JournalItem",parent)
+      if a.item:setItemId(item)==false then return end
+      center(a.item,32)
+      a.displayed=true
+    end)
+    if ok and a.displayed then return true end
+    if a.item then a.item:hide() end
+  end
+  if not a.image then
+    local path=atlasPath()
+    if not path then return false end
+    a.image=UI.createWidget("JournalPicture",parent)
+    a.image:hide()
+    if a.image:setImageSource(path)==false then return false end
+    a.loaded=true
+  end
+  if not a.loaded then return false end
+  local x,y=(id-1)%5+1,math.floor((id-1)/5)+1
+  local clip={x=xs[x],y=ys[y],width=xs[x+1]-xs[x],height=ys[y+1]-ys[y]}
+  if a.image:setImageClip(clip)==false then return false end
+  center(a.image,side)
+  return true
+end
+local function emblem(card,idx,w,h,s,row)
   local scale=math.min(7,math.floor((h-70)/9))
   local a=card.art
-  if a.last==idx..":"..w..":"..h then return end
-  a.last=idx..":"..w..":"..h
+  local id,item=picture(s,row)
+  local outfit=(s.tab==2 or s.tab==3) and sightings[row.name:lower()]
+  local key=table.concat({idx,w,h,id,item or 0,outfit and outfit.type or 0},":")
+  if a.last==key then return end
+  a.last=key
+  a.displayed=false
+  if a.item then a.item:hide() end
+  if a.mob then a.mob:hide() end
+  if a.image then a.image:hide() end
+  local ok,drawn=pcall(illustrate,a,card.w,id,item,w,h,outfit)
+  if ok and drawn then
+    for i=1,#a do a[i]:hide() end
+    return
+  end
   local used=0
   if scale>=2 then
     for y,line in ipairs(icons[idx])do
@@ -414,6 +527,7 @@ function Journal1912(window,back)
     end
   end
   local function render()
+    if (s.tab==2 or s.tab==3) and getSpectators then pcall(observe) end
     local d=Collections18.library()
     if not d then error("Offline") end
     if s.owner~=Collections18.stashOwner() then
@@ -506,7 +620,7 @@ function Journal1912(window,back)
           elseif row.name:find("Arena") or row.name:find("Sword") then icon=4
           elseif row.rook then icon=8 end
         end
-        emblem(tile,icon,width,height)
+        emblem(tile,icon,width,height,s,row)
       end
     end
     local top=h-detail

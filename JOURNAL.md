@@ -1,10 +1,14 @@
-# Quest Tracker and Origins journal • 1.9.12
+# Quest Tracker and Origins journal • 1.9.13
 
 ## Upgrade from 1.9.x
 
-Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.12_Rookstayer_02` under bot. Merge the matching folder from `1.9.12_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
+Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.13_Rookstayer_02` under bot. Merge the matching folder from `1.9.13_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
 
 Select the new profile, leave hunting paused and open **Main → Quest Tracker** or **Open Dashboard → Collections**. The enabled Origins Lua bot is required. If the card view fails to load, check that dashboard/journal.lua, dashboard/journal.otui and collection/index.lua were copied. The classic [Collections controls](COLLECTIONS.md) are the fallback.
+
+## Card pictures
+
+Keep dashboard/journal.png beside journal.lua. The 25 original illustrations are shared by subject. A picture is a visual hint. Check the card name for the exact target. When supported, the client draws linked item IDs and stash items. Bestiary and Bossiary sample visible monsters while either section is open and remember appearances until the script reloads. If the client rejects the image APIs, the journal can still draw small emblems. If images appear blank, check the PNG and profile folder name. These features have been tested with simulated client calls.
 
 ## Track a quest
 
