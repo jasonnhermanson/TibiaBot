@@ -1,5 +1,6 @@
 -- Compact factual fields. See JOURNAL.md for source credits and coverage.
 QuestWiki17={
+  ["Spike Sword Quest"]={"0","40+","East of Mount Sternum","Spike Sword","Also called Fire Devil Quest."},
   ["Outfit and Addon Quests"]={"","","","","Open Outfit Materials. Pick an outfit for its item counts and NPC notes."},
   ["The Ultimate Challenges"]={"","","","","Quest log group. Verify individual challenges before marking the group complete."},
   ["20 Years a Cook"]={"","350+","Venore, Kazordoon, Ghostlands, Edron, Gray Beach, Plains of Havoc, Ankrahmun, Meriana, Muggy Plains","Bulltaur Lair, Nimmersatt's Breeding Ground, Draccoon Herald Outfits"},

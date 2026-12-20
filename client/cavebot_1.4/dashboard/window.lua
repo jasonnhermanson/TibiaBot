@@ -641,7 +641,8 @@ local function questPage(filter)
       for _,v in ipairs(steps)do if r["walk_"..v[1]] then count=count+1 end end
       return count.."/"..#steps
     end
-    local function walk()
+    local chapters
+    local function walk(target)
       local area=QuestWalkArea19(n)
       local first=1
       while first<=#steps and r["walk_"..steps[first][1]] do first=first+1 end
@@ -649,7 +650,10 @@ local function questPage(filter)
         sheet.title=area.." / "..n.."   "..progress().." checked"
         if area=="Legacy" then sheet.hint="Historical route only. Check availability on Origins before starting." end
         add("Checklist",function()detail(n)end)
-        if columns==3 then add("Walkthroughs",function()questPage("Walkthroughs")end) end
+        if columns==3 then
+          if chapters then add("Chapters",chapters)
+          else add("Walkthroughs",function()questPage("Walkthroughs")end) end
+        end
         if first<=#steps then
           add("Jump to step "..first,function()
             page=1+math.floor((first-1)/(rows-1))
@@ -668,12 +672,34 @@ local function questPage(filter)
           end
           local label=(r[key] and "[x] " or "[ ] ")..i
           if columns==3 then
-            add(label.."   Step",check,line)
+            local title=label.."   "..(v[4] or "Step")
+            if i==target then sheet.focus=title end
+            add(title,check,line)
             add(v[2],check,line)
-          else add(label.." "..v[2],check,line) end
+          else
+            local title=label.." "..v[2]
+            if i==target then sheet.focus=title end
+            add(title,check,line)
+          end
           add(v[3],check,line)
         end
       end)
+      if target then page=1+math.floor((target-1)/(rows-1)) end
+    end
+    if steps and steps[1][4] then
+      chapters=function()
+        sheetPage(n.." / Chapters","Select a chapter to view its first step. Your progress stays unchanged.",function()
+          add("Checklist",function()detail(n)end)
+          add("Walkthrough",walk)
+          pinRows()
+          for i,v in ipairs(steps)do
+            if v[4] then
+              local target=i
+              add(i..". "..v[4],function()walk(target)end)
+            end
+          end
+        end)
+      end
     end
     local function save()
       local last=page
@@ -708,7 +734,7 @@ local function questPage(filter)
       add(r.finished and "Reopen" or "Complete",function()r.finished=not r.finished r.started=true save()end)
       if steps then
         add("Walkthrough "..progress(),walk)
-        add("  "..QuestWalkArea19(n):upper(),walk)
+        if chapters then add("Chapters",chapters) else add("  "..QuestWalkArea19(n):upper(),walk) end
       end
       add("Wiki guide",guide)
       if spec[1]>0 then add("Level "..spec[1]) elseif wiki[1]~="" and wiki[1]~="0" then add("Level "..wiki[1]) end
@@ -881,7 +907,7 @@ local function build()
     if c and c.library and not classic then
       local d=c.library()
       journalVersion=c.version()
-      journalTitle="Collections    /    1.9.19"
+      journalTitle="Collections    /    1.9.20"
       journalHint="Choose a section. Green checks indicate recorded completions."
       if not d then add("Waiting for login") return end
       local p=d.p
@@ -979,7 +1005,7 @@ local function draw()
   local pages=pageCount()
   page=math.max(1,math.min(page,pages))
   text(window.actionTitle,(tab==12 and sheet.title or tab==7 and journalTitle or titles[tab]).."    "..page.." / "..pages)
-  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.19") or titles[tab]))
+  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.20") or titles[tab]))
   pcall(meters)
   local ok,line,color=pcall(liveStatus)
   if not ok then line,color="Hunt status unavailable","#ff9999" end

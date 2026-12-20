@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.20
+
+- Add 24 mainland guides and 262 checkable steps, including Spike Sword and the Svargrond quest chain. Add chapter selection for The Ice Islands and Barbarian Arena. Keep established walkthrough IDs.
+
 ## 1.9.19
 
 - Complete the 24 existing starter entries and include Brave New World as a legacy skip path. Add nine mainland walkthroughs and a jump to the first unchecked step. Keep existing progress keys.

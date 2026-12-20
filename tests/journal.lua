@@ -73,7 +73,7 @@ local function input(index,str)
 end
 s.open()
 local p=storage.collections18.pally
-assert(s.visible and #s.list==365 and not next(p.quests) and not next(p.routes1912))
+assert(s.visible and #s.list==366 and not next(p.quests) and not next(p.routes1912))
 input(0,"Forgotten Knowledge")
 click("Start") assert(p.routes1912["Forgotten Knowledge"].started)
 click("Details") assert(#s.list>12)

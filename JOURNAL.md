@@ -1,4 +1,4 @@
-# Bot Journal and Origins journal • 1.9.19
+# Bot Journal and Origins journal • 1.9.20
 
 ## Dashboard lists
 
@@ -37,7 +37,7 @@ The following TibiaWiki contributor articles were condensed and reorganized for 
 
 **Quests → Rookgaard** includes 25 guides. This starter group covers all 24 previous entries plus the historical Brave New World skip path. The area above the steps distinguishes Rookgaard, Dawnport, Festival and Legacy. Read the first steps before acting. The Beginning, Torch and Brave New World are historical. A guide does not establish availability on Origins. Newhaven is outside the 13.5 baseline.
 
-**Quests → Mainland guides** shows the first nine mainland walkthroughs. On any walkthrough choose **Jump to step** to go to the page containing the first unchecked step. Check off steps that do not apply if you want the button to skip them. Coordinates are standard map X, Y, floor. The Rookie Guard source gives two catapults in the route and four in the dialogue. Follow the local NPC prompt.
+**Quests → Mainland guides** shows the available mainland walkthroughs. On any walkthrough choose **Jump to step** to go to the page containing the first unchecked step. Check off steps that do not apply if you want the button to skip them. Coordinates are standard map X, Y, floor. The Rookie Guard source gives two catapults in the route and four in the dialogue. Follow the local NPC prompt.
 
 Additional walkthrough sources, condensed and reorganized under the same terms as above.
 
@@ -61,9 +61,40 @@ Additional walkthrough sources, condensed and reorganized under the same terms a
 
 The [Brave New World skip report](https://www.tibiaqa.com/30291/in-which-quests-can-we-take-a-shortcut-and-skip-missions) is community evidence. Confirm the log title in game.
 
+## Mainland additions in 1.9.20
+
+**Main → Quests → Mainland guides** lists 33 routes. Use **Next** for later titles. Open **Chapters** on The Ice Islands or Barbarian Arena to jump to a mission or difficulty. Selecting a chapter only changes pages. The first row of that chapter is highlighted. Checklist progress remains local to the character.
+
+These 24 guides include the newly indexed Spike Sword Quest. They summarize standard Tibia directions and may require the linked maps for exact turns, especially in the Parchment Room, Okolnir and Formorgar Mines. Confirm local access rules, prices and rewards before spending supplies. Adapted and condensed from these TibiaWiki contributor pages under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+- [Barbarian Arena Quest](https://tibia.fandom.com/wiki/Barbarian_Arena_Quest)
+- [Barbarian Test Quest](https://tibia.fandom.com/wiki/Barbarian_Test_Quest)
+- [Battle Axe Quest](https://tibia.fandom.com/wiki/Battle_Axe_Quest)
+- [Behemoth Quest](https://tibia.fandom.com/wiki/Behemoth_Quest)
+- [Berserk Potion Quest](https://tibia.fandom.com/wiki/Berserk_Potion_Quest)
+- [Berserker Treasure Quest](https://tibia.fandom.com/wiki/Berserker_Treasure_Quest)
+- [Darashia Dragon Quest](https://tibia.fandom.com/wiki/Darashia_Dragon_Quest)
+- [Dragon Tower Quest](https://tibia.fandom.com/wiki/Dragon_Tower_Quest)
+- [Edron Goblin Quest](https://tibia.fandom.com/wiki/Edron_Goblin_Quest)
+- [Elvenbane Quest](https://tibia.fandom.com/wiki/Elvenbane_Quest)
+- [Fire Axe Quest](https://tibia.fandom.com/wiki/Fire_Axe_Quest)
+- [Frost Dragon Quest](https://tibia.fandom.com/wiki/Frost_Dragon_Quest)
+- [Hydra Egg Quest](https://tibia.fandom.com/wiki/Hydra_Egg_Quest)
+- [Lion Trophy Quest](https://tibia.fandom.com/wiki/Lion_Trophy_Quest)
+- [Medusa Shield Quest](https://tibia.fandom.com/wiki/Medusa_Shield_Quest)
+- [Naginata Quest](https://tibia.fandom.com/wiki/Naginata_Quest)
+- [Orc Fortress Quest](https://tibia.fandom.com/wiki/Orc_Fortress_Quest)
+- [Orc Shaman Quest](https://tibia.fandom.com/wiki/Orc_Shaman_Quest)
+- [Parchment Room Quest](https://tibia.fandom.com/wiki/Parchment_Room_Quest)
+- [Sam's Old Backpack Quest](https://tibia.fandom.com/wiki/Sam%27s_Old_Backpack_Quest)
+- [Scale Armor Quest](https://tibia.fandom.com/wiki/Scale_Armor_Quest)
+- [Sinatuki Quest](https://tibia.fandom.com/wiki/Sinatuki_Quest)
+- [Spike Sword Quest](https://tibia.fandom.com/wiki/Spike_Sword_Quest)
+- [The Ice Islands](https://tibia.fandom.com/wiki/The_Ice_Islands_Quest)
+
 ## Upgrade from 1.9.x
 
-Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.19_Rookstayer_02` under bot. Merge the matching folder from `1.9.19_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
+Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.20_Rookstayer_02` under bot. Merge the matching folder from `1.9.20_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
 
 Select the new profile, leave hunting paused and open **Main → Bot Journal** or **Open Dashboard → Collections**. The enabled Origins Lua bot is required. If the card view fails to load, check that dashboard/journal.lua, dashboard/journal.otui and collection/index.lua were copied. The classic [Collections controls](COLLECTIONS.md) are the fallback.
 
@@ -85,7 +116,7 @@ Bestiary uses region names and observed kills. Bossiary includes 319 Origins bos
 
 ## Coverage and sources
 
-The reference catalog includes 365 quest and event titles, 207 with item or access hints and 39 with mission steps. These groups overlap. The 24 Rookgaard entries are a curated subset. Some missions are partial. Tools, alternative items and access requirements may be optional on Origins. Standard Tibia 13.5 is the requested baseline. The index filters known later versions and labels missing release data where available. This is not a complete historical snapshot or a live server database.
+The reference catalog includes 366 quest and event titles. There are 25 starter guides and 33 mainland guides. Some missions are partial. Tools, alternative items and access requirements may be optional on Origins. Standard Tibia 13.5 is the requested baseline. The index filters known later versions and labels missing release data where available. This is not a complete historical snapshot or a live server database.
 
 - [TibiaGG quest index](https://tibia.gg/en/wiki/quests), [The Rookie Guard](https://tibia.gg/en/wiki/the-rookie-guard) and [Forgotten Knowledge](https://tibia.gg/en/wiki/forgotten-knowledge) supplied reference facts for titles, versions, supplies and mission labels.
 - Tibia Origins Wiki contributors supplied [quest changes](https://tibia-origins.fandom.com/wiki/Quests), [boss tiers](https://tibia-origins.fandom.com/wiki/Bosses) and [attribute objectives](https://tibia-origins.fandom.com/wiki/Quest_Attribute_Rewards). Origins-specific notes take priority where available. Wiki-derived data was filtered, condensed and reorganized for cards. Adapted Origins wiki material in collection/index.lua is shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
@@ -94,7 +125,7 @@ Run `lua tests/journal.lua` and `lua tests/collections.lua` from the repository 
 
 ## Finding the menu and suggestions
 
-Check **Config version 1.9.19** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
+Check **Config version 1.9.20** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
 
 With an empty character, browse locations immediately. Rookstayers see Rookgaard first. Select **Creatures**, choose a species and use **View goal** to open Bestiary. For a preset task use **Grizzly → select a task → Track**. Verify the target count against Origins. Tracking does not accept an NPC task. **Hunts → Refresh** recalculates the list. Session matches are observations from loot messages. Goal matches come from open Bestiary entries, Grizzly tasks, eligible bosses and missing materials with creature mappings. Browsing does not check access or character safety or start walking. The game quest log is not imported.
 
@@ -108,7 +139,7 @@ The reader checks visible English labels exposed to Lua under the Quest Log wind
 
 **Apply done** saves matched rows explicitly marked completed. **Save done** handles one entry. **Track** starts local tracking of an unmarked row. **Details** opens the checklist. Unmarked and missing rows never clear existing completions. This does not read mission text, claim rewards, accept quests or change the native tracker. Re-scan to check for changes.
 
-## 1.9.19 quick access
+## 1.9.20 quick access
 
 Main has four direct buttons for Quests, Grizzly Tasks, Bosses and Outfit Materials. The standard dashboard has a three-column Collections home with a compact fallback. Bot Journal opens the illustrated view. Use Classic controls only for older tools. The standard pages use existing dashboard widgets even if journal styles fail.
 

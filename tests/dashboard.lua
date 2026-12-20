@@ -361,7 +361,7 @@ for name,list in pairs(QuestWalk18)do
     keys[step[1]]=true steps=steps+1
   end
 end
-assert(total==34)
+assert(total==58)
 local rook=0
 for name,spec in pairs(QuestIndex1912)do
   if spec[6] then
@@ -372,7 +372,7 @@ end
 assert(rook==25)
 local routes=Collections18.library().p.routes1912
 local k="Katana Quest"
-button("Quests") press("Walkthroughs") press(k) press("Walkthrough 0/13")
+button("Quests") press("Rookgaard") press(k) press("Walkthrough 0/13")
 assert(not routes[k])
 press("[ ] 1   Step") assert(routes[k].walk_prep and routes[k].started and not routes[k].m1)
 w.nextPage:onClick() press("Use 4603 on the door.")
@@ -392,3 +392,28 @@ press("Walkthrough 0/46")
 for i=1,6 do w.nextPage:onClick() end
 visibleCell("[ ] 46   Step") press("Jump to step 1") visibleCell("[ ] 1   Step")
 print("PASS: starter coverage, legacy labels, mainland filtering and resume")
+assert(steps==587)
+local function testChapters(name,secondPage,count)
+  button("Quests") press("Mainland guides")
+  if secondPage then w.nextPage:onClick() end
+  press(name) press("Chapters")
+  local visited=0
+  for i,v in ipairs(QuestWalk18[name])do
+    if v[4] then
+      press(i..". "..v[4])
+      visibleCell("[ ] "..i.."   "..v[4])
+      visibleCell(v[2])
+      assert(not routes[name])
+      press("Chapters")
+      visited=visited+1
+    end
+  end
+  assert(visited==count)
+end
+testChapters("The Ice Islands",true,12)
+testChapters("Barbarian Arena Quest",false,4)
+press("30. Warlord") press("Webster")
+assert(routes["Barbarian Arena Quest"].walk_w1 and not routes["Barbarian Arena Quest"].finished)
+press("Chapters") press("30. Warlord") visibleCell("[x] 31   Step")
+button("Quests") press("Walkthroughs") visibleCell("Battle Axe Quest")
+print("PASS: chapter jumps, unchanged progress on read, per-boss checks and guide directory")
