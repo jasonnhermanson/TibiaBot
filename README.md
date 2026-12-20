@@ -1,5 +1,6 @@
-# TibiaBot • 1.9.15 • [Bot Journal and Origins journal](JOURNAL.md)
+# TibiaBot • 1.9.16 • [Bot Journal and Origins journal](JOURNAL.md)
 
+[Grizzly tasks and all bosses](TASKS.md) · [Forge controls](EXCHANGE.md) · [Dashboard](DASHBOARD.md)
 [Outfits, tasks and quests](COLLECTIONS.md) · [Game Interface](DASHBOARD.md#game-interface)
 
 [Dashboard status and shortcuts](DASHBOARD.md#live-hunt-status) · [Backpack picker](BACKPACKS.md)

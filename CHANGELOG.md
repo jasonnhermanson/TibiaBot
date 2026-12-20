@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.16
+
+- Add direct Quests, Grizzly Tasks, Bosses and Outfit Materials buttons. Group 42 tasks by level, 319 bosses by Origins tier and 127 material lines under 29 outfits. Track confirmed history per character.
+- Default to three dashboard columns. Use dashboard buttons for shop plans, reports and manual quantities. Keep the illustrated Bot Journal.
+- Add opt-in Forge capacity upgrades from a verified visible Conversion panel. Test locally before enabling.
+
 ## 1.9.15
 
 - Rename the bot shortcut to Bot Journal. Add Read Quest Log with a bounded scan, review cards and local completion import. Match the supplied Origins labels, including two additional category titles.

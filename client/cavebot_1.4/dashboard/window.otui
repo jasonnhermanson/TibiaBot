@@ -3,6 +3,8 @@ HuntNav191 < Button
   margin-bottom: 2
 
 HuntCell191 < Button
+  border-width: 1
+  border-color: #555555
   height: 28
   margin-bottom: 3
 
@@ -18,7 +20,7 @@ HuntHeading < Label
   text-align: center
 
 HuntDashboard191 < MainWindow
-  text: TibiaBot 1.9.15
+  text: TibiaBot 1.9.16
   width: 700
   height: 750
 
@@ -202,7 +204,7 @@ HuntDashboard191 < MainWindow
     Panel
       id: colA
       anchors.left: parent.left
-      anchors.right: parent.horizontalCenter
+      width: 200
       margin-right: 2
       anchors.top: parent.top
       anchors.bottom: parent.bottom
@@ -211,8 +213,18 @@ HuntDashboard191 < MainWindow
 
     Panel
       id: colB
-      anchors.left: parent.horizontalCenter
+      anchors.left: colA.right
       margin-left: 2
+      anchors.right: colC.left
+      margin-right: 3
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      layout:
+        type: verticalBox
+
+    Panel
+      id: colC
+      width: 200
       anchors.right: parent.right
       anchors.top: parent.top
       anchors.bottom: parent.bottom

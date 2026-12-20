@@ -4,6 +4,7 @@ local cfg=storage.dashboard191 or {}
 storage.dashboard191=cfg
 local window,style,nav,cells,items,tooltips
 local page,tab,rows=1,1,8
+local columns=2
 local role,message,stage,active
 local journal,launchJournal,journalError
 local titles={"Overview","Combat","Equipment","Targeting","Navigation","Inventory","Collections","Analytics","Settings","Backpacks","Game Interface"}
@@ -61,13 +62,17 @@ local function fallback()
 end
 local function resize()
   local w,h=dimensions()
-  local large=cfg.large
+  local large=cfg.large~=false
   local width=math.min(w-16,large and 906 or 700)
   local height=math.min(h-16,750)
   if width<540 or height<430 then stage="screen small" assert(false,stage) end
   window:setWidth(width)
   window:setHeight(height)
   assert(window:getWidth()>=540 and window:getHeight()>=430,"Window too small")
+  columns=width>=790 and 3 or 2
+  local colWidth=math.floor((width-math.min(205,math.floor(width*.27))-70)/columns)
+  window.body.colA:setWidth(colWidth)
+  window.body.colC:setWidth(columns==3 and colWidth or 0)
   local full=height>=600
   window.menuTitle:setWidth(math.min(205,math.max(126,math.floor(width*0.27))))
   window.healthFrame:setHeight(full and 113 or 0)
@@ -302,6 +307,343 @@ local function gameControls()
   hints[11]=linked.." of "..count.." linked | Left to right by row. Select Game Interface to refresh."
   message=hints[11]
 end
+-- Reuse the original dashboard cells when custom styles are unsupported.
+local sheet,renderSheet,classic,readNative
+local function sheetPage(title,hint,content)
+  sheet.title,sheet.hint,sheet.content=title,hint,content
+  page,message=1,nil
+  items={}
+  content()
+end
+local function rowText(line)
+  for part in tostring(line):gmatch("[^\r\n]+")do
+    while #part>31 do
+      local chunk=part:sub(1,31)
+      chunk=chunk:match("^(.*) ") or chunk
+      if chunk=="" then chunk=part:sub(1,31) end
+      add(chunk,nil,line)
+      part=part:sub(#chunk+1):gsub("^ +","")
+    end
+    if part~="" then add(part,nil,line) end
+  end
+end
+local function editAmount(label,initial,accept,cancel)
+  local value=tostring(initial or "")
+  local fresh=true
+  sheetPage(label,"Select digits, then Apply. The first digit replaces the current value.",function()
+    add(function()return label.."  "..(value~="" and value or "-")end)
+    for _,digit in ipairs({"1","2","3","4","5","6","7","8","9","0"})do
+      local n=digit
+      add(n,function()
+        if fresh then fresh=false value="" end
+        if #value<10 then value=value..n end
+      end)
+    end
+    add("Erase",function()fresh=false value=value:sub(1,-2)end)
+    add("Clear",function()fresh=false value=""end)
+    add("Apply",function()accept(value)end)
+    add("Cancel",cancel)
+  end)
+end
+local function shopList()
+  local function entry(key,name,count,state,progress,info,fields,action,run,second,alt)
+    local function detail()
+      sheetPage(name,info,function()
+        add("All orders",shopList)
+        if fields then
+          for i=1,#fields,2 do
+            local k=i
+            local label=fields[k]
+            local function set(value)fields[k+1]=value detail()end
+            add(label.."  "..tostring(fields[k+1]),function()
+              if label=="Merchant" then
+                sheetPage("Merchant","Choose a visible NPC or cancel.",function()
+                  add("Cancel",detail)
+                  add("Clear merchant",function()set("")end)
+                  for _,mob in ipairs(getSpectators and getSpectators() or {})do
+                    if mob:isNpc() then local n=mob:getName() add(n,function()set(n)end) end
+                  end
+                end)
+              else editAmount(label,fields[k+1],set,detail) end
+            end)
+          end
+        end
+        local function submit(fn)
+          local problem=fn({tostring(fields[2]),tostring(fields[4]),tostring(fields[6])})
+          if problem then message=problem else shopList() message="Plan updated. No trade sent." end
+        end
+        if action then add(action,function()submit(run)end) end
+        if second then add(second,function()submit(alt)end) end
+        rowText(info)
+      end)
+    end
+    add(name.."   "..count,detail,info)
+    return items[#items]
+  end
+  sheetPage("NPC orders","Select an order or create one. Inventory has Preview and Confirm.",function()
+    add("How to trade",function()
+      sheetPage("Trading steps","Orders are local. Only Confirm / Stop or an armed route can trade.",function()
+        add("All orders",shopList)
+        for _,step in ipairs({"1. Pause hunting","2. Open carried bags","3. Close depot and loot","4. Open the NPC shop","5. Review shop prices","6. Set your budget","7. Add buy or sell orders","8. Inventory > Preview","9. Confirm within 30 sec"})do add(step) end
+      end)
+    end)
+    Shop175.cards(entry,function(...)return {...}end)
+  end)
+end
+local function outfitPage(name,missing)
+  local d=Collections18.library()
+  local p=d.p
+  local stock=d.allocated()
+  local catalog=d.guide.outfits
+  sheetPage(name or "Outfit materials",name and "Choose an item to update its count. Next shows more materials." or "Choose an outfit. The numbers show ready materials and total materials.",function()
+    if name then
+      add("All outfits",function()outfitPage()end)
+      add(missing and "Show all" or "Missing only",function()outfitPage(name,not missing)end)
+      add(p.finished[name] and "Reopen outfit" or "Mark outfit done",function()
+        p.finished[name]=not p.finished[name] d.commit() outfitPage(name,missing)
+      end)
+      add("NPC / access",function()sheetPage(name,"Verify requirements in Origins.",function()
+        add("Materials",function()outfitPage(name,missing)end)
+        rowText(catalog[name][1])
+      end)end)
+    end
+    for _,key in ipairs(d.keys(catalog))do
+      local n=key
+      if not name or name==n then
+        local info=catalog[n]
+        local ready,total,shown=0,0,0
+        for i=2,#info do
+          local group=d.split(info[i],"|")
+          local groupShown=false
+          for j=2,#group do
+            local qty,item=group[j]:match("^(%d+) (.+)$")
+            local label=d.clean(n.." "..group[1].." "..item)
+            local r=stock[label] or p.manual[label] or {have=0,goal=tonumber(qty)}
+            total=total+1
+            if r.have>=r.goal then ready=ready+1 end
+            if name and (not missing or r.have<r.goal) then
+              if not groupShown then add("   "..group[1]:upper()) groupShown=true end
+              shown=shown+1
+              local function edit()
+                local prev,link
+                for k,v in pairs(p.items)do
+                  if v.label==label then
+                    if prev then message="Duplicate material links" return end
+                    prev,link=k,v
+                  end
+                end
+                local have=link and link.banked or r.have
+                local id=link and link.id
+                local goal=r.goal
+                local function save(count,need,itemId)
+                  if not count or count<0 or count>10000000 or not need or need<1 or need>10000000 or
+                    (itemId and (itemId<1 or itemId>65535)) then message="Check the amount or item ID." return end
+                  d.material(label,item,count,need,itemId,prev)
+                  d.commit() outfitPage(name,missing)
+                  message=item.." saved"
+                end
+                sheetPage(item,"Set aside excludes linked bags and stash. Changes save on this character.",function()
+                  add("Back to "..name,function()outfitPage(name,missing)end)
+                  add("Have  "..r.have.." / "..goal)
+                  add("Set aside  "..have,function()
+                    editAmount("Set aside",have,function(v)save(tonumber(v),goal,id)end,edit)
+                  end)
+                  for _,delta in ipairs({1,10,50,-1,-10})do
+                    local change=delta
+                    add((change>0 and "+" or "")..change,function()save(math.max(0,have+change),goal,id)end)
+                  end
+                  if not id then add("Fill to goal",function()save(goal,goal)end) end
+                  add("Need  "..goal,function()editAmount("Need",goal,function(v)save(have,tonumber(v),id)end,edit)end)
+                  add("Item ID  "..(id or "optional"),function()
+                    editAmount("Item ID",id,function(v)save(have,goal,tonumber(v))end,edit)
+                  end)
+                  add("Clear manual count",function()save(0,goal,id)end)
+                end)
+              end
+              add((r.have>=r.goal and "[x] " or "")..item.."  "..r.have.."/"..r.goal,edit,label)
+            end
+          end
+        end
+        if not name then
+          add((p.finished[n] and "[x] " or "")..n.."  "..(total==0 and "NPC" or ready.."/"..total),function()outfitPage(n)end,info[1])
+        elseif total==0 then rowText(info[1])
+        elseif shown==0 then add("All items ready") end
+      end
+    end
+  end)
+end
+local function activityPage(kind,group)
+  local d=Collections18.library()
+  local p=d.p
+  p.once16=p.once16 or {tasks={},bosses={}}
+  local history=p.once16[kind]
+  local boss=kind=="bosses"
+  local specs=boss and d.guide.bossInfo or d.guide.tasks
+  local function recorded(n)
+    local r=p[kind][n]
+    return history[n] or (boss and r and r.done>0)
+  end
+  local function detail(n)
+    local spec=specs[n]
+    local level=boss and (spec and spec[1] or "Unknown") or spec.level
+    local r=p[kind][n]
+    local goal=r and r.goal or (boss and 1 or spec[1])
+    local function change(done)
+      local result=r or {seen=0,goal=goal}
+      if boss then result.minutes=result.minutes or 0
+      else result.names=result.names or d.split(spec[3] or n,",") end
+      result.done=done result.seen=0
+      p[kind][n]=result
+      if boss and done>0 then history[n]=true end
+      d.commit() detail(n)
+    end
+    sheetPage(n,"History is local. Confirm game progress before marking a task or boss done.",function()
+      add("Back to list",function()activityPage(kind,group)end)
+      add("Level  "..level)
+      add(boss and ("Tier  "..(OriginBossTiers[n] or "?")) or spec.points.." task points")
+      add(recorded(n) and "[x] Done once" or "Mark done once",function()
+        if boss and r and r.done>0 then message="Confirmed boss kills already recorded." return end
+        if history[n] then history[n]=nil else history[n]=true end
+        d.commit() detail(n)
+      end)
+      add(function()
+        return "Progress  "..(r and (r.seen>0 and "~" or "")..(r.done+r.seen) or 0).."/"..goal
+      end)
+      if not r then add("Start tracking",function()change(0)end) end
+      add("Confirm count",function()
+        editAmount("Count",r and r.done+r.seen or 0,function(v)
+          local count=d.number(v)
+          if not count then message="Enter a count" return end
+          change(count)
+        end,function()detail(n)end)
+      end)
+      if r and not boss and n~="demon" then
+        add("New round",function()
+          sheetPage("Reset current count?","Your Done once marker is kept.",function()
+            add("Reset to zero",function()change(0)end)
+            add("Cancel",function()detail(n)end)
+          end)
+        end)
+      end
+      if boss then
+        add(spec and "Access: "..spec[2] or "No verified task link")
+        add("Observed: "..(p.kills[n] or 0))
+        add(function()return d.timer(n)end)
+      else
+        add("Boss: "..(spec[2] or "None"))
+        if n=="demon" then add("Elite Hunter / 100 points") end
+        for _,mob in ipairs(d.split(spec[3] or n,","))do add(mob) end
+      end
+    end)
+  end
+  sheetPage(boss and "Bosses" or "Grizzly Adams","Standard task levels. [x] means done once. A blank means no confirmed record.",function()
+    if not group then
+      for _,g in ipairs(d.guide.groups)do
+        local range=g[1]
+        add("Level "..range,function()activityPage(kind,range)end)
+      end
+      if boss then
+        add("Special bosses",function()activityPage(kind,"special")end)
+        local tiers={}
+        for _,t in pairs(OriginBossTiers)do tiers[t]=true end
+        for _,t in ipairs(d.keys(tiers))do
+          local tier=t
+          add("Origins tier "..tier,function()activityPage(kind,tier)end)
+        end
+      end
+      add("All",function()activityPage(kind,"all")end)
+      add("Done once",function()activityPage(kind,"done")end)
+      return
+    end
+    add("All groups",function()activityPage(kind)end)
+    local list={}
+    for k in pairs(specs)do list[k]=true end
+    if boss then for k in pairs(OriginBossTiers)do list[k]=true end end
+    for _,k in ipairs(d.keys(list))do
+      local n=k
+      local spec=specs[n]
+      local range=spec and (boss and spec[1] or spec.level)
+      if group=="all" or group=="done" and recorded(n) or group==range or
+        boss and (OriginBossTiers[n]==group or group=="special" and spec and spec[2]=="Trophy Hunter") then
+        add((recorded(n) and "[x] " or "")..n..(boss and "" or "  "..spec[1]),function()detail(n)end)
+      end
+    end
+    if #items==1 then add("No confirmed records") end
+  end)
+end
+local function questPage(filter)
+  local d=Collections18.library()
+  local p=d.p
+  local function detail(n)
+    local r=p.routes1912[n] or {}
+    local spec=QuestIndex1912[n]
+    local function save()p.routes1912[n]=r d.commit() detail(n)end
+    sheetPage(n,"Local checks only. Use Read Quest Log to review native completions.",function()
+      add("All quests",function()questPage(filter)end)
+      if not r.finished then add(r.started and "Pause" or "Start",function()r.started=not r.started save()end) end
+      add(r.finished and "Reopen" or "Complete",function()r.finished=not r.finished r.started=true save()end)
+      if spec[1]>0 then add("Level "..spec[1]) end
+      for i=3,2,-1 do
+        local index=0
+        if spec[i]~="" then add(i==3 and "MISSIONS" or "MATERIALS / ACCESS") end
+        for entry in spec[i]:gmatch("[^|]+")do
+          index=index+1
+          local key=(i==3 and "m" or "i")..index
+          local name=entry
+          add((r[key] and "[x] " or "[ ] ")..entry:sub(1,25),function()
+            r[key]=not r[key] r.started=true r.finished=false save() message=name
+          end,entry)
+        end
+      end
+    end)
+  end
+  sheetPage("Quests","Choose a group. Use Next for more titles. [x] is complete, + is active.",function()
+    if not filter then
+      for _,t in ipairs({"Rookgaard","Active","Complete","All","A-D","E-H","I-L","M-P","Q-T","U-Z"})do
+        local group=t
+        add(t,function()questPage(group)end)
+      end
+      return
+    end
+    add("Groups",function()questPage()end)
+    for _,k in ipairs(d.keys(QuestIndex1912))do
+      local n=k
+      local r=p.routes1912[n] or {}
+      local letter=n:gsub("^The ",""):sub(1,1):upper()
+      if filter=="All" or filter=="Rookgaard" and QuestIndex1912[n][6] or
+        filter=="Active" and r.started and not r.finished or filter=="Complete" and r.finished or
+        filter:find("-") and letter>=filter:sub(1,1) and letter<=filter:sub(3,3) then
+        add((r.finished and "[x] " or r.started and "+ " or "")..n,function()detail(n)end,n)
+      end
+    end
+    if #items==1 then add("No entries in this group") end
+  end)
+end
+
+renderSheet=function()
+  if not sheet or sheet.owner~=(Collections18 and Collections18.stashOwner()) then
+    items={} sheet={title="Reopen after login",hint="Character changed."} return
+  end
+  if sheet.content then sheet.content()
+  elseif sheet.section==1 then questPage()
+  elseif sheet.section==3 then activityPage("bosses")
+  elseif sheet.section==4 then activityPage("tasks",sheet.report and sheet.report.group)
+  elseif sheet.section==5 then outfitPage()
+  elseif sheet.section==13 then
+    sheetPage("Forge controls","Open Forge > Conversion. Auto spends dust above the threshold.",function()
+      local sections=DashboardSections191()
+      for _,w in ipairs(sections["Rarity / Forge"] or {})do mirror(w) end
+      if #items==0 then add("Main > Rarity / Forge") end
+    end)
+  elseif sheet.section==9 then shopList()
+  else
+    local report=sheet.report
+    sheetPage(report.title,"Use Back and Next to browse. Return through the left menu.",function()
+      for _,line in ipairs(report.lines)do rowText(line) end
+    end)
+  end
+end
+
 local journalVersion,journalTitle,journalHint
 local function build()
   items={}
@@ -331,7 +673,8 @@ local function build()
       end
     end
   end
-  if tab==1 then
+  if tab==12 then renderSheet()
+  elseif tab==1 then
     add("Start both",function()commands().start()end,"Start the selected route and targeting profile.")
     add("Target only",function()commands().target()end,"Stop the route and enable targeting.")
     add(aim,toggle,"Toggle TargetBot without changing the route.")
@@ -395,14 +738,52 @@ local function build()
     section("Recorder")
   elseif tab==6 then
     add("NPC shop cards",function()OpenCards1914(9)end)
+
     for _,k in ipairs({"Inventory","Supplies","Backpacks","Stash","NPC trade"}) do section(k) end
   elseif tab==7 then
     local c=Collections18
+    if c and c.library and not classic then
+      local d=c.library()
+      journalVersion=c.version()
+      journalTitle="Collections    /    1.9.16"
+      journalHint="Choose a section. Green checks indicate recorded completions."
+      if not d then add("Waiting for login") return end
+      local p=d.p
+      local function count(t,check)
+        local total=0
+        for _,v in pairs(t or {})do if not check or check(v) then total=total+1 end end
+        return total
+      end
+      local function group(caption,buttons,summary)
+        add("  "..caption)
+        for _,entry in ipairs(buttons)do add(entry[1],entry[2]) end
+        add(summary)
+        if columns==3 then for i=#buttons+3,rows do add("") end end
+      end
+      local function link(n)return function()OpenCards1914(n)end end
+      group("01    QUESTS",{
+        {"Quests",link(1)},{"Read Quest Log",readNative},{"Bot Journal",function()launchJournal(1)end},
+        {"Rewards",link(7)},{"Classic controls",function()classic=true c.resetView() build()end}
+      },function()return count(p.routes1912,function(r)return r.finished end).." quests complete"end)
+      group("02    HUNTING",{
+        {"Grizzly Tasks",link(4)},{"Bosses",link(3)},{"Bestiary",link(2)},
+        {"Suggest Hunts",link(8)},{"Task history",function()OpenCards1914(4,{group="done"})end}
+      },function()return count(p.tasks).." tracked tasks"end)
+      group("03    MATERIALS",{
+        {"Outfit Materials",link(5)},{"Stash counts",link(6)},{"NPC orders",link(9)},
+        {"Forge controls",function()OpenCards1914(13)end},{"Backpacks",function()open(10)end}
+      },function()return count(p.finished,function(x)return x end).." outfits complete"end)
+      return
+    end
     if c and c.dashboard then
       journalVersion=c.version()
       local home
       journalTitle,home,journalHint=c.dashboard(add)
-      if home then section("Collections") end
+      if home then
+        add("Outfit Materials",function()OpenCards1914(5)end)
+        add("Bosses",function()OpenCards1914(3)end)
+        section("Collections")
+      end
     else section("Collections") end
   elseif tab==8 then section("Analytics")
   elseif tab==11 then gameControls()
@@ -438,26 +819,29 @@ local function draw()
     page=1 build()
   end
   if tab==7 and Collections18 and Collections18.prepare then Collections18.prepare() end
-  local pages=math.max(1,math.ceil(#items/(2*rows)))
+  if tab==12 and sheet.owner~=(Collections18 and Collections18.stashOwner()) then
+    items={} sheet={title="Character changed",hint="Reopen the section.",owner=Collections18.stashOwner()}
+  end
+  local pages=math.max(1,math.ceil(#items/(columns*rows)))
   page=math.max(1,math.min(page,pages))
-  text(window.actionTitle,(tab==7 and journalTitle or titles[tab]).."    "..page.." / "..pages)
-  text(window.headline,(role or "Main").."   /   "..titles[tab])
+  text(window.actionTitle,(tab==12 and sheet.title or tab==7 and journalTitle or titles[tab]).."    "..page.." / "..pages)
+  text(window.headline,(role or "Main").."   /   "..(tab==12 and "TibiaBot 1.9.16" or titles[tab]))
   pcall(meters)
   local ok,line,color=pcall(liveStatus)
   if not ok then line,color="Hunt status unavailable","#ff9999" end
   text(window.live,line)
   window.live:setColor(color)
   if window.live.setTooltip then window.live:setTooltip(line) end
-  text(window.foot,message or (tab==7 and journalHint) or hints[tab])
+  text(window.foot,message or (tab==12 and sheet.hint) or (tab==7 and journalHint) or hints[tab])
   for i,n in ipairs(nav) do
     n:setColor(i==tab and "#f1cf82" or "#d6d3ce")
     text(n,(i==tab and ">  " or "")..titles[i])
   end
   for i,c in ipairs(cells) do
     local row=(i-1)%8+1
-    local index=(page-1)*2*rows+row+(i>8 and rows or 0)
+    local index=(page-1)*columns*rows+row+math.floor((i-1)/8)*rows
     local item=items[index]
-    if row>rows or not item then c:hide()
+    if i>columns*8 or row>rows or not item or item.caption=="" then c:hide()
     else
       local title=type(item.caption)=="function" and item.caption() or item.caption
       title=tostring(title or "")
@@ -465,8 +849,17 @@ local function draw()
       c:setEnabled(item.run~=nil)
       local color=title:match(" ON$") and "#88ed9d" or title:match(" OFF$") and "#ff9999"
         or (item.run and "#f4f5fa" or "#a9dafa")
+      if title:sub(1,3)=="[x]" then color="#82dea2"
+      elseif tab==12 and title:find("%d+/%d+") then color="#f2cd88" end
+      if tab==12 and title:find("^Level ") then color="#a4d6fe" end
+      if (tab==7 or tab==12) and title:sub(1,2)=="  " then
+        color=title:find("02    ") and "#8fdbbd" or title:find("03    ") and "#c5a5ec" or "#e6c182"
+      end
+      if c.setBorderColor then
+        pcall(function()c:setBorderColor(tab==12 and (title:sub(1,3)=="[x]" and "#508066" or item.run and "#656260" or "#414143") or "#555555")end)
+      end
       c:setColor(color)
-      local tip=item.tip or (title.." | "..hints[tab])
+      local tip=item.tip or (title.." | "..(tab==12 and sheet.hint or hints[tab]))
       if c.setTooltip and tooltips[i]~=tip then
         c:setTooltip(tip)
         tooltips[i]=tip
@@ -481,7 +874,8 @@ local function safeDraw()
 end
 local function click(i)
   if not active then return end
-  local item=items[(page-1)*2*rows+(i-1)%8+1+(i>8 and rows or 0)]
+  local item=items[(page-1)*columns*rows+(i-1)%8+1+math.floor((i-1)/8)*rows]
+  if tab==12 and sheet.owner~=(Collections18 and Collections18.stashOwner()) then safeDraw() return end
   if not item or not item.run then return end
   message=nil
   if not pcall(item.run) then message="Control unavailable. Use the original tab." end
@@ -494,7 +888,7 @@ local function bind()
     nav[i]=n
     local index=i
     n.onClick=function()
-      if index==7 and launchJournal and launchJournal() then return end
+      if index==7 then classic=false end
       if index==7 and Collections18 and Collections18.resetView then Collections18.resetView() end
       page,tab,message=1,index,nil
       stage="section"
@@ -502,8 +896,8 @@ local function bind()
     end
     if n.setTooltip then n:setTooltip(hints[i]) end
   end
-  for i=1,16 do
-    local c=UI.createWidget("HuntCell191",i<=8 and window.body.colA or window.body.colB)
+  for i=1,24 do
+    local c=UI.createWidget("HuntCell191",i<=8 and window.body.colA or i<=16 and window.body.colB or window.body.colC)
     local index=i
     cells[i]=c
     c.onClick=function()click(index)end
@@ -518,10 +912,10 @@ local function bind()
     if journal and journal.visible then journal.refresh() local _,line=pcall(liveStatus) text(window.live,line) else safeDraw() end
   end
   window.sizing.onClick=function()
-    cfg.large=not cfg.large
+    cfg.large=cfg.large==false
     page=1
     stage="resize"
-    if pcall(resize) then if journal and journal.visible then journal.refresh() else safeDraw() end else fallback() end
+    if pcall(resize) then if tab==7 then build() end if journal and journal.visible then journal.refresh() else safeDraw() end else fallback() end
   end
 end
 launchJournal=function(section,report)
@@ -572,12 +966,23 @@ UI.Button("Open Dashboard",function()
 end)
 function OpenCards1914(section,report)
   if not pcall(open,(section==9 or report and report.shop) and 6 or 1) then fallback() return false end
+  if section==13 or section==9 or section==10 or section==1 or section==3 or section==4 or section==5 then
+    sheet={section=section,report=report,owner=Collections18 and Collections18.stashOwner()}
+    tab,page,message=12,1,nil
+    local ok,err=pcall(build)
+    if ok then safeDraw() return true end
+    tab=1 build() message=tostring(err):sub(-65) safeDraw() return false
+  end
   if launchJournal(section,report) then return true end
   message=journalError
   safeDraw()
   return false
 end
-UI.Button("Bot Journal",function()OpenCards1914(1)end)
+UI.Button("Quests",function()OpenCards1914(1)end)
+UI.Button("Grizzly Tasks",function()OpenCards1914(4)end)
+UI.Button("Bosses",function()OpenCards1914(3)end)
+UI.Button("Outfit Materials",function()OpenCards1914(5)end)
+UI.Button("Bot Journal",function()if pcall(open) then launchJournal(1) end end)
 local logWait,logOwner
 local function scanLog()
   if not Collections18 or not Collections18.readLog then logWait=nil tell("Update collections.lua") return end
@@ -593,12 +998,13 @@ local function scanLog()
     logWait=nil tell(why or "No quest rows")
   end
 end
-UI.Button("Read Quest Log",function()
+readNative=function()
   if logWait then logWait=nil tell("Scan cancelled") return end
   logOwner=Collections18 and Collections18.stashOwner and Collections18.stashOwner()
   logWait=30
   scanLog()
-end)
+end
+UI.Button("Read Quest Log",readNative)
 UI.Button("Suggest Hunts",function()OpenCards1914(8)end)
 UI.Button("Combat controls",function()
   if not pcall(open,2) then fallback() end

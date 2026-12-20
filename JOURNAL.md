@@ -1,8 +1,8 @@
-# Bot Journal and Origins journal • 1.9.15
+# Bot Journal and Origins journal • 1.9.16
 
 ## Upgrade from 1.9.x
 
-Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.15_Rookstayer_02` under bot. Merge the matching folder from `1.9.15_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
+Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.16_Rookstayer_02` under bot. Merge the matching folder from `1.9.16_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
 
 Select the new profile, leave hunting paused and open **Main → Bot Journal** or **Open Dashboard → Collections**. The enabled Origins Lua bot is required. If the card view fails to load, check that dashboard/journal.lua, dashboard/journal.otui and collection/index.lua were copied. The classic [Collections controls](COLLECTIONS.md) are the fallback.
 
@@ -20,7 +20,7 @@ Keep dashboard/journal.png beside journal.lua. The 25 original illustrations are
 
 ## Other sections
 
-Bestiary uses region names and observed kills. Bossiary includes 319 Origins boss entries with tiers. Grizzly tracks task targets. Outfits includes 18 guides. Stash lets you correct estimated totals. Rewards lists 84 attribute objectives. Hunts shows location suggestions. Confirm loot-based estimates against game counters, especially after party hunts. Keep a separate profile for each client.
+Bestiary uses region names and observed kills. Bossiary includes 319 Origins boss entries with tiers. Grizzly tracks task targets. Outfits includes 29 guides. Stash lets you correct estimated totals. Rewards lists 84 attribute objectives. Hunts shows location suggestions. Confirm loot-based estimates against game counters, especially after party hunts. Keep a separate profile for each client.
 
 ## Coverage and sources
 
@@ -33,7 +33,7 @@ Run `lua tests/journal.lua` and `lua tests/collections.lua` from the repository 
 
 ## Finding the menu and suggestions
 
-Check **Config version 1.9.15** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
+Check **Config version 1.9.16** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
 
 With an empty character, browse locations immediately. Rookstayers see Rookgaard first. Select **Creatures**, choose a species and use **View goal** to open Bestiary. For a preset task use **Grizzly → select a task → Track**. Verify the target count against Origins. Tracking does not accept an NPC task. **Hunts → Refresh** recalculates the list. Session matches are observations from loot messages. Goal matches come from open Bestiary entries, Grizzly tasks, eligible bosses and missing materials with creature mappings. Browsing does not check access or character safety or start walking. The game quest log is not imported.
 
@@ -46,3 +46,11 @@ Press **Main → Read Quest Log**. If the game log is closed, open the game's **
 The reader checks visible English labels exposed to Lua under the Quest Log window. It ignores the footer count, unknown names, conflicting labels and hidden controls. Search filters, unloaded rows or client restrictions can limit the matches. Clear the search and enable Show Completed for the widest coverage. If the UI is unavailable, use the local cards manually. The 30-row screenshot is a test fixture only. No character progress is preloaded.
 
 **Apply done** saves matched rows explicitly marked completed. **Save done** handles one entry. **Track** starts local tracking of an unmarked row. **Details** opens the checklist. Unmarked and missing rows never clear existing completions. This does not read mission text, claim rewards, accept quests or change the native tracker. Re-scan to check for changes.
+
+## 1.9.16 quick access
+
+Main has four direct buttons for Quests, Grizzly Tasks, Bosses and Outfit Materials. The standard dashboard has a three-column Collections home with a compact fallback. Bot Journal opens the illustrated view. Use Classic controls only for older tools. The standard pages use existing dashboard widgets even if journal styles fail.
+
+Select Outfit Materials, a name and an item. Use the quantity buttons, Fill to goal or the keypad. An optional ID links bags and estimated stash deposits. Manual amounts exclude both for linked items. Missing only hides completed rows. NPC / access shows the guide. The 29 reference guides include two Rookgaard variants and 127 material lines, including partial recipes. Verify server-specific alternatives before turn-in. The guide does not claim to cover every outfit.
+
+See [the complete task and boss list](TASKS.md) for levels, points, linked bosses and history. Use Inventory → NPC shop cards → How to trade for the shop steps. Select a field and use the numeric keypad to change it. Merchant selection uses visible NPCs.

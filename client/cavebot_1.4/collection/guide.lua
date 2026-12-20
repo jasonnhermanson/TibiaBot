@@ -1,6 +1,20 @@
 -- Standard Tibia reference facts. See COLLECTIONS.md for sources and server differences.
 HuntGuide1910={
 outfits={
+ Afflicted={"Reference supplies. Check the plague quest for the order of turn-ins.",
+ "Cloth|1 Dubious piece of cloth|1 Ludicrous piece of cloth|1 Luminous piece of cloth|1 Obvious piece of cloth|1 Ominous piece of cloth|1 Voluminous piece of cloth","Addons|1 Plague bell|1 Plague mask"},
+ ["Citizen (Rook)"]={"Rookgaard version.","Backpack|100 Minotaur leather","Hat|100 Chicken feather|50 Honeycomb|1 Legion helmet"},
+ ["Druid (Rook)"]={"Rookgaard paw requirements.","Paws|50 Bear paw|50 Wolf paw"},
+ Deepling={"Liquid Black access. Check quest progress before collecting.",
+ "Trophies|1 Jaul's pearl|1 Obujos' shell|1 Tanjis' sight|1 Small golden anchor"},
+ ["Dream Warden"]={"Check the outfit quest before handing in.","Materials|1 Dream warden mask|1 Unrealized dream"},
+ Elementalist={"Rope and shovel may help with access.","Materials|20 Slime mould|1 Mage's cap|1 Elemental spikes"},
+ ["Newly Wed"]={"Wedding quest reference.","Materials|1 Wedding ring|1 Wedding outfit box"},
+ Warmaster={"The New Frontier, Children of the Revolution and Unnatural Selection.","Crests|1 Serpent crest|1 Tribal crest"},
+ Wayfarer={"Wrath of the Emperor and The Spirit Will Get You.","Materials|1 Old cape|1 Sedge hat"},
+ Yalaharian={"Check access in Yalahar.","Materials|1 Vampiric crest"},
+ ["Soil Guardian"]={"Voucher route. Tokens can be exchanged for MB and MA1. Look for MA2 in a Gnomish Supply Package.",
+ "Vouchers|1 Gnomish voucher type MB|1 Gnomish voucher type MA1|1 Gnomish voucher type MA2"},
  ["Crystal Warlord"]={"Origins. Exchange tokens at Gnomally. Use the base voucher first. Look in Gnomish Supply Packages for the final voucher.",
  "Base|20 Major crystal token","First|70 Minor crystal token","Second|1 Addon voucher"},
  Poltergeist={"Origins. At level 250, defeat The Dread Maiden, The Fear Feaster, The Unwelcome and The Pale Worm for the base.",
@@ -59,3 +73,25 @@ tasks={
  drakens={900,"Paiz the Pauperizer","draken abomination,draken elite,draken spellweaver,draken warmaster"},
  destroyer={650,"Bretzecutioner"},["undead dragon"]={400,"Zanakeph"}
 }}
+
+-- Reference brackets and Paw and Fur points. Origins can grant different access.
+local guide=HuntGuide1910
+guide.tasks["high class lizards"]={800,"Fazzrah","lizard chosen,lizard dragon priest,lizard high guard,lizard legionnaire,lizard zaogun"}
+guide.tasks.demon={6666,nil,"demon,infernal demon"}
+guide.groups={
+ {"6-49","crocodile,badger,tarantula,carniphila,stone golem,mammoth,gnarlhound,terramite,apes,thornback tortoise,gargoyle","11233322222"},
+ {"50-79","ice golem,quara scouts,mutated rat,ancient scarab,wyvern,lancer beetle,wailing widow,killer caiman,bonebeast,crystal spider,mutated tiger","22222232233"},
+ {"80-129","quara,giant spider,werewolf,nightmare,hellspawn,high class lizards,stampor,brimstone bug,mutated bat","334343332"},
+ {"130+","hydra,serpent spawn,medusa,behemoth,sea serpent,hellhound,ghastly dragon,drakens,destroyer,undead dragon,demon","34544553460"}
+}
+guide.bossInfo={["tiquandas revenge"]={"90+","Trophy Hunter"},demodras={"100+","Trophy Hunter"}}
+for _,group in ipairs(guide.groups)do
+  local i=0
+  for name in group[2]:gmatch("[^,]+")do
+    i=i+1
+    local spec=guide.tasks[name]
+    spec.level=group[1]
+    spec.points=tonumber(group[3]:sub(i,i))
+    if spec[2] then guide.bossInfo[spec[2]:lower()]={group[1],name} end
+  end
+end

@@ -157,6 +157,10 @@ local function goals(s,d)
       local info=kind=="bosses" and ((catalog[n] and "Origins tier "..catalog[n].." / " or "")..d.timer(n)) or
         kind=="book" and ("Session "..(d.session[n] or 0).." / Observed overall "..(p.kills[n] or 0)) or
         ((spec and spec[2] and "Boss: "..spec[2].." / " or "")..(rec and table.concat(rec.names,", ") or spec[3] or n))
+      if spec then info="Level "..spec.level.." / "..spec.points.." points / "..info end
+      local link=kind=="bosses" and d.guide.bossInfo[n]
+      if link then info="Level "..link[1].." / "..link[2].." / "..info end
+      if p.once16 and p.once16[kind] and p.once16[kind][n] then info="Done once / "..info end
       local input=fields("Confirmed",rec and rec.done or 0,"Goal",goal>0 and goal or "")
       if kind=="bosses" then input[5]="Cooldown min" input[6]=rec and rec.minutes or 0 end
       if kind=="tasks" and rec then input[5]="Species" input[6]=rec and table.concat(rec.names,",") or spec[3] or n end
@@ -207,12 +211,15 @@ local function goals(s,d)
             if have>=need then done=done+1 end
             total=total+1 tracked=tracked or r
             if s.parent then
-              local info=group[1].." / "..(r and ("Stash estimate "..(r.stash or 0)..". ") or "").."With ID, exclude open bags and stash from Set aside."
-              card(label,item,have.." / "..need,have>=need and "Complete" or r and "In progress" or "Not started",
+              local info=group[1].." / "..math.max(0,need-have).." left / "..(r and ("Stash estimate "..(r.stash or 0)..". ") or "").."With ID, exclude open bags and stash from Set aside."
+              card(label,item,group[1].."   "..have.." / "..need,have>=need and "Complete" or r and "In progress" or "Not started",
                 math.min(1,have/need),info,fields("Set aside",linked and linked.banked or have,"Need",need,"Item ID",linked and linked.id or ""),"Save",function(a)
                 local amt,goal,id=d.number(a[1]),d.number(a[2]),d.number(a[3])
                 if prev==false or not amt or not goal or goal<1 or (a[3]~="" and (not id or id<1 or id>65535)) then return "Check counts, item ID or duplicate labels." end
                 d.material(label,item,amt,goal,id,prev)
+              end,prev==nil and (have<need and "Fill" or "Clear") or nil,function()
+                if prev~=nil then return "Use Save for linked items." end
+                d.material(label,item,have<need and need or 0,need)
               end)
             end
           end
@@ -603,7 +610,7 @@ function Journal1912(window,back)
     if s.tab==8 and not s.hunts then s.hunts=d.hunts() end
     local w,h=pane:getWidth(),pane:getHeight()
     if w<400 or h<210 then w=window:getWidth()-32 h=window:getHeight()-133 end
-    local cols=w>=604 and 4 or 3
+    local cols=3
     local detail=h>=375 and 118 or 108
     local across=math.floor((w-58)/8)
     place(home,1,1,51,25)

@@ -594,6 +594,7 @@ refresh()
 -- The dashboard only keeps the selected view. Journal data follows the logged-in character.
 dofile("/collection/guide.lua")
 local guide=HuntGuide1910
+if not QuestIndex1912 then dofile("/collection/index.lua") end
 local view,focus,query,journalOwner,revision="home",nil,"",nil,0
 local feedback=""
 local function navigate(v,n)

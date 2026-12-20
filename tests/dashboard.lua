@@ -28,7 +28,7 @@ function UI.createWindow(name)
   w=widget()
   w.body={}
   for id in ui:gmatch("id: (%w+)") do
-    if id=="colA" or id=="colB" then w.body[id]={}
+    if id=="colA" or id=="colB" or id=="colC" then w.body[id]=widget()
     elseif id~="body" then w[id]=widget() end
   end
   w.getPosition=function(self)return self.pos end
@@ -93,13 +93,13 @@ end
 fail=nil
 rootHeight=420 button("Open Dashboard") assert(w.dead and find(sidebar,"UI: screen small"))
 rootHeight=720 button("Open Dashboard")
-assert(w.visible and #w.nav==11 and #w.cells==16 and w.width==700 and not c and not t)
+assert(w.visible and #w.nav==11 and #w.cells==24 and w.width==906 and not c and not t)
 w.hpTrack.width=400 w.mpTrack.width=400
 timers[1]()
 assert(w.hpFill.width==352 and w.mpFill.width==280 and w.hpValue.label=="88%" and w.mpValue.label=="70%")
-assert(w.sessionFrame.visible and w.menuTitle.width==189)
+assert(w.sessionFrame.visible and w.menuTitle.width==205)
 local function cell(name)find(w.cells,name):onClick()end
-cell("Check window") assert(w.foot.label:find("700 x 704"))
+cell("Check window") assert(w.foot.label:find("906 x 704"))
 cell("Start both") assert(c and t)
 cell("Targeting ON") assert(c and not t)
 w.stopHunt:onClick() assert(not c and not t and HuntPaused)
@@ -108,8 +108,8 @@ button("Restore sidebar")assert(header.visible)
 w.nav[2]:onClick() cell("Knight OFF")assert(clicks==1 and find(w.cells,"Knight ON"))
 for i=1,11 do w.nav[i]:onClick() assert(not w.dead) end
 w.nav[8]:onClick()
-w.nextPage:onClick() assert(w.cells[1].label=="Metric 17")
-w.sizing:onClick() assert(w.width==906 and w.height==704)
+assert(w.cells[17].label=="Metric 17")
+w.sizing:onClick() assert(w.width==700 and w.height==704)
 w.pos={x=200,y=99} w.dismiss:onClick() assert(not w.visible)
 button("Open Dashboard")assert(w.pos.x==200 and w.pos.y==16)
 cell("Compact sidebar")
@@ -262,6 +262,7 @@ function g_game.getLocalPlayer()return {getName=function()return "Dashboard test
 function dofile(name)return loadFile(path..name)end
 loadFile(path.."collections.lua")
 w.nav[7]:onClick()
+cell("Classic controls")
 cell("Outfit guide")
 cell("Druid")
 cell("100 x demon dust")
@@ -269,6 +270,7 @@ saveSpell("27|100")
 timers[1]()
 assert(find(w.cells,"demon dust 73 left") and w.actionTitle.label:find("Druid"))
 w.nav[7]:onClick()
+cell("Classic controls")
 cell("Quest log")
 cell("New quest")
 saveSpell("The portals\nVisit Lloyd\nFinish")
@@ -276,6 +278,7 @@ timers[1]()
 cell("[ ] Visit Lloyd")
 assert(find(w.cells,"[x] Visit Lloyd"))
 w.nav[7]:onClick()
+cell("Classic controls")
 cell("Grizzly Adams")
 cell("Task library")
 cell("Search")
@@ -294,3 +297,27 @@ button("Read Quest Log") for i=1,35 do timers[1]() end
 assert(scans==33)
 assert(find(sidebar,"Bot Journal"))
 print("PASS: Quest Log reader cancels and times out")
+button("Quests") cell("Rookgaard") assert(w.actionTitle.label:find("Quests"))
+button("Grizzly Tasks") cell("Level 80-129") cell("high class lizards  800")
+assert(find(w.cells,"Boss: Fazzrah"))
+cell("Mark done once") cell("Start tracking") cell("New round") cell("Reset to zero")
+assert(find(w.cells,"[x] Done once"))
+button("Bosses") cell("Level 80-129") cell("fazzrah") cell("Mark done once")
+button("Bosses") cell("Done once") assert(find(w.cells,"[x] fazzrah"))
+button("Outfit Materials") cell("Druid  0/6") cell("demon dust  27/100") cell("+10")
+assert(find(w.cells,"demon dust  37/100"))
+cell("demon dust  37/100") cell("Fill to goal")
+assert(find(w.cells,"[x] demon dust  100/100"))
+loadFile(path.."trade.lua")
+button("Shop guide") cell("New buy   Create order") cell("Item ID  ") cell("2") cell("6") cell("8") cell("Apply")
+cell("Target  ") cell("1") cell("0") cell("Apply") cell("Max per item  ") cell("5") cell("Apply") cell("Save order")
+assert(storage.shop175.orders=="buy,268,10,5")
+print("PASS: standard dashboard quest groups, history, outfit counts and NPC keypads")
+
+rootWidth,rootHeight=1200,800
+storage.dashboard191.large=true
+button("Open Dashboard") w.nav[7]:onClick()
+assert(w.cells[1].label=="  01    QUESTS" and w.cells[9].label=="  02    HUNTING" and w.cells[17].label=="  03    MATERIALS")
+cell("Task history") assert(find(w.cells,"[x] high class lizards  800"))
+w.nav[7]:onClick() cell("Outfit Materials") assert(find(w.cells,"Druid  1/6"))
+print("PASS: three-column landing, history and outfit navigation")
