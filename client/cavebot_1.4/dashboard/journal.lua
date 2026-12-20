@@ -12,6 +12,7 @@ local icons={ -- hand-drawn 9x9 silhouettes
  {"000111000","011111110","110010011","110111011","110010011","011111110","001111100","011000110","110000011"},
  {"000010000","001111100","010010010","010011010","110111011","010110010","010010010","001111100","000010000"}
 }
+colors[9]="#e8bc69" colors[10]="#9cd0dc"
 local function title(s)return (s:gsub("^%l",string.upper))end
 local function parts(s)
   local a={}
@@ -158,7 +159,7 @@ local function goals(s,d)
         ((spec and spec[2] and "Boss: "..spec[2].." / " or "")..(rec and table.concat(rec.names,", ") or spec[3] or n))
       local input=fields("Confirmed",rec and rec.done or 0,"Goal",goal>0 and goal or "")
       if kind=="bosses" then input[5]="Cooldown min" input[6]=rec and rec.minutes or 0 end
-      if kind=="tasks" then input[5]="Species" input[6]=rec and table.concat(rec.names,",") or spec[3] or n end
+      if kind=="tasks" and rec then input[5]="Species" input[6]=rec and table.concat(rec.names,",") or spec[3] or n end
       local draft=s.tab==2 and s.read and s.read[n]
       if draft then
         input[2]=draft[1] input[4]=draft[2]
@@ -174,7 +175,7 @@ local function goals(s,d)
           next.minutes=d.number(a[3])
           if not next.minutes or next.minutes>525600 then return "Check cooldown minutes." end
         elseif kind=="tasks" then
-          next.names=d.split(a[3],",")
+          next.names=d.split(rec and a[3] or spec[3] or n,",")
           for _,v in ipairs(next.names) do if not d.valid(v) then return "Check species names." end end
         end
         set[n]=next
@@ -254,8 +255,37 @@ local function goals(s,d)
         p.ap1912=p.ap1912 or {} p.ap1912[n]=v
        end)
     end
-  else
-    for i,r in ipairs(s.hunts or {})do card(i,r[1],r[2].." goals","Suggested",0,r[3]) end
+  elseif s.tab==8 then
+    if s.parent then
+      for _,speciesName in ipairs(s.location or {})do
+        local mob=speciesName
+        local entry=p.book[mob]
+        card(mob,mob,(d.session[mob] or 0).." this session",entry and "Tracked" or "Browse",0,
+          "Open this creature in Bestiary to confirm progress or set a goal. Regional lists may cover several caves.",
+          nil,"View goal",function()
+            s.tab=2 s.parent=nil s.selected=nil s.query=mob s.page=1 s.filter=1 s.read=nil
+          end)
+      end
+    else
+      for _,r in ipairs(s.hunts or {})do
+        local location,mobs=r[1],r[5]
+        local count=r[2]>0 and r[2].." goals" or r[4]>0 and r[4].." seen species" or #mobs.." species"
+        local row=card(location,location,count,r[2]>0 and "Matched" or "Browse",0,r[3],nil,"Creatures",function()
+          s.location=mobs open(location)
+        end)
+        row.search=table.concat(mobs," ")
+      end
+    end
+  elseif s.tab==9 then
+    Shop175.cards(card,fields)
+  elseif s.tab==10 then
+    for i,text in ipairs(s.report.lines)do
+      local line=tostring(text)
+      local id=tonumber(line:match("^%a+ %d+ x (%d+)") or line:match("^%a+ (%d+) .* @ "))
+      local key=line:match("^Total ") and line or id and "Item "..id or "Entry "..i
+      local row=card(i,key,s.report.title,"Review",0,line)
+      row.itemId=id
+    end
   end
   return list
 end
@@ -289,10 +319,10 @@ local subjects={
  {22,"map","island","journey","travel","explor","expedition","desert","cave","path"},
  {1,"tome","book","knowledge","library","spell"},{17,"bag","pack","supplies"}
 }
-local defaults={1,11,23,16,18,17,21,22}
+local defaults={1,11,23,16,18,17,21,22,21,1}
 local function picture(s,row)
   local n=row.name:lower()
-  local item=s.tab==6 and tonumber(row.key) or
+  local item=row.itemId or s.tab==6 and tonumber(row.key) or
     (row.inputs[5]=="Item ID" and tonumber(row.inputs[6]))
   local fallback=defaults[s.tab]
   if s.tab==1 and s.parent and row.key:sub(1,1)=="i" or s.tab==5 and s.parent then fallback=17 end
@@ -421,7 +451,7 @@ function Journal1912(window,back)
   end
   local function selectTab(i)
     s.tab=i s.parent=nil s.selected=nil s.page=1 s.filter=1 s.query="" s.draft=nil s.read=nil s.new=nil
-    s.hunts=nil changed() paint(search,"")
+    s.location=nil s.hunts=nil changed() paint(search,"")
   end
   local function bind(w,fn)
     w.onClick=function()
@@ -483,7 +513,9 @@ function Journal1912(window,back)
       s.draft=s.data.stash()
       if not s.draft then s.notice="Open the game stash. No readable quantities." return end
       s.filter=3 s.page=1
-    elseif s.tab==8 then s.hunts=s.data.hunts()
+    elseif s.tab==8 then
+      s.hunts=s.data.hunts() s.page=1 s.filter=1 s.query="" choose(nil) paint(search,"")
+    elseif s.tab==9 or s.tab==10 then selectTab(1) return
     else s.filter=3 s.page=1 end
     changed()
   end
@@ -500,7 +532,9 @@ function Journal1912(window,back)
     end
     for i=1,3 do inputs[i]=new("Input") labels[i]=new("Text") end
     paint(home,"Menu") bind(home,back)
-    bind(filter,function()s.filter=s.filter%(s.tab==1 and not s.parent and 5 or 4)+1 s.page=1 choose(nil) end)
+    bind(filter,function()
+      if s.tab==8 then s.filter=s.filter==1 and 2 or 1 s.page=1 choose(nil) return end
+      s.filter=s.filter%(s.tab==1 and not s.parent and 5 or 4)+1 s.page=1 choose(nil) end)
     bind(extra,tool)
   bind(utility,function()
     if s.tab==1 then
@@ -558,8 +592,9 @@ function Journal1912(window,back)
     show(utility,s.tab~=1 or not s.parent)
     place(extra,w-102,34,96,23)
     place(heading,fx+187,34,w-fx-291,23)
-    paint(filter,modes[s.filter].."  +")
-    paint(extra,s.parent and "Return" or s.tab<=4 and "+ New" or s.tab==6 and "Read stash" or s.tab==8 and "Refresh" or "Active")
+    show(filter,s.tab<9 and not (s.tab==8 and s.parent))
+    paint(filter,s.tab==8 and (s.filter==1 and "All places" or "Matches") or modes[s.filter].."  +")
+    paint(extra,s.parent and "Return" or s.tab<=4 and "+ New" or s.tab==6 and "Read stash" or s.tab==8 and "Refresh" or s.tab>=9 and "Quests" or "Active")
     local space=h-detail-70
     local rows=space>=194 and 2 or 1
     local size=rows*cols
@@ -578,6 +613,7 @@ function Journal1912(window,back)
     for _,r in ipairs(s.list) do
       local match=s.filter==5 and r.rook or s.filter==1 or s.filter==2 and r.state=="Not started" or s.filter==4 and r.state=="Complete"
         or s.filter==3 and r.state~="Not started" and r.state~="Complete"
+      if s.tab==8 then match=s.filter==1 or r.state=="Matched" end
       if match and (q=="" or (r.name.." "..r.info.." "..(r.search or "")):lower():find(q,1,true)) then if q~="" and r.name:lower()==q then table.insert(items,1,r) else items[#items+1]=r end end
     end
     local pages=math.max(1,math.ceil(#items/size))
@@ -586,7 +622,7 @@ function Journal1912(window,back)
     heading:setColor("#ecd395")
     show(empty,#items==0)
     place(empty,12,70,w-24,38)
-    paint(empty,"No results. Clear search, change the filter or add a new entry.")
+    paint(empty,s.tab==8 and "No matches. Clear filters or track a Bestiary or Grizzly goal." or "No results. Clear search, change the filter or add a new entry.")
     local first=(s.page-1)*size
     local active=s.new
     for i=1,size do local r=items[first+i] if not active and r and r.key==s.selected then active=r end end
@@ -627,7 +663,7 @@ function Journal1912(window,back)
     place(frame,2,top,w-4,detail-2)
     place(name,10,top+5,w-20,18)
     name:setColor(colors[s.tab])
-    paint(name,(s.parent and active and active.name~=s.parent and s.parent.."   /   " or "")..(active and active.name or sections[s.tab]))
+    paint(name,(s.parent and active and active.name~=s.parent and s.parent.."   /   " or "")..(active and active.name or sections[s.tab] or (s.report and s.report.title) or "NPC shop"))
     local detailText=active and active.info or "Search by name or select a different section."
     local max=math.floor((w-25)/7)
     local firstLine=detailText:sub(1,max)
@@ -654,7 +690,7 @@ function Journal1912(window,back)
     end
     if active and s.bound~=active.key then s.originalCount=active.count end
     s.bound=active and active.key
-    paint(window.foot,s.notice or (s.tab==1 and "Search by name or item. Start tracks locally. Origins opens access routes." or
+    paint(window.foot,s.notice or s.tab==8 and s.hunts.hint or s.tab==10 and s.report.title.."  /  "..#s.report.lines.." rows. Select a card to review." or s.tab==9 and "NPC shop. Saving edits the plan only. Preview and confirm in Inventory." or (s.tab==1 and "Search by name or item. Start tracks locally. Origins opens access routes." or
       "Select a card for details. Estimates use local observations. Back and Next change pages."))
   end
   local function restore()
@@ -666,12 +702,14 @@ function Journal1912(window,back)
   end
   function s.close()restore()end
   function s.refresh()
-    if s.visible then if s.tab~=1 or s.parent or s.owner~=Collections18.stashOwner() then s.list=nil end redraw() end
+    if s.visible then if s.tab<8 and (s.tab~=1 or s.parent) or s.owner~=Collections18.stashOwner() then s.list=nil end redraw() end
   end
   function s.turn(n)s.page=s.page+n choose(nil) redraw()end
-  function s.open()
+  function s.open(section,report)
+    s.report=report
     s.visible=true pane:show() pane:raise()
-    selectTab(1) redraw()
+    s.owner=Collections18.stashOwner()
+    selectTab(section or 1) redraw()
   end
   local ok,err=pcall(setup)
   if not ok then pane:destroy() error(err) end

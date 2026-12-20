@@ -46,6 +46,58 @@ local function parse(text)
   end
   return rows
 end
+-- Local order editor. The existing preview and confirmation own all transactions.
+function T.cards(card,fields)
+  local original=cfg.orders
+  local rows,err=parse(original)
+  local function locked()
+    if job or route then return "Stop the trade or disarm first." end
+    if original~=cfg.orders then return "Orders changed. Reopen the shop." end
+  end
+  local function update(side,id,quantity,price,previous)
+    local problem=locked()
+    if problem then return problem end
+    local lines={}
+    for _,r in ipairs(rows)do
+      if r.id~=previous then lines[#lines+1]=table.concat({r.side,r.id,r.n,r.price},",") end
+    end
+    if side then
+      for _,v in ipairs({id,quantity,price})do
+        if not v:match("^%d+$") then return "Enter whole numbers in all three boxes." end
+      end
+      lines[#lines+1]=table.concat({side,id,quantity,price},",")
+    end
+    local value=table.concat(lines,"\n")
+    local valid=parse(value)
+    if not valid then return "Check ID, quantity and price. Only one order per ID." end
+    preview=nil cfg.orders=value note(#valid.." orders saved")
+  end
+  card("limits","Shop settings","Budget "..cfg.budget,"Edit limits",0,
+    "Pause hunting and open carried bags. Zero budget disables buys. Use Inventory to preview and confirm orders.",
+    fields("Spend limit",cfg.budget,"Merchant",cfg.npc),"Save",function(a)
+      local problem=locked()
+      if problem then return problem end
+      if not a[1]:match("^%d+$") or tonumber(a[1])>1000000000 or #a[2]>64 or a[2]:find("%c") then return "Check budget and merchant." end
+      cfg.budget=tonumber(a[1]) cfg.npc=a[2] preview=nil paint() note("Limits saved")
+    end)
+  if not rows then card("invalid","Check orders",err,"Read only",0,"Repair invalid orders in the original list editor.") return end
+  local function order(side,r)
+    local buy=side=="buy"
+    local id=r and r.id
+    local row=card(id or side,id and (side.." #"..id) or "New "..side,
+      r and (r.n.." @ "..r.price) or "Create order",buy and "Buy" or "Sell",0,
+      buy and "Buy up to the target quantity at or below the maximum unit price. Saving only updates the plan." or
+      "Keep this many. Sell extra units at or above the minimum price. Saving only updates the plan.",
+      fields("Item ID",id or "",buy and "Target" or "Keep",r and r.n or "",buy and "Max per item" or "Min per item",r and r.price or ""),
+      "Save order",function(a)return update(side,a[1],a[2],a[3],id)end,
+      id and "Remove" or nil,function()return update(nil,nil,nil,nil,id)end)
+    row.itemId=id
+  end
+  order("buy") order("sell")
+  for _,r in ipairs(rows)do order(r.side,r) end
+  card("route","Restocking","Route guide","Manual setup",0,
+    "TBHunt > hunt > restock check > jump TBHunt > TBShop > merchant > restock buy > return > jump TBHunt. Arm only after checking the route.")
+end
 local function snapshot(auto)
   if g_game.getAttackingCreature() then return nil,"In combat" end
   if auto then
@@ -116,6 +168,15 @@ local function make(side,auto,budget)
   return p
 end
 local function show(title,lines)
+  if OpenCards1914 and #lines>0 then
+    local copy={}
+    for i,line in ipairs(lines)do copy[i]=line end
+    if title:match("^Preview ") and copy[#copy]:match("^Total ") then
+      local total=table.remove(copy)
+      table.insert(copy,1,total)
+    end
+    if OpenCards1914(10,{title=title,lines=copy,shop=true}) then return end
+  end
   UI.MultilineEditorWindow(table.concat(lines,"\n"),{title=title,description="Review only. Edits discarded."},function()end)
 end
 local function review(side)
@@ -188,6 +249,7 @@ local function edit(title,initial,desc,save)
   end)
 end
 UI.Button("Shop orders",function()
+  if OpenCards1914 and parse(cfg.orders) and OpenCards1914(9) then return end
   edit("One order per item ID",cfg.orders,"buy,ID,target,max price or sell,ID,keep,min price",function(text)
     local rows,err=parse(text)
     if not rows then return note(err) end
@@ -196,6 +258,7 @@ UI.Button("Shop orders",function()
   end)
 end)
 UI.Button("Spend limit",function()
+  if OpenCards1914 and parse(cfg.orders) and OpenCards1914(9) then return end
   edit("Maximum spend",tostring(cfg.budget),"Manual batch or entire armed route session. Zero disables buying.",function(text)
     local v=tonumber(text:match("^%s*(%d+)%s*$"))
     if not v or v>1000000000 then return note("Check budget") end
@@ -351,6 +414,7 @@ function T.waypoint(kind)
   return result
 end
 UI.Button("Merchant name",function()
+  if OpenCards1914 and parse(cfg.orders) and OpenCards1914(9) then return end
   edit("Restock merchant",cfg.npc,"Exact NPC name. Only one NPC may be within three tiles.",function(text)
     local name=text:match("^%s*(.-)%s*$")
     if #name>64 or name:find("%c") then return note("Check NPC name") end
@@ -376,6 +440,7 @@ UI.Button("Check route",function()safe(function()
 end)end)
 arm=UI.Button("Restock OFF",function()safe(armRoute)end)
 UI.Button("Shop guide",function()
+  if OpenCards1914 and parse(cfg.orders) and OpenCards1914(9) then return end
   show("NPC trade",{
     "Open carried bags and pause the hunt. Close loot and depot windows.",
     "Manual trade uses the current shop. Review prices, set a budget and preview one side.",

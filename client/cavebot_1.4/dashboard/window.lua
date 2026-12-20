@@ -394,6 +394,7 @@ local function build()
     add(function()return "Waypoints "..CaveBot.actionList:getChildCount()end)
     section("Recorder")
   elseif tab==6 then
+    add("NPC shop cards",function()OpenCards1914(9)end)
     for _,k in ipairs({"Inventory","Supplies","Backpacks","Stash","NPC trade"}) do section(k) end
   elseif tab==7 then
     local c=Collections18
@@ -484,7 +485,7 @@ local function click(i)
   if not item or not item.run then return end
   message=nil
   if not pcall(item.run) then message="Control unavailable. Use the original tab." end
-  if active then safeDraw() end
+  if active and not (journal and journal.visible) then safeDraw() end
 end
 local function bind()
   nav,cells,tooltips={},{},{}
@@ -523,17 +524,17 @@ local function bind()
     if pcall(resize) then if journal and journal.visible then journal.refresh() else safeDraw() end else fallback() end
   end
 end
-launchJournal=function()
+launchJournal=function(section,report)
   if not (Collections18 and Collections18.library) then return false end
   local ok=pcall(function()
     if not journal then
       if not Journal1912 then dofile("/dashboard/journal.lua") end
-      journal=Journal1912(window,function()page,tab,message=1,1,nil build() safeDraw() end)
+      journal=Journal1912(window,function()page,message=1,nil build() safeDraw() end)
     end
-    journal.open()
+    journal.open(section,report)
   end)
   if not ok and journal then journal.close() end
-  return ok and journal.visible
+  return ok and journal and journal.visible
 end
 open=function(initial)
   if journal then journal.close() end
@@ -564,6 +565,13 @@ end
 UI.Button("Open Dashboard",function()
   if not pcall(open) then fallback() end
 end)
+function OpenCards1914(section,report)
+  if not pcall(open,(section==9 or report and report.shop) and 6 or 1) then fallback() return false end
+  if launchJournal(section,report) then return true end
+  message="Card view unavailable. Check dashboard and collection files."
+  safeDraw()
+  return false
+end
 UI.Button("Quest Tracker",function()
   if not pcall(open) then return fallback() end
   if not launchJournal() then
@@ -571,6 +579,7 @@ UI.Button("Quest Tracker",function()
     if pcall(build) then safeDraw() else fallback() end
   end
 end)
+UI.Button("Suggest Hunts",function()OpenCards1914(8)end)
 UI.Button("Combat controls",function()
   if not pcall(open,2) then fallback() end
 end)

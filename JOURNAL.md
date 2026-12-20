@@ -1,8 +1,8 @@
-# Quest Tracker and Origins journal • 1.9.13
+# Quest Tracker and Origins journal • 1.9.14
 
 ## Upgrade from 1.9.x
 
-Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.13_Rookstayer_02` under bot. Merge the matching folder from `1.9.13_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
+Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.14_Rookstayer_02` under bot. Merge the matching folder from `1.9.14_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
 
 Select the new profile, leave hunting paused and open **Main → Quest Tracker** or **Open Dashboard → Collections**. The enabled Origins Lua bot is required. If the card view fails to load, check that dashboard/journal.lua, dashboard/journal.otui and collection/index.lua were copied. The classic [Collections controls](COLLECTIONS.md) are the fallback.
 
@@ -30,3 +30,11 @@ The reference catalog includes 363 quest and event titles, 207 with item or acce
 - Tibia Origins Wiki contributors supplied [quest changes](https://tibia-origins.fandom.com/wiki/Quests), [boss tiers](https://tibia-origins.fandom.com/wiki/Bosses) and [attribute objectives](https://tibia-origins.fandom.com/wiki/Quest_Attribute_Rewards). Origins-specific notes take priority where available. Wiki-derived data was filtered, condensed and reorganized for cards. Adapted Origins wiki material in collection/index.lua is shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 Run `lua tests/journal.lua` and `lua tests/collections.lua` from the repository root. Simulated widgets test interactions and storage. Check actual font widths, focus and window fit in Origins before hunting.
+
+## Finding the menu and suggestions
+
+Check **Config version 1.9.14** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Quest Tracker** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
+
+With an empty character, browse locations immediately. Rookstayers see Rookgaard first. Select **Creatures**, choose a species and use **View goal** to open Bestiary. For a preset task use **Grizzly → select a task → Track**. Verify the target count against Origins. Tracking does not accept an NPC task. **Hunts → Refresh** recalculates the list. Session matches are observations from loot messages. Goal matches come from open Bestiary entries, Grizzly tasks, eligible bosses and missing materials with creature mappings. Browsing does not check access or character safety or start walking. The game quest log is not imported.
+
+Open **Dashboard → Inventory → NPC shop cards**. Use Shop settings, New buy or New sell. Saving updates the order plan. Return via Menu and use Inventory to preview and confirm. The classic editors remain available as a fallback when the journal cannot be opened.

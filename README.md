@@ -1,4 +1,4 @@
-# TibiaBot • 1.9.13 • [Quest Tracker and Origins journal](JOURNAL.md)
+# TibiaBot • 1.9.14 • [Quest Tracker and Origins journal](JOURNAL.md)
 
 [Outfits, tasks and quests](COLLECTIONS.md) · [Game Interface](DASHBOARD.md#game-interface)
 

@@ -1,5 +1,6 @@
 # NPC trade and restocking • 1.7.6 preview
 
+In 1.9.14 use **Dashboard → Inventory → NPC shop cards** for settings and order forms. The line format below applies to the fallback editor. See [the journal](JOURNAL.md#finding-the-menu-and-suggestions).
 ## Install over 1.7.4
 
 Close Origins and back up the profile. Merge the contents of the matching class folder in the update into the existing profile. Preserve the cavebot and classes subfolders. Leave storage and your route and target profiles intact. The stock cavebot_1.4 folder has a separate patch. Custom slot numbers should keep their current control.lua. For a clean install, extract the individual profile into bot so main.lua is directly inside the versioned class folder. The complete bundle contains five separate profiles. No 1.7.5 install is required.

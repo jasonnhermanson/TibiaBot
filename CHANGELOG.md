@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.14
+
+- Add Main → Suggest Hunts with a location browser for empty profiles, session matches, Rookgaard priority and creature links. Grizzly presets supply the species list on first tracking.
+- Route classic guide buttons and NPC order editors into cards. Preserve trade preview, manual confirmation and fallback editors. No server quest log sync.
+
 ## 1.9.13
 
 - Add 25 original journal illustrations and client item previews for linked IDs. Observe visible monsters while browsing Bestiary and Bossiary for session portraits. Keep the small emblems for clients missing artwork APIs.

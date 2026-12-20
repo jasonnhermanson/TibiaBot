@@ -131,6 +131,15 @@ if logs then
 end
 
 local function show(title,lines)
+  if OpenCards1914 and #lines>0 then
+    local copy={}
+    for i,line in ipairs(lines)do copy[i]=line end
+    if title:match("^Preview ") and copy[#copy]:match("^Total ") then
+      local total=table.remove(copy)
+      table.insert(copy,1,total)
+    end
+    if OpenCards1914(10,{title=title,lines=copy,shop=false}) then return end
+  end
   if #lines==0 then lines[1]="No entries yet." end
   UI.MultilineEditorWindow(table.concat(lines,"\n"),{title=title,description="Snapshot. Edits here are discarded."},function()end)
 end
@@ -149,9 +158,13 @@ local function refresh()
     if switch.setColor then switch:setColor(filter and "#77ff99" or "#ff8585") end
   end
 end
+local cardLinks={["Suggest hunts"]=8,["Grizzly tasks"]=4,["Task report"]=4,["Edit Bestiary"]=2,
+  ["Bestiary report"]=2,["Collection guide"]=1,["Outfit materials"]=5,["Material report"]=5,
+  ["Edit bosses"]=3,["Boss report"]=3}
 local function button(title,fn)
   return UI.Button(title,function()
     if not current() then return note:setText("Offline") end
+    if cardLinks[title] and OpenCards1914 and OpenCards1914(cardLinks[title]) then return end
     local ok=pcall(fn)
     if not ok then note:setText("Read unavailable") end
   end)
@@ -432,7 +445,22 @@ local function recommend(cards)
       for _,mob in ipairs(r.names) do want(mob,"item "..r.id) end
     end
   end
-  if #keys(wants)==0 then return note:setText("No open goals") end
+  local browse=type(cards)=="table"
+  local rook=storage.combat15 and storage.combat15.slot==6
+  if not browse and not next(wants) then return note:setText("No open goals") end
+  local placesSeen={}
+  local function explore(name,mobs)
+    if placesSeen[name] then return end
+    placesSeen[name]=true
+    local recent,other={},{}
+    for _,mob in ipairs(mobs)do
+      local bucket=session[mob] and recent or other
+      bucket[#bucket+1]=mob
+    end
+    local info=(#recent>0 and "Session matches: "..table.concat(recent,", ")..". " or "")..
+      "Creatures: "..table.concat(other,", ",1,math.min(7,#other))..(#other>7 and "..." or "")
+    cards[#cards+1]={name,0,info,#recent,mobs}
+  end
   local found,lines={},{}
   local function rank(title,places)
     local rows={}
@@ -448,17 +476,40 @@ local function recommend(cards)
     end
     table.sort(rows,function(a,b) if a[2]==b[2] then return a[1]<b[1] end return a[2]>b[2] end)
     lines[#lines+1]=title
-    if type(cards)=="table" then for _,r in ipairs(rows) do cards[#cards+1]=r end end
+    if browse then
+      for _,r in ipairs(rows) do
+        r[3]="Goal matches: "..r[3]
+        r[5]=places[r[1]]
+        cards[#cards+1]=r placesSeen[r[1]]=true
+      end
+    end
     for _,r in ipairs(rows) do lines[#lines+1]=r[2].." goals | "..r[1].." | "..r[3] end
   end
   local spots,regions={},{}
   for name,list in pairs(locations) do spots[name]=list end
   for name,r in pairs(profile.spots) do spots["My spot - "..name]=r.names end
   for name,list in pairs(CollectionRegions18) do regions[name]=split(list,",") end
+  if rook and regions.Rookgaard then
+    spots.Rookgaard=regions.Rookgaard
+    regions.Rookgaard=nil
+  end
   rank("Hunt suggestions",spots)
   rank("Regional leads (may span multiple caves)",regions)
   for _,n in ipairs(keys(wants)) do if not found[n] then lines[#lines+1]="Unmapped: "..n end end
-  if type(cards)~="table" then show("Goal matches",lines) end
+  if browse then
+    local hit=#cards>0
+    for name,mobs in pairs(spots)do explore(name,mobs) end
+    for name,mobs in pairs(regions)do explore(name,mobs) end
+    table.sort(cards,function(a,b)
+      if rook and (a[1]=="Rookgaard")~=(b[1]=="Rookgaard") then return a[1]=="Rookgaard" end
+      if a[2]~=b[2] then return a[2]>b[2] end
+      if (a[4] or 0)~=(b[4] or 0) then return (a[4] or 0)>(b[4] or 0) end
+      return a[1]<b[1]
+    end)
+    cards.hint=hit and "Matches use tracked goals. Browse cards are examples. No automatic travel." or
+      (next(wants) and "No mapped goals. Browse locations or change your tracked creatures." or
+      "Browsing only. Track a Bestiary or Grizzly goal for matches. No quest log sync.")
+  else show("Goal matches",lines) end
 end
 button("Suggest hunts",recommend)
 button("Collection guide",function()
