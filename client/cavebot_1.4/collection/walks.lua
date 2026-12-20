@@ -1,4 +1,4 @@
--- Standard Rookgaard. Adapted from the corresponding TibiaWiki quest pages.
+-- Standard Tibia. Adapted from the corresponding TibiaWiki quest pages.
 -- CC BY-SA 3.0, links in JOURNAL.md. Keep step IDs stable across revisions.
 QuestWalk18={
  ["Doublet Quest"]={
@@ -123,3 +123,257 @@ QuestWalk18={
   {"tom","Visit Tom the tanner.","Say hi / addon."},
   {"trade","Say paws / yes.","Check the Druid addon."}}
 }
+
+-- Area and availability labels are shared by both quest views.
+local areas={
+ ["Child of Destiny"]="Festival",
+ ["Dawnport Quest"]="Dawnport",
+ ["Sanctuary of the Lizard God Quest"]="Dawnport",
+ ["Tutorial"]="Dawnport",
+ ["The Beginning"]="Legacy",
+ ["Torch Quest"]="Legacy",
+ ["Brave New World"]="Legacy"
+}
+function QuestWalkArea19(name)
+  return areas[name] or (QuestIndex1912[name][6] and "Rookgaard" or "Mainland")
+end
+
+QuestWalk18["Captain Iglues Treasure Quest"]={
+ {"pack","Bring rope and heals.","Pack 2 antidotes."},
+ {"tower","Poison spider tower","32058, 32091, 7"},
+ {"south","Go down. Head south","into the first hole."},
+ {"rope","Rope up to the east.","Take the north hole."},
+ {"gas","Pass spiders and both","gas tiles northwest."},
+ {"next","Go down past 3 spiders.","Follow passage down."},
+ {"stairs","At stone walls take","stairs. Kill 2 skeletons."},
+ {"loot","Use right quest chest","for 2 salmon."},
+ {"extra","Left chest is a spawn.","Letter and fish may vary."},
+ {"return","Retrace to Academy.","Ask Amber about salmon."}}
+QuestWalk18["Child of Destiny"]={
+ {"neill","Festival only. Neill","offers sword and shield."},
+ {"fight","Fight party skeletons.","See Tylius for a staff."},
+ {"staff","Test staff in his tent.","Get 3 meat east of it."},
+ {"shanoya","Ask Shanoya. Take","3 spears in her tent."},
+ {"spear","Test on skeletons.","Meet Salbra for wave."},
+ {"fire","Try Practise Fire Wave.","Say proceed for runes."},
+ {"missile","Test missile runes.","Get mana behind her."},
+ {"heal","Say proceed. Expect","85 damage. Try healing."},
+ {"exit","Leave east. Going north","past fence is one-way."},
+ {"choice","Staying on Rook? Stop.","Check travel rules first."},
+ {"ship","Mainland only. Choose","vocation and board Kurt."},
+ {"bag","Open ship chest for","stone and paper."}}
+QuestWalk18["Dawnport Quest"]={
+ {"prep","Pack rope, shovel,","rod, worm and heals."},
+ {"morris","Mr Morris above Inigo","at Adventurer's Outpost."},
+ {"paper","Amulet clue under post","by far south skeleton."},
+ {"beach","Leave by Druid ramp.","Head east then south."},
+ {"dig","Dig 3 times on beach","32089, 31937, 7"},
+ {"amulet","Return strange amulet.","Tell Morris: amulet."},
+ {"trolls","South ramp troll cave.","Kill 20 Mountain Trolls."},
+ {"book","Lowest floor, NW end.","Skip ladders. Go east."},
+ {"bridge","Cross bridge to chest","32060, 31800, 10"},
+ {"log","Take torn log book.","Report log book / trolls."},
+ {"goblin","East ramp hole, then","second hole southeast."},
+ {"foot","Kill 20 Muglex Clan","Footmen. Report goblins."},
+ {"west","West Sorcerer ramp.","Descend west to ground."},
+ {"plant","Near west mino cave","use Dawnfire Herb Plant."},
+ {"mino","Enter west mino cave.","Kill 20 Mino Bruisers."},
+ {"report","Tell Morris: herbs,","then minotaur."},
+ {"lake","West ramp, north past","bridge. Take water ramp."},
+ {"woblin","Ask Woblin: precious,","then reward. Use rod."},
+ {"fish","Fish up Old Nasty.","Trade for key 0010."},
+ {"dorm","Top floor SE dorm.","Spare key under book."},
+ {"key","Carry just one key.","Tell Morris: key."},
+ {"end","Check all 7 reports.","Each pays 50 gold."}}
+QuestWalk18["Sanctuary of the Lizard God Quest"]={
+ {"prep","Pack rope, machete,","pick and poison heals."},
+ {"beach","South down two ramps.","Beach 32098, 31930, 7"},
+ {"cracks","Pick cracks to enter.","Cut grass with machete."},
+ {"snake","Go far southeast.","Kill sacred snakes."},
+ {"eggs","Loot sacred snake eggs.","Use them on altar."},
+ {"gate","Enter teleport. Cross","gas heading northeast."},
+ {"helm","Search dead human","for legion helmet."},
+ {"exit","Return via teleport.","Leave the cave."}}
+QuestWalk18["Tutorial"]={
+ {"start","If offered at creation","choose the tutorial."},
+ {"dagger","Move to lit square.","Equip ground dagger."},
+ {"fight","Kill and loot wounded","cave draptor."},
+ {"meat","Talk to Menesto.","Eat meat after trade."},
+ {"rope","Click shown NPC word.","Take rope, ladder west."},
+ {"exit","Rope up. Take crystal","portal below outpost."}}
+QuestWalk18["The Beginning"]={
+ {"old","Retired tutorial only.","Go east up beach ramp."},
+ {"santiago","Speak with Santiago.","Get coat and club."},
+ {"roach","Kill 3 cellar roaches.","Loot 3 legs and report."},
+ {"wood","Ask Zirella about wood.","Use nearby dead tree."},
+ {"cart","Move branch to cart.","Report at green sparks."},
+ {"shovel","Take shovel indoors.","Dig east stone pile."},
+ {"rope","Take rope from box.","Rope back out."},
+ {"carlos","See Carlos. Close","outfit dialog."},
+ {"meat","Hunt deer or rabbit.","Sell meat to Carlos."},
+ {"bridge","Cross bridge to Rook.","Check log for next part."}}
+QuestWalk18["Brave New World"]={
+ {"legacy","Legacy skip path only.","Find Santiago by ramp."},
+ {"skip","Only if skipping, say","skip tutorial."},
+ {"log","At temple check gear","and log. Stay level 1."}}
+QuestWalk18["Torch Quest"]={
+ {"legacy","Removed in 2011.","Only if restored locally."},
+ {"entry","Academy basement.","North through 2 doors."},
+ {"wall","If wall blocks path,","use nearby lever."},
+ {"rat","North through 2 doors.","Defeat the rat."},
+ {"chest","Open chest. Allow 5 oz","for torch in bag or belt."}}
+QuestWalk18["The Rookie Guard"]={
+ {"prep","Pack rope and shovel.","Start before level 6."},
+ {"old","1. Legacy bridge only","Scripted demon defeat."},
+ {"asralius","Legacy: see Asralius.","Loot blue chest."},
+ {"start","2. Dawnport starts here.","Academy: ask Vascalir."},
+ {"stone","Barn north of Tom.","Use cellar stone pile."},
+ {"load","One stone per trip.","Load Academy roof pair."},
+ {"more","If asked for 4, load","Obi and Norma roofs."},
+ {"shield","Report to Vascalir.","Take studded shield."},
+ {"rats","3. Ask for mission.","Sewer south of Academy."},
+ {"kills","Kill 5 rats. Check log.","Report to Vascalir."},
+ {"lily","4. SW from temple.","Ask Lily for herbs."},
+ {"hyacinth","Cross north bridge.","East to mountain ramp."},
+ {"herbs","Climb to Hyacinth.","Say mission. Take heals."},
+ {"web","5. Ask Vascalir. Go","west after north bridge."},
+ {"nest","Spider den entrance","32037, 32115, 7"},
+ {"rock","Go down to blue rocks.","Use one for invisibility."},
+ {"silk","Use web west of stairs.","Exit within 2 minutes."},
+ {"retry","Caught? South hole.","Retry. Silk is log only."},
+ {"tom","Report. 6. Ask Tom.","Go NE to wolf den."},
+ {"knife","Search dead poacher.","Take skinning knife."},
+ {"skin","Skin dead war wolf.","Sprint east to ramp."},
+ {"boots","Return to Tom for boots.","7. Speak to Vascalir."},
+ {"library","Library Vault below","Academy, red knob door."},
+ {"rune","Down and NW. Use rune","from table on flames."},
+ {"book","Take orc language book","from blue chest. Report."},
+ {"bank","8. Deposit any gold","with Paulie. Report."},
+ {"ruin","9. North ruins, trolls.","Go west and down twice."},
+ {"pick","Loot pick and legs.","Pick all 5 support beams."},
+ {"collapse","Go up before collapse.","Report for brass helm."},
+ {"bone","10. North bridge then","SE to graveyard stairs."},
+ {"tomb","Go NE past quest door.","Search sarcophagus."},
+ {"return","Bring fleshy bone to","Vascalir. Take sword."},
+ {"bottle","11. Get empty bottle.","Cross north bridge."},
+ {"tower","West bank, south ramp.","Follow west to tower."},
+ {"wasp","Use bottle on dead wasp.","Report for brass shield."},
+ {"bag","12. Blue chest by bank.","Take the mission bag."},
+ {"orc","Fort by wasp tower.","Go around to the back."},
+ {"disguise","Rolling pin on Peeing Orc.","Enter front in disguise."},
+ {"guard","Go north. Use bone on","Elite Orc Guard."},
+ {"pot","Descend guarded ladder.","Poison the cauldron."},
+ {"eggs","Blue chest has eggs.","SW kitchen trunk: heals."},
+ {"lure","Lure guard off portal.","Use spider web on him."},
+ {"portal","Run into portal. Use","levers to clear path."},
+ {"heal","Get heal in blue chest.","Ready potions. Teleport."},
+ {"boss","Kill Kraknaknork.","Exit through teleport."},
+ {"reward","Collect rewards.","Verify quest log."}}
+
+QuestWalk18["Arito's Task Quest"]={
+ {"prep","Get Nomad Parchment","from nomads or trade."},
+ {"gear","Bring rope, water and","1 scimitar per player."},
+ {"arito","Ankrahmun, Arito","33069, 32886, 6"},
+ {"accept","Say hi / nomads / yes","before using supplies."},
+ {"grotto","East of mountain pass","33207, 32544, 7"},
+ {"crack","Put scimitar on crack.","Pour water 2 tiles east."},
+ {"gate","One player per gate.","Enter, then teleport."},
+ {"cave","Pass scorpions, nomads","and worms to Muhad."},
+ {"peace","Say hi / Arito / yes.","Accept peace terms."},
+ {"next","For Nomads Land say","yes again. Exit upstairs."},
+ {"report","Return to Arito.","hi / yes / acquitted"},
+ {"pay","Check for 50 platinum.","Verify back entrance."}}
+QuestWalk18["Nomads Land Quest"]={
+ {"start","Finish Arito's Task.","Accept Muhad's mission."},
+ {"gear","Pack rope and shovel.","Go NW of Ank temple."},
+ {"pillar","Use sandstone pillar","33185, 32845, 7"},
+ {"sneak","Avoid light, windows,","debris, wood and spills."},
+ {"retry","Caught? Retry after","5 minutes at pillar."},
+ {"tiger","Wait for tiger to pass","north beyond the wall."},
+ {"lever","Pull lever to cross.","Switch off wall light."},
+ {"bed","Use next lever to draw","curtains around bed."},
+ {"block","Line up 3 crates by","south window dot."},
+ {"stack","Center a big amphora","on crate at window."},
+ {"escape","Locate exit portal by","bamboo bookcase first."},
+ {"bag","Take bag from drawers.","Run to portal at once."},
+ {"report","Return casket to Muhad.","Say hi / casket."}}
+QuestWalk18["Black Knight Quest"]={
+ {"start","Level 50. Bring rope.","Leave Venore northwest."},
+ {"villa","Go toward Amazon Camp.","Villa 32827, 31959, 7"},
+ {"key","Key 5010 in dead tree","west of swamp villa."},
+ {"door","Take basement stairs.","Unlock south door."},
+ {"fork","Descend twice. Either","fork leads to a hole."},
+ {"rope","Drop in. Go south.","Rope up at the end."},
+ {"skeleton","South to skeletons.","Use either floor hole."},
+ {"bonelord","Expect 4 bonelords.","East wall then north."},
+ {"gate","Descend stairs. North","through level 50 gate."},
+ {"portal","Clear wyvern and adds.","Take north teleport."},
+ {"boss","Kill scorpions and","bonelords, then knight."},
+ {"loot","Use both south trees.","Crown armor and shield."},
+ {"exit","South portal returns","to the previous floor."}}
+QuestWalk18["Crusader Helmet Quest"]={
+ {"prep","Level 35. Rope and","melee weapon or firebug."},
+ {"enter","From Thais descend at","32450, 32070, 7"},
+ {"cyclops","NW past cyclopes.","Down 32418, 32041, 8"},
+ {"undead","North past skeletons.","Down 32416, 32024, 9"},
+ {"ghoul","NE through ghouls.","Down 32427, 31989, 10"},
+ {"soldier","North then NE in mines.","Down 32438, 31967, 11"},
+ {"guard","East past dwarf guards.","Down 32469, 31972, 12"},
+ {"gate","North through 35 gate.","Down 32477, 31943, 13"},
+ {"web","Break webs. Pull giant","spiders one at a time."},
+ {"loot","Use far west skeleton","32426, 31940, 14"},
+ {"return","Take helmet and rope","back through the mines."}}
+QuestWalk18["Noble Armor Quest"]={
+ {"prep","Level 35. Bring rope,","1000 gold for key."},
+ {"entry","West Mount Sternum.","Down, west past cyclopes."},
+ {"mage","Find Skjaar below","among ghouls and bones."},
+ {"door","Check crypt door first.","Open? Skip key purchase."},
+ {"quiz","If locked ask Skjaar","hi / key / yes / yes."},
+ {"answer","Answer redips / 7 /","black / yes for 3142."},
+ {"gate","Pass level 35 gate.","Use 3142 if locked."},
+ {"fight","Clear 4 crypt ghouls.","Open reward chests."},
+ {"loot","Check for noble armor","and crown helmet."}}
+QuestWalk18["Barbarian Axe Quest"]={
+ {"gear","Pack shovel and rope.","Stealth ring suggested."},
+ {"entry","Edron Flats basement.","Take hole to orc area."},
+ {"coast","Go south to coast.","Drop into the orc cave."},
+ {"lower","Descend past warriors","and poison spiders."},
+ {"berserk","Check lower holes for","lured berserkers."},
+ {"corner","Hold southwest corner.","Focus berserkers."},
+ {"last","Use stealth before last","drop. Expect 3-5 more."},
+ {"leaders","Go south past leaders","to the final chamber."},
+ {"box","Open southern box.","Check axe and scimitar."}}
+QuestWalk18["Stealth Ring Quest"]={
+ {"start","NE of Darashia, pyramid","33312, 32282, 7"},
+ {"stairs","Descend past minotaurs.","Take southwest stairs."},
+ {"east","E then NE past archers","and guards. Go down."},
+ {"mages","Go north past mages.","Take stairs to mummy."},
+ {"ring","Kill mummy. SE coffin","holds stealth ring."},
+ {"amulet","NE coffin holds the","protection amulet."}}
+QuestWalk18["Deeper Fibula Quest"]={
+ {"prep","Level 50. Key 3940","and Destroy Field runes."},
+ {"well","Enter Fibula well.","Unlock with 3940."},
+ {"gate","Descend. East portal.","50 gate, right portal."},
+ {"mino","Clear guards, archers.","West past fire, energy."},
+ {"key","Kill 3 mino mages.","Use west hole for 3980."},
+ {"lock","Double back. Go south.","Unlock door with 3980."},
+ {"fight","Clear minotaurs. Expect","dragons and dragon lords."},
+ {"shield","NW skeleton under fire.","Clear for tower shield."},
+ {"helm","South behind a rock,","skeleton: warrior helm."},
+ {"ring","Skeleton N of portal","holds a dwarven ring."},
+ {"amulet","Dragon corpse east","holds an elven amulet."},
+ {"axe","SE human corpse holds","knight axe. Open by hand."},
+ {"exit","SW portal returns you","to the dungeon entrance."}}
+QuestWalk18["Demon Helmet Quest"]={
+ {"prep","Level 100. Bring team","and Parchment key 6010."},
+ {"hero","Edron Hero Cave","33164, 31638, 7"},
+ {"gate","Descend to demon gate","33191, 31629, 13"},
+ {"key","Pass gate. Unlock door","using golden key 6010."},
+ {"switch","Two helpers on plates","open Lost Souls gate."},
+ {"fire","Clear fire elementals.","Follow fire to portal."},
+ {"demon","Enter. Kill demon.","Hole drops two floors."},
+ {"east","Two demons on arrival.","Clear two more east."},
+ {"room","Portal leads to 4 demons","and many banshees."},
+ {"lever","Pull east lever first","to activate escape."},
+ {"loot","Clear room. West boxes","helm, shield, steel boots."},
+ {"exit","Take exit portal.","Watch demon respawns."}}

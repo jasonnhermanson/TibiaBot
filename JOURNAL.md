@@ -1,4 +1,4 @@
-# Bot Journal and Origins journal • 1.9.18
+# Bot Journal and Origins journal • 1.9.19
 
 ## Dashboard lists
 
@@ -33,9 +33,37 @@ The following TibiaWiki contributor articles were condensed and reorganized for 
 - [Studded Legs Quest](https://tibia.fandom.com/wiki/Studded_Legs_Quest)
 - [Studded Shield Quest](https://tibia.fandom.com/wiki/Studded_Shield_Quest)
 
+## 1.9.19 starter and mainland routes
+
+**Quests → Rookgaard** includes 25 guides. This starter group covers all 24 previous entries plus the historical Brave New World skip path. The area above the steps distinguishes Rookgaard, Dawnport, Festival and Legacy. Read the first steps before acting. The Beginning, Torch and Brave New World are historical. A guide does not establish availability on Origins. Newhaven is outside the 13.5 baseline.
+
+**Quests → Mainland guides** shows the first nine mainland walkthroughs. On any walkthrough choose **Jump to step** to go to the page containing the first unchecked step. Check off steps that do not apply if you want the button to skip them. Coordinates are standard map X, Y, floor. The Rookie Guard source gives two catapults in the route and four in the dialogue. Follow the local NPC prompt.
+
+Additional walkthrough sources, condensed and reorganized under the same terms as above.
+
+- [Captain Iglues Treasure Quest](https://tibia.fandom.com/wiki/Captain_Iglues_Treasure_Quest)
+- [Child of Destiny](https://tibia.fandom.com/wiki/Child_of_Destiny_Quest)
+- [Dawnport Quest](https://tibia.fandom.com/wiki/Dawnport_Quest)
+- [Sanctuary of the Lizard God Quest](https://tibia.fandom.com/wiki/Sanctuary_of_the_Lizard_God_Quest)
+- [Tutorial](https://tibia.fandom.com/wiki/Tutorial)
+- [The Beginning](https://tibia.fandom.com/wiki/The_Beginning_Quest)
+- [Torch Quest](https://tibia.fandom.com/wiki/Torch_Quest)
+- [The Rookie Guard](https://tibia.fandom.com/wiki/The_Rookie_Guard_Quest)
+- [Arito's Task Quest](https://tibia.fandom.com/wiki/Arito%27s_Task_Quest)
+- [Nomads Land Quest](https://tibia.fandom.com/wiki/Nomads_Land_Quest)
+- [Black Knight Quest](https://tibia.fandom.com/wiki/Black_Knight_Quest)
+- [Crusader Helmet Quest](https://tibia.fandom.com/wiki/Crusader_Helmet_Quest)
+- [Noble Armor Quest](https://tibia.fandom.com/wiki/Noble_Armor_Quest)
+- [Barbarian Axe Quest](https://tibia.fandom.com/wiki/Barbarian_Axe_Quest)
+- [Stealth Ring Quest](https://tibia.fandom.com/wiki/Stealth_Ring_Quest)
+- [Deeper Fibula Quest](https://tibia.fandom.com/wiki/Deeper_Fibula_Quest)
+- [Demon Helmet Quest](https://tibia.fandom.com/wiki/Demon_Helmet_Quest)
+
+The [Brave New World skip report](https://www.tibiaqa.com/30291/in-which-quests-can-we-take-a-shortcut-and-skip-missions) is community evidence. Confirm the log title in game.
+
 ## Upgrade from 1.9.x
 
-Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.18_Rookstayer_02` under bot. Merge the matching folder from `1.9.18_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
+Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.19_Rookstayer_02` under bot. Merge the matching folder from `1.9.19_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
 
 Select the new profile, leave hunting paused and open **Main → Bot Journal** or **Open Dashboard → Collections**. The enabled Origins Lua bot is required. If the card view fails to load, check that dashboard/journal.lua, dashboard/journal.otui and collection/index.lua were copied. The classic [Collections controls](COLLECTIONS.md) are the fallback.
 
@@ -66,7 +94,7 @@ Run `lua tests/journal.lua` and `lua tests/collections.lua` from the repository 
 
 ## Finding the menu and suggestions
 
-Check **Config version 1.9.18** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
+Check **Config version 1.9.19** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
 
 With an empty character, browse locations immediately. Rookstayers see Rookgaard first. Select **Creatures**, choose a species and use **View goal** to open Bestiary. For a preset task use **Grizzly → select a task → Track**. Verify the target count against Origins. Tracking does not accept an NPC task. **Hunts → Refresh** recalculates the list. Session matches are observations from loot messages. Goal matches come from open Bestiary entries, Grizzly tasks, eligible bosses and missing materials with creature mappings. Browsing does not check access or character safety or start walking. The game quest log is not imported.
 
@@ -80,7 +108,7 @@ The reader checks visible English labels exposed to Lua under the Quest Log wind
 
 **Apply done** saves matched rows explicitly marked completed. **Save done** handles one entry. **Track** starts local tracking of an unmarked row. **Details** opens the checklist. Unmarked and missing rows never clear existing completions. This does not read mission text, claim rewards, accept quests or change the native tracker. Re-scan to check for changes.
 
-## 1.9.18 quick access
+## 1.9.19 quick access
 
 Main has four direct buttons for Quests, Grizzly Tasks, Bosses and Outfit Materials. The standard dashboard has a three-column Collections home with a compact fallback. Bot Journal opens the illustrated view. Use Classic controls only for older tools. The standard pages use existing dashboard widgets even if journal styles fail.
 

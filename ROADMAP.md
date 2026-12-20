@@ -52,6 +52,7 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.9.16 | Three-column Collections, task history, outfit checklist, NPC keypad and Forge capacity toggle | Simulated |
 | 1.9.17 | Top-down outfit and Grizzly pages, named bag picker and quest guides | Simulated |
 | 1.9.18 | First 16 Rookgaard walkthroughs with shared step tracking | Simulated |
+| 1.9.19 | All 25 starter entries, first 9 mainland routes and first unchecked step jump | Simulated |
 | 2.0 | Multi-client desktop application | Read-only prototype |
 
 ## 1.5 • Combat

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.19
+
+- Complete the 24 existing starter entries and include Brave New World as a legacy skip path. Add nine mainland walkthroughs and a jump to the first unchecked step. Keep existing progress keys.
+
 ## 1.9.18
 
 - Add 16 Rookgaard walkthroughs. Share step progress between the native dashboard and illustrated journal.

@@ -353,7 +353,7 @@ button("Backpacks") press("Blue backpack  #2869") press("Potions") press("Mana p
 print("PASS: dashboard bag selection and item assignment")
 local total,steps=0,0
 for name,list in pairs(QuestWalk18)do
-  assert(QuestIndex1912[name][6] and QuestWiki17[name])
+  assert(QuestIndex1912[name] and QuestWiki17[name])
   total=total+1
   local keys={}
   for _,step in ipairs(list)do
@@ -361,7 +361,15 @@ for name,list in pairs(QuestWalk18)do
     keys[step[1]]=true steps=steps+1
   end
 end
-assert(total==16)
+assert(total==34)
+local rook=0
+for name,spec in pairs(QuestIndex1912)do
+  if spec[6] then
+    assert(QuestWalk18[name] and QuestWalkArea19(name)~="Mainland",name)
+    rook=rook+1
+  end
+end
+assert(rook==25)
 local routes=Collections18.library().p.routes1912
 local k="Katana Quest"
 button("Quests") press("Walkthroughs") press(k) press("Walkthrough 0/13")
@@ -372,3 +380,15 @@ assert(routes[k].walk_lock and w.actionTitle.label:find("2 / 2"))
 press("Checklist") press("Complete") press("Walkthrough 2/13") press("[x] 1   Step")
 assert(routes[k].finished and not routes[k].walk_prep)
 print("PASS: walkthroughs",total,steps)
+button("Quests") press("Mainland guides") press("Black Knight Quest") press("Walkthrough 0/13")
+assert(w.actionTitle.label:find("Mainland") and not routes["Black Knight Quest"])
+for i=1,7 do press("[ ] "..i.."   Step") end
+press("Jump to step 8") visibleCell("[ ] 8   Step")
+press("Checklist") press("All quests") visibleCell("+ Black Knight Quest")
+button("Quests") press("Rookgaard") press("Brave New World") press("Walkthrough 0/3")
+assert(w.actionTitle.label:find("Legacy") and not routes["Brave New World"])
+button("Quests") press("Rookgaard") press("The Rookie Guard")
+press("Walkthrough 0/46")
+for i=1,6 do w.nextPage:onClick() end
+visibleCell("[ ] 46   Step") press("Jump to step 1") visibleCell("[ ] 1   Step")
+print("PASS: starter coverage, legacy labels, mainland filtering and resume")
