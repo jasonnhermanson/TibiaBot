@@ -1,0 +1,10 @@
+QuestBook24={id="2296c1a20c6a8a",
+{"12421a80b03347","Preparation","Exchange  /  Premium","Area  -  Rookgaard","Pack or check  -  Small Health Potion (optional), Rope"},
+{"658ae7fb4d9dc5","Required equipment","Rope","Optional Small Health Potions and Food"},
+{"de0d27b4175d14","Method","Go to the Wasp tower in North-west Rookgaard (31999,32140,7).","Rope yourself up killing or simply ignoring the Wasps you will face.","At the top simply \"use\" on the Honeyflower Patch to the right and you will get a Honey Flower.","Head to Lee'Delle's Shop (32024,32196,7), on premium account area, and trade your Honey Flower for a pair of Studded Legs.","Note: If you find more Honey Flowers you can trade those too, there is not a once only limit."},
+{"4620d66b56af44","Dialogue / Transcripts","Talk to Leedelle  -  hi  >  honey flower  >  bye"},
+{"2938941dbeb332","Rewards","Honey Flower","Studded Legs"},
+{"c82fe569074ccb","Encounters","Wolf  -  DANGER","Snake  -  DANGER","Spider  -  DANGER","Wasp  -  DANGER","Orc Spearman  -  DANGER"},
+{"9963289fdce32c","NPCs","Lee'Delle  -  CONTACT"},
+{"46b58efefeb3a8","Locations","Rookgaard"},
+}

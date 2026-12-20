@@ -1,0 +1,10 @@
+QuestBook24={id="84b4bfe39b6ed8",
+{"7f3c5fd2d9322a","Preparation","Quest","Area  -  Kazordoon","Pack or check  -  Rope"},
+{"866a5f46d69ba0","Required equipment","Rope"},
+{"f61e67a64fa354","Method","Go to The Jolly Axeman Tavern in Kazordoon.(32637,31888,9)","In upper side of room you will see 4 sewer gates.","Go down, kill rat and take Explorer Brooch from body.","You can trade the brooch with Mortimer in the explorer society building in Northport for 50 gp."},
+{"bf9a5df0542380","Dialogue / Transcripts","Talk to Mortimer  -  brooch  >  yes"},
+{"058ab706e93520","Rewards","Explorer Brooch"},
+{"98ed71eeee2658","Encounters","Rat  -  DANGER"},
+{"73973228bc3a13","Locations","Kazordoon"},
+{"7432bf50945f1f","Origins rewards / recheck","Title match - Explorer Brooch (2 AP in earlier records). Verify before claiming."},
+}

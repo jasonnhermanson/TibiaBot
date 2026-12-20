@@ -1,0 +1,12 @@
+QuestBook24={id="a9912709328385",
+{"5c20ee96362433","Preparation","Outfit quest  /  Level 40  /  Premium","Area  -  Muriel, Thais"},
+{"0e28c146f0a1cc","Outfit","First Dragon Quest"},
+{"40e4936a16228f","Addon 1","Required items:","3 Porcelain Mask / Go to Muriel in Thais.","Greet him and ask for an 'outfit', then say 'yes', 'yes', 'mask'"},
+{"244ad9ac3c46e7","Addon 2","Required items:","50 Colourful Feathers / Go to Muriel in Thais.","Greet him and ask for an 'outfit', then say 'yes', 'yes', 'feather'"},
+{"addc54452a719e","Dialogue / Addon 1","Talk to Muriel  -  Hi  >  outfit  >  yes  >  yes  >  mask"},
+{"e5636a6054d6f2","Dialogue / Addon 2","Talk to Muriel  -  Hi  >  outfit  >  yes  >  yes  >  feather"},
+{"581ba4360797be","Rewards","Festive","Reason to Celebrate"},
+{"68ff50ae24f6b7","Encounters","The First Dragon  -  BOSS"},
+{"0986ef530085d1","NPCs","Muriel  -  QUEST_GIVER"},
+{"9835c4bfbf8a26","Locations","Thais"},
+}

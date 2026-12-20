@@ -1,0 +1,10 @@
+QuestBook24={id="8bd382ff03653a",
+{"3c3efd2e568e97","Preparation","Mini world change  /  Premium","Area  -  Kha'labal Desert"},
+{"6a0518e4c3c2cd","Messages","Nomads travel the eternal sands of Ankrahmun's desert. There must be a camp somewhere.","Hear ye! Hear ye! Ankrahmun's desert is the nomads' land. Find their camp in the golden sand, and a treasure may be close at hand!"},
+{"09168aa30bc946","Method","Different Nomads can be found at specific places in Kha'labal, the desert surrounding Ankrahmun. It's not active every day and only one Nomad Camp out of four possible camps can be found when it's active. Three out of four of these camps have chests that can be claimed once per active world change. The creatures you'll find in this world change and only during this world change are blue-clothed nomads and female nomads.","Nomad (Blue)","Nomad (Female)"},
+{"7b9e29bd8a689f","Camp Locations","Here are the camp locations and the creatures you'll find there:","Northeast of the Shadow Tomb 5x Nomad (Blue) and a dog  /  South of the Tarpit Tomb 4x Nomad (Blue)","South of the Ancient Ruins Tomb 4x Nomad (Female)  -  Northeast of the Ancient Ruins Tomb 3x Nomad (Blue)"},
+{"bbc6fa2ef91ebd","Rewards","The rewards are very simple and distributed as follows:","South of the Tarpit Tomb: This camp has no chest, thus no rewards.","Northeast of the Ancient Ruins Tomb: 10x Hams","Northeast of the Shadow Tomb: 50x Fishes","South of the Ancient Ruins Tomb: 1x Fur Bag containing:","3x Small Emeralds","1x Black Pearl","1x Small Topaz","1x Silver Amulet","By opening all three chests you will be awarded the Chest Robber achievement. This means you'll have to check this world change at least three different days in order to achieve it.","Chest Robber","10 x Ham","50 x Fish (Item)","3 x Small Emerald","Black Pearl","Small Topaz","Silver Amulet"},
+{"6c5c66819714bc","Encounters","Hyaena  -  DANGER","Sandcrawler  -  DANGER","Nomad (Creature)  -  DANGER","Nomad (Creature 777)  -  DANGER"},
+{"4f1ab454e81b54","NPCs","Nomad (NPC)  -  CONTACT"},
+{"9c693f5c0d4cfb","Locations","Ankrahmun"},
+}

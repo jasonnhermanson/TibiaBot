@@ -1,0 +1,12 @@
+QuestBook24={id="c31574e8a61aaa",
+{"f0b36b2158897d","Preparation","Outfit quest  /  Premium","Area  -  Dungeons, The Ruthless Seven Minions, Adventurer's Guild"},
+{"321e8cbfb5bb1e","Base Outfit","Complete the Ferumbras' Ascension Quest."},
+{"c62cb42a0d50ff","Addon 1","Bring 100 Silver Tokens to Cledwyn and ask for this addon."},
+{"eac792662f02a7","Addon 2","Bring 100 Silver Tokens to Cledwyn and ask for this addon."},
+{"cc295751905033","Reward","Besides the Rift Warrior Outfits you will also earn the Rift Warrior achievement after completing this quest."},
+{"3757d0be2a2deb","Dialogue / Addon 1","Talk to Cledwyn  -  hi  >  silver  >  addons  >  first"},
+{"e8dcdb4d39b972","Dialogue / Addon 2","Talk to Cledwyn  -  hi  >  silver  >  addons  >  second"},
+{"1f5da4cc75fda7","Rewards","Rift Warrior (Outfit)","Rift Warrior"},
+{"50a090f78facf7","Encounters","Vexclaw  -  DANGER","Hellflayer  -  DANGER"},
+{"abc71798ade821","NPCs","Cledwyn  -  CONTACT"},
+}

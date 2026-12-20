@@ -1,0 +1,10 @@
+QuestBook24={id="661863326d8344",
+{"9539cbd01b5478","Preparation","Outfit quest  /  Premium","Area  -  Hjaern, Svargrond","Pack or check  -  The Ice Islands, 15 x Shard"},
+{"c0c3ddb996b2a6","Requirements","Requirement  /  Note","The Ice Islands  -  Unlocks the base Norseman outfit and access to Hjaern","15 x Shard  -  5 for the first addon, 10 more for the second"},
+{"4d5933f4e89d10","Base outfit","Complete The Ice Islands (requires a Premium account; level 100+ recommended for its final missions). Finishing that quest automatically awards the base Norseman outfit."},
+{"f15d0276dfe5d4","First addon: Spear","Bring 5 Shards to 32349,31026,7 on Nibelor and hand them in:","Talk to Hjaern  -  hi  >  frostheart shard  >  yes"},
+{"e9a7f2c94a5add","Second addon: Hood / Earmuffs","Warning  -  Carry only the 10 Shards you intend to turn in. Hjaern takes every shard in your backpack when you confirm.","Bring 10 more Shards (15 total) to 32349,31026,7 on Nibelor:","Talk to Hjaern  -  hi  >  frostheart shard  >  yes","From this point on, Hjaern buys any extra Shards for 2,000 gp each."},
+{"849faebf71e672","Rewards","Reward  /  Note","Norseman  -  Base outfit, first addon (spear), and second addon (hood or earmuffs)","Out in the Snowstorm  -  Achievement for unlocking both addons","Shard trade with Hjaern  -  Sells extra Shards for 2,000 gp each after turning in 15","Norseman","Out in the Snowstorm"},
+{"cc1bda3be0b341","NPCs","Hjaern  -  QUEST_GIVER"},
+{"fffc3150b003f1","Locations","Svargrond"},
+}

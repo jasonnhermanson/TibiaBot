@@ -1,0 +1,8 @@
+QuestBook24={id="d49f02c124b4aa",
+{"4ab8d9912f1d93","Preparation","World change","Area  -  Venore"},
+{"2b5ecffd7ff59c","Route","Find Ottokar in Venore's poor house 32880,32117,7. Go out the south-west exit and walk east below the bridge, then north along the path.","He will inform you about his fight against Swamp Fever. Only the poorest of Venore get the disease, but the cure is not hard to obtain. / Feverish Citizens may appear throughout Venore and may attack you - they suffer from Swamp Fever (spawn time can be either thirty minutes or an hour and more depending on the amount of Medicine Pouches given to Ottokar). If you kill them, they may drop certain pieces of cloth needed for the Afflicted Outfits Quest.","In order to prevent the fever from spreading a certain number of Medicine Pouches must be given to Ottokar each day. You can go south of Venore to the Swamp Troll Cave and hunt them for these medicine bags. You could also go to the Port Hope Swamp Trolls. In exchange for Medicine Pouches, he will give you the Belongings of a Deceased patient. These bags may contain a number of things, including Slug Drug, which can be used to tame wild Slugs."},
+{"00935b44e8766e","Rewards","Slug Drug"},
+{"81b4f05db56491","Encounters","Slime  -  DANGER","Rotworm  -  DANGER","Snake  -  DANGER","Swamp Troll  -  DANGER","Larva  -  DANGER","Bat  -  DANGER","Centipede  -  DANGER","Feverish Citizen  -  DANGER"},
+{"4ee64b319fe8f1","NPCs","Ottokar  -  CONTACT"},
+{"1ba4450cfe3684","Locations","Venore"},
+}

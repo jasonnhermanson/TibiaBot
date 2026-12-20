@@ -1,0 +1,13 @@
+QuestBook24={id="577d5da57d6fb3",
+{"e46f3ece1a2afe","Preparation","Level 8  /  Premium","Area  -  Ankrahmun, Edron, Outlaw Camp, Thais, Venore"},
+{"e73df08dc9d413","Route","There are 5 missions given (at once) during this quest. You do not need to speak to an NPC to get them, as your quest log is updated as soon as you leave Isle of Destiny.","You can do the missions in any order, just talk to the respective NPC and start their quest. Once you do so, you will earn 100 experience. After all NPCs have been talked to, the Loose Ends quest will disappear from your Quest Log."},
+{"4e529e893bc916","Ankrahmun: Meet Ahmet","Travel to Ankrahmun (north of the Depot, up one level, 33130,32811,6) and talk to the Ahmet. From there, you will start the Steal from Thieves Quest."},
+{"705071e5ab7b46","Edron: Meet Spectulus","Travel to Edron (Ivory Towers, top of the 33265,31832,6) and talk to Spectulus. From there, you will start the Sea of Light Quest."},
+{"7d0b198f9f33f0","Outlaw Camp: Meet Rottin Wood","Travel to Outlaw Camp (between Venore and Thais, 32655,32200,7) and talk to Rottin Wood. From there, you will start the Rottin Wood and the Married Men Quest."},
+{"baa221c1b68956","Thais: Meet Eclesius","Travel to Thais and head south (32290,32292,7) and talk to Eclesius. From there, you will start The Scatterbrained Sorcerer Quest. You can also reach Eclesius from the Adventurers' Guild."},
+{"51f09b0e735a1b","Venore: Meet Boozer","Travel to Venore (2 floors above the central depot, 32919,32068,5) and talk to Boozer. From there, you will start The Ultimate Booze Quest."},
+{"0f319889643e03","Rewards","EXPERIENCE  -  500"},
+{"eb438a7721e531","Encounters","Wolf  -  DANGER","Snake  -  DANGER","Wild Warrior  -  DANGER","Smuggler  -  DANGER","Bandit  -  DANGER"},
+{"5ae93d2494480f","NPCs","Ahmet  -  CONTACT","Boozer  -  CONTACT","Captain Kurt  -  CONTACT","Eclesius  -  CONTACT","Rottin Wood  -  CONTACT","Spectulus  -  CONTACT"},
+{"4d176328f9c076","Locations","Outlaw Camp, Ankrahmun, Edron, Thais, Venore"},
+}

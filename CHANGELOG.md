@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.9.24
+
+- Read 366 catalog guides and 24 additional references. Resume a chapter without changing quest credit.
+- Open Origins routes for 13 titles and review unmatched visible log labels.
+- Add six loot modes. List + Rare+ keeps the configured list and adds rare or better gear.
+- Highlight guide actions in gold, distinguish the selected section, and resolve puzzle art per client.
+- Test live server labels, item rarity and layout before relying on automation.
+
+## 1.9.23
+
+- Expand the catalog to 2,439 checklist steps. Add landmarks, diagrams and opt-in Quest Log matching.
+
 ## 1.9.22
 
 - Add 303 condensed guides, 1,211 checkable rows and 103 chapter links. Preserve all 884 earlier rows.

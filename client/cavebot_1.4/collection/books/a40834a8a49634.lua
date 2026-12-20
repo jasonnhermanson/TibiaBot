@@ -1,0 +1,12 @@
+QuestBook24={id="a40834a8a49634",
+{"62ad16838ec838","Preparation","Outfit quest  /  Level 80  /  Premium","Area  -  Farmine, Zao","Pack or check  -  Wrath of the Emperor, The Spirit Will Get You Quest, Old Cape, Sedge Hat"},
+{"9039d872eec00b","Requirements","Requirement  /  Note","Wrath of the Emperor  -  Base outfit","The Spirit Will Get You Quest  -  Required to speak with Cranky Lizard Crone","Old Cape  -  First addon; from A Father's Burden Quest","Sedge Hat  -  Second addon; from An Interest In Botany Quest"},
+{"3d933b211d532e","Walkthrough","Unlocking the base outfit and its addons requires questing across Zao (level 80 minimum, level 130+ recommended). Before turning in either addon, you must finish The Spirit Will Get You Quest so the Cranky Lizard Crone will speak to you; the two addons can then be handed in in either order."},
+{"44206df159d75a","Outfit","Complete Wrath of the Emperor and use the wardrobe inside the final reward room to claim the base Wayfarer outfit."},
+{"8dca99e1d372d6","First addon: cape","Obtain the Old Cape from A Father's Burden Quest (or from another player) and bring it to the Cranky Lizard Crone 33193,31045,6:","Talk to Cranky Lizard Crone  -  hi  >  cape  >  yes"},
+{"fc59ef3a35b94f","Second addon: sedge hat","Obtain the Sedge Hat from An Interest In Botany Quest (or from another player) and bring it to the Cranky Lizard Crone:","Talk to Cranky Lizard Crone  -  hi  >  hat  >  yes","Completing both addons unlocks the Peazzekeeper achievement."},
+{"56dcb8bf6b2859","Rewards","Reward  /  Note","Wayfarer  -  Base outfit, cape (addon 1) and sedge hat (addon 2)","Peazzekeeper  -  Achievement upon completing both addons","Wayfarer","Peazzekeeper"},
+{"fc2f9983984a25","Encounters","War Wolf  -  DANGER","Ghoul  -  DANGER","Wolf  -  DANGER","Skeleton  -  DANGER","Demon Skeleton  -  DANGER","Stone Golem  -  DANGER","Bat  -  DANGER","Dragon Hatchling  -  DANGER","Eternal Guardian  -  DANGER","Lizard Zaogun  -  DANGER","Lizard Chosen  -  DANGER","Insect Swarm  -  DANGER","Lizard Legionnaire  -  DANGER","Lizard High Guard  -  DANGER","Sandcrawler  -  DANGER","Souleater  -  DANGER","Mooh'Tah Master  -  BOSS","Shard of Corruption  -  BOSS","Enraged Squirrel  -  DANGER"},
+{"c3e5618b57a864","NPCs","Cranky Lizard Crone  -  CONTACT"},
+{"db024a330f6efc","Locations","Zao, Farmine"},
+}

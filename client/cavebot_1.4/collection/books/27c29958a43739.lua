@@ -1,0 +1,8 @@
+QuestBook24={id="27c29958a43739",
+{"0b1d9c5e2a0d5a","Origins route","If you are already on Mission 8, go directly to Bozo in Thais and ask about mission.","Otherwise join the Fools Guild with hi > join > yes > yes. Ask Bozo about mission after each errand.","Complete the Water Squirt Flower, Special Flask, Mirabell's pies and wine crates. Continue with Emperor Kruzak's beard, the Whoopee Cushion and the Toy Mouse.","At Mission 8, ask Bozo about mission. This finishes the quest and grants the base Jester outfit and both addons.","Skip sulphur, the exploding cigar, contract, cookie delivery and final disguise.","Quest areas, doors, travel and boss entrances are open to everyone. Level checks, cooldowns, fight mechanics, room limits and reward conditions still apply unless a specific exception is listed."},
+{"a25baa48b372c0","Preparation","Outfit quest  /  Level 40  /  Premium","Area  -  Thais","Pack or check  -  Water Squirt Flower, Special Flask, Mirabell's pies, Wine crates, Kruzak's beard, Whoopee Cushion, Toy Mouse"},
+{"3d15ff12f69d57","Standard Bozo route","Find Bozo in Thais castle at 32313,32183,7. Follow What a foolish Quest through mission 5. Bring a piece of cloth in each of red, blue, green and yellow.","Say hi / jester outfit and confirm the four individual handovers. Check the base appearance.","Report mission 8 for the staff. From level 40 finish the remaining missions and report to Bozo for the hat and Fool at Heart. Check the separate Origins shortcut before continuing."},
+{"8fec68d1874330","Rewards","Jester","Fool at Heart"},
+{"31b6a482347c61","NPCs","Bozo  -  QUEST_GIVER"},
+{"808f5002357697","Locations","Thais"},
+}

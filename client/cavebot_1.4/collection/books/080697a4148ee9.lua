@@ -1,0 +1,10 @@
+QuestBook24={id="080697a4148ee9",
+{"a302a6997c6eec","Unverified on Origins","Additional standard Tibia entry. Check the server version and Quest Log before committing supplies."},
+{"686b9683489364","Preparation","Outfit quest  /  Level 200  /  Premium"},
+{"90a7d30cfbc2a5","Base Outfit","To obtain the base outfit, you need to complete the Between the Lines Quest."},
+{"b9dfeb3ac3f462","Addon 1","Use a Scallop Shell and you will receive the first addon. This can be looted from these can be looted from Tropical Desolator.","When using the shell you will get the following message:","Your illuminator robes look more impressive now."},
+{"1be351f3d83b61","Addon 2","Use a Sand-Filled Horn and you will receive the second addon. This can be looted from these can be looted from Wrathful Archivist.","Upon receiving both addons, you'll receive the achievement Illuminator."},
+{"bc75beeaa280b9","Rewards","Illuminator (Outfit)","Illuminator"},
+{"df38e76075fd5d","Encounters","Inkwing  -  BOSS","Sir Leonard  -  BOSS","Wrathful Archivist  -  BOSS","Blight Mariner  -  BOSS","Tropical Desolator  -  BOSS"},
+{"5e2e022f4f1f5e","Locations","Book World, Edron"},
+}

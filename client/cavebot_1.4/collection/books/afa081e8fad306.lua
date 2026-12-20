@@ -1,0 +1,9 @@
+QuestBook24={id="afa081e8fad306",
+{"44e66d4bba57f2","Preparation","Premium","Area  -  Edron Orc Cave","Pack or check  -  Shovel + Rope"},
+{"c7112ff17156d7","Required Equipment","Shovel","Rope"},
+{"366f2179eaa80f","Method","Note: At the level range of 8~30, this cave has some difficult creatures, and the rewards are not terribly exciting. It is recommended to get a team together and complete all of the quests in this cave at one time, instead of making multiple trips.","Go down into the Edron Orc Cave. The entrance is southwest of the castle (33173,31900,7). You can access this area via a drain in the basement of the Edron Flats.","Once in the hole, you will meet only Orcs, Poison Spiders, Orc Spearmen and Orc Warriors. Follow the cave to the west and then south. There are a couple of side rooms, but basically there is only one way to go.","On the second level, you will meet Poison Spiders, Orcs, Orc Spearmen, Orc Warriors and Orc Berserkers. After you drop down, follow the map below, by walking west to a three-way crossing. There, continue walking all the way north and then west. The reward is in a skeleton body in a room at the far north-western end of the floor, guarded by 2-3 Orc Shamans. You can easily tell the right room, as it has a Sacrificial Stone in its center."},
+{"1707986a0f6a64","Rewards","3 x Blank Rune"},
+{"a30b32be117ad4","Encounters","Orc  -  DANGER","Orc Shaman  -  DANGER","Orc Warrior  -  DANGER","Orc Berserker  -  DANGER","Poison Spider  -  DANGER","Orc Spearman  -  DANGER"},
+{"7fcbff90b64631","Locations","Edron Orc Cave"},
+{"479221c164a8c3","Origins rewards / recheck","Title match - Shaman Treasure (2 AP in earlier records). Verify before claiming."},
+}

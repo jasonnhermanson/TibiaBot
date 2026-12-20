@@ -1,0 +1,8 @@
+QuestBook24={id="1ef76f84c5401d",
+{"d91682b052e77f","Preparation","Quest","Area  -  Greenclaw Swamp","Pack or check  -  Shovel + Rope + Machete + Pick"},
+{"10b309cdb12ae4","Required Equipment","Shovel","Rope","Machete (depending upon route)","Pick","Recommended Antidote or Antidote Rune for fighting poisonous creatures"},
+{"4da9317596d97d","Method","Note: There are a number of ways to reach this cave. Described here is the safest route.","Make your way to the cave entrance in Green Claw Swamp (32700,31992,7). The quickest way is to come from the west (by the Dwarf Bridge). You'll need to fall down a partially hidden pitfall.","Once in the cave, follow this route to the east. You will face Poison Spiders, Rotworms and sometimes lured Bonelord. Go down the hole:","Take this short passage to the south (there are no monsters here), and go down the hole:","Follow this path to the east and south. There will be 3 Bonelords in the larger room (you can also lure them 1 by 1 if you don't wish to waste). Once you have killed the Bonelords, use your pick in the circled area on the map:","When you go down into the pick hole, you will be faced with up to 5 Mummies in a very small room. kill the mummies and \"Use\" a coffin on the north end of this room to get your reward."},
+{"243f42d637cd0c","Rewards","Silver Brooch","2 x Small Ruby","3 x Small Diamond"},
+{"7195b494ca1016","Encounters","Bonelord  -  DANGER","Mummy  -  DANGER"},
+{"34ce7d10d2a176","Origins rewards / recheck","Title match - Silver Brooch (5 AP in earlier records). Verify before claiming."},
+}

@@ -1,0 +1,11 @@
+QuestBook24={id="56fb9f7980c7ae",
+{"88af9710382eb3","Preparation","Outfit quest  /  Level 250  /  Premium","Area  -  Bounac, Bounacean Lion, Forest of Life","Pack or check  -  Adventures of Galthen, The Order of the Stag"},
+{"450cb70a754981","Requirements","Requirement  /  Note","Adventures of Galthen  -  Base outfit and first addon (Megasylvan Yselda)","The Order of the Stag  -  Second addon"},
+{"19331e40cc8c48","Walkthrough","This quest requires a Premium account and level 250+ (level 350+ recommended; all parts can be completed solo)."},
+{"cba4cb7de1e78b","Base outfit","Finish Adventures of Galthen by defeating Megasylvan Yselda in the Forest of Life, then report to 32365,32478,2 in Bounac to receive the base Royal Bounacean Advisor outfit."},
+{"bbd28337b04974","First addon","Tip  -  If you keep the Megasylvan Saplings alive during your first kill of Megasylvan Yselda, you qualify for both the base outfit and the first addon at once.","Defeat Megasylvan Yselda while keeping her Megasylvan Saplings alive, and report to Kesar the Younger.","Important  -  32442,32487,3 only speaks to you during Tibian night (roughly from :45 to :15 past every real-world hour).","Climb the stairs inside 32442,32487,3's house in Bounac during Tibian night and mention Yselda:","Talk to NPC  -  hi  >  Yselda","He awards the first addon and unlocks buying Fragments from him."},
+{"468ba06b66d106","Second addon","Complete The Order of the Stag. Unlocking both addons grants the King's Council achievement."},
+{"b950240f556463","Rewards","Reward  /  Note","Royal Bounacean Advisor  -  Base outfit and both addons","King's Council  -  Achievement for unlocking both addons","Fragment shop with John  -  Unlocked alongside the first addon","Royal Bounacean Advisor","King's Council"},
+{"4434c909e92d45","NPCs","Kesar the Younger  -  CONTACT","John (Bounac)  -  CONTACT"},
+{"2117b107cb4d50","Locations","Bounac, Bounacean Lion, Forest of Life"},
+}

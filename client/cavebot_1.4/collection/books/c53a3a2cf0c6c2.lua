@@ -1,0 +1,10 @@
+QuestBook24={id="c53a3a2cf0c6c2",
+{"cb771e3e52f633","Preparation","Premium","Area  -  Edron","Pack or check  -  The White Raven Monastery"},
+{"783282f3aa41c2","Requirements","Travel money","Completed The White Raven Monastery Quest"},
+{"b3ac62312844c6","Method","Ask Amanda in Edron Temple for a mission. She will ask you to bring her a vial of holy water from the White Raven Monastery. Travel to the Isle of Kings and ask Costello about holy water and tell him Amanda sent you.","Take the water back to Amanda. She will ask you to put some on every grave in the Unholy Cemetery, north of Edron (33196,31695,7). Be prepared to face Poachers and Hunters on your way, and Ghouls on the cemetery.","Use the vial on every grave there. There are 15 graves, after using all graves, your vial will be empty. Report back to Amanda to get your reward.","You see a package of potions. It weighs 36.00 oz. It contains 5 health and 5 mana potions."},
+{"213bb8e644fea5","Transcripts","Amanda in Edron","Talk to Amanda  -  Hi  >  Mission  >  Yes","Costello on Isle of the Kings","Talk to Costello  -  Hi  >  Holy water  >  Amanda","Talk to Amanda  -  Hi  >  Mission"},
+{"003e1b0d27720d","Rewards","5 x Health Potion","5 x Mana Potion"},
+{"096b3aa703c921","Encounters","Hunter  -  DANGER","Bear  -  DANGER","Ghoul  -  DANGER","Wolf  -  DANGER","Skeleton  -  DANGER","Scorpion  -  DANGER","Poacher  -  DANGER","Wisp  -  DANGER"},
+{"e4363a66651b1b","NPCs","Amanda  -  CONTACT","Costello  -  CONTACT"},
+{"a8255fd187d798","Locations","Edron"},
+}

@@ -42,6 +42,10 @@ def build(out, classes, first=1, profiles=None):
         z.write(root/'TASKS.md','TASKS.md')
         z.write(root/'ANALYTICS.md','ANALYTICS.md')
         z.write(root/'DASHBOARD.md','DASHBOARD.md')
+        for doc in ('RARE_LOOT.md', 'Origins_Routes.md', f'GUIDES_{version}.md',
+                    f'Quest_Atlas_{version}.html', f'Quest_Audit_{version}.csv',
+                    f'Origins_Rewards_{version}.csv'):
+            z.write(root/doc,doc)
         for slot,role in enumerate(classes,first):
             folder=profile_name(slot,role)
             items=files.copy()
@@ -51,7 +55,7 @@ def build(out, classes, first=1, profiles=None):
                 if name.count('/')!=1 or not name.endswith(('.cfg','.json')):continue
                 items.setdefault(name,raw)
             for name,data in items.items():
-                if name=='dashboard/journal.lua':
+                if name in ('dashboard/journal.lua','dashboard/window.lua'):
                     data=data.replace(b'cavebot_1.4',folder.encode())
                 if name=='combat.lua':
                     data=data.replace(b'or {slot=1,guard=true',f'or {{slot={roles[role]},guard=true'.encode(),1)

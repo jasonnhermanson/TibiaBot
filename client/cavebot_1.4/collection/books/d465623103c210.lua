@@ -1,0 +1,10 @@
+QuestBook24={id="d465623103c210",
+{"265b4cd9b546b7","Preparation","Addon quest  /  Premium","Area  -  Tom","Pack or check  -  50 x Bear Paw, 50 x Wolf Paw"},
+{"700042e55cca7c","Outfit","The Druid Outfits are available to all Premium Account players, only the addon are included in this quest."},
+{"d992c251d328a9","Required Equipment","50 Bear Paws","50 Wolf Paws"},
+{"7fe16e6a79f4f9","Method","All of the items above can be collected before you begin the quest. To save time, you are advised to collect the items before you talk to the NPC.","Go to Tom's shop (32083,32199,7) and ask him about his \"addon\".","He will tell you to bring him 50 Bear Paws and 50 Wolf Paws and he will fit them on you.","Give him the items, and he will give you the paws addon."},
+{"7a1ee0d156cfef","Transcripts","Talk to Tom  -  hi  >  addon  >  paws  >  yes  >  bye"},
+{"d17fdbbbdb0f10","Rewards","Druid (Outfit)"},
+{"b4dc8513e35658","Encounters","Bear  -  DANGER","Wolf  -  DANGER"},
+{"bf0d7cbc172bf6","NPCs","Tom  -  QUEST_GIVER","Ustan  -  CONTACT"},
+}

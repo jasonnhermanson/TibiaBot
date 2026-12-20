@@ -1,0 +1,11 @@
+QuestBook24={id="c25f3b95bc8a72",
+{"1c65a4c7ff59b4","Preparation","Outfit quest  /  Level 250  /  Premium"},
+{"88303a1d912297","Base Outfits","Finish The Dream Courts Quest and report about your task to either Vanys at the Court of Summer (33691,32184,8) or Undal at the Court of Winter (33710,32113,4)."},
+{"76e89f9a2b6578","First Addon","Ask for an addon and deliver 5 Pomegranates to either Vanys or Undal."},
+{"41fbdc55c61c8d","Second Addon","Ask for an addon and deliver an Ice Shield to either Vanys or Undal."},
+{"25ed235434d26d","Dialogue / Base Outfits","Talk to Vanys  -  hi  >  task"},
+{"f73003a5c9fbf4","Dialogue / First Addon","Talk to Vanys  -  hi  >  addon  >  yes  >  yes  >  pomegranate"},
+{"009701ff7ad19b","Dialogue / Second Addon","Talk to Vanys  -  hi  >  addon  >  yes  >  yes  >  shield"},
+{"922f3115ea0d06","Rewards","Dream Warrior (Outfit)","Dream Warrior"},
+{"a7ec85820a81fb","NPCs","Undal  -  CONTACT","Vanys  -  CONTACT"},
+}

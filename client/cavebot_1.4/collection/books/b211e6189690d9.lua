@@ -1,0 +1,8 @@
+QuestBook24={id="b211e6189690d9",
+{"12a8dd24a811e4","Preparation","Quest","Area  -  East of Mount Sternum","Pack or check  -  Shovel + Rope + Pick, Stealth Ring or Invisible"},
+{"12d1b91f3d33f5","Required Equipment","Shovel","Rope","Pick","Invisible spell or Stealth Rings for Fire Devils"},
+{"722a76ea871cd9","Method","Go to the small cave east of Mount Sternum (32593,32068,7), and go down.","You will be in a small room, go down another level:","In this room, you will need to pick a hole just to the south-west, as indicated on the map. Go down the hole:","In this room is one Fire Devil. Follow the passage around to the west, and go down another level. You may want to use your Invisible spell or Stealth Ring now:","On this level, there will be 5 Fire Devils. Head to the south-west corner of the room, and pick another hole, then go down:","Now you will be surrounded by lava, and there will be a large number of Fire Devils, 4 of them are reachable, 10 of them are on islands, but they can still reach you with their Fireball attacks. It is recommended for someone to go Invisible and clear this room. The reward is inside a body that is hidden behind a pillar.","Note: You will likely hear the roar of three Dragons. These dragons are caged at the far north end of the room. It is unknown how or why they are there."},
+{"9e863cfec52f66","Rewards","Spike Sword"},
+{"e9b8fbde7df148","Encounters","Fire Devil  -  DANGER","Dwarf  -  DANGER"},
+{"d6c79f855267b0","Locations","Triangle Tower"},
+}

@@ -355,7 +355,7 @@ local function reconcile(initial)
 end
 button("Confirm progress",function()reconcile("")end)
 -- Read only visible native Quest Log rows. No quest protocol requests.
-local function readQuestLog()
+local function readQuestLog(review)
   local root=(g_ui and g_ui.getRootWidget and g_ui.getRootWidget()) or rootWidget
   if not root then return nil,"Quest Log UI unavailable" end
   if not QuestIndex1912 then dofile("/collection/index.lua") end
@@ -370,6 +370,14 @@ local function readQuestLog()
     if w[method] then
       local ok,v=pcall(w[method],w)
       if ok then return v end
+    end
+  end
+  local missions,labels={},{}
+  for parent,entries in pairs(QuestMission23 or {})do
+    for _,m in ipairs(entries)do
+      local key=m[1].." "..clean(m[2])
+      if labels[key] then labels[key].ambiguous=true
+      else labels[key]={parent=parent,id=tostring(m[1])} end
     end
   end
   local seen,insideLog,budget={},false,4500
@@ -392,6 +400,20 @@ local function readQuestLog()
         local state=done==1 and "done" or "listed"
         if seen[key] and seen[key]~=state then state="conflict" end
         seen[key]=state
+      else
+        local num,title=name:match("^mission%s+0*(%d+)%s*[:%-]%s*(.+)$")
+        if review and not num and #name>2 and #name<=90 and name:find("%a") and
+          not name:find("^show ") and name~="quest log" and name~="close" and name~="cancel" and name~="missions" then
+          review[name]=true
+        end
+        local m=num and labels[num.." "..title]
+        if m and not m.ambiguous then
+          local group=missions[m.parent] or {}
+          missions[m.parent]=group
+          local state=done==1 and "done" or "listed"
+          if group[m.id] and group[m.id]~=state then state="conflict" end
+          group[m.id]=state
+        end
       end
     end
     for _,child in ipairs(read(w,"getChildren") or {}) do
@@ -400,22 +422,86 @@ local function readQuestLog()
     end
   end
   visit(root,0,false)
+  if budget<=0 then return nil,"Quest Log scan incomplete" end
   if not insideLog then return nil,"Open the game Quest Log" end
   local result={done=0,owner=owner}
   for _,key in ipairs(keys(seen)) do
     if seen[key]~="conflict" then
-      result[#result+1]={name=key,complete=seen[key]=="done"}
+      result[#result+1]={name=key,complete=seen[key]=="done",missions=missions[key]}
       if seen[key]=="done" then result.done=result.done+1 end
     end
   end
   if #result==0 then return nil,"No readable quest rows" end
   return result
 end
+function C.reviewTitles24()
+  if not current() then return nil,"Offline" end
+  local review={}
+  local ok,rows,err=pcall(readQuestLog,review)
+  if not ok then return nil,"Cannot read Quest Log" end
+  if not rows and err~="No readable quest rows" then return nil,err end
+  return keys(review)
+end
 function C.readLog()
   if not current() then return nil,"Offline" end
   local ok,rows,msg=pcall(readQuestLog)
   if not ok then return nil,"Cannot read Quest Log" end
   return rows,msg
+end
+-- Poll only for a character who opted in. Require two consistent observations.
+-- A listed title is evidence of visibility, never evidence of mission credit.
+local observed,confirmed,scannedOwner,logHint={},{},nil,nil
+function C.logStatus(n)
+  if scannedOwner~=owner then return end
+  if n then return confirmed[n] end
+  return logHint
+end
+function C.pollLog()
+  local p=current()
+  if not p or not p.autoLog23 or scannedOwner~=owner then
+    observed,confirmed,scannedOwner,logHint={},{},owner,nil
+    if not p or not p.autoLog23 then return end
+  end
+  local rows,err=C.readLog()
+  if not rows or rows.owner~=owner then
+    observed,confirmed,logHint={},{},err or "No visible log"
+    return
+  end
+  local found,stable,count={},{},0
+  p.routes1912=p.routes1912 or {}
+  for _,v in ipairs(rows)do
+    local n=v.name
+    local state=v.complete and "Log complete" or "Log listed"
+    found[n]=state
+    for id,status in pairs(v.missions or {})do
+      local key=n.."#"..id
+      if status~="conflict" then
+        found[key]=status
+        if observed[key]==status and observed[n]==state then
+          stable[key]=status
+          if status=="done" then
+            p.missionLog23=p.missionLog23 or {}
+            if not p.missionLog23[key] then p.missionLog23[key]=true dirty=true end
+          end
+        end
+      end
+    end
+    if observed[n]==state then
+      stable[n]=state
+      count=count+1
+      if v.complete then
+        local r=p.routes1912[n] or {}
+        if not r.logSeen23 then
+          r.logSeen23=true
+          r.started,r.finished=true,true
+          p.routes1912[n]=r
+          dirty=true
+        end
+      end
+    end
+  end
+  observed,confirmed=found,stable
+  logHint=count.." stable / "..#rows.." visible"
 end
 local function readTracker(draft)
   if not g_ui or not g_ui.getRootWidget then return note:setText("Use Confirm") end
@@ -589,7 +675,12 @@ button("Collection guide",function()
     "All examples are editable. List editors replace the list. Keep existing rows to preserve them."
   })
 end)
-macro(1000,refresh)
+local scanTicks=0
+macro(1000,function()
+  refresh()
+  scanTicks=scanTicks+1
+  if scanTicks>=4 then scanTicks=0 C.pollLog() end
+end)
 refresh()
 -- The dashboard only keeps the selected view. Journal data follows the logged-in character.
 dofile("/collection/guide.lua")
@@ -598,6 +689,9 @@ dofile("/collection/wiki.lua")
 dofile("/collection/walks.lua")
 if not QuestIndex1912 then dofile("/collection/index.lua") end
 dofile("/collection/catalog.lua")
+dofile("/collection/field.lua")
+dofile("/collection/routes23.lua")
+dofile("/collection/books24.lua")
 local view,focus,query,journalOwner,revision="home",nil,"",nil,0
 local feedback=""
 local function navigate(v,n)

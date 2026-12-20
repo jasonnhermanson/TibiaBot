@@ -1,0 +1,11 @@
+QuestBook24={id="e7b0c0edcb7cea",
+{"886389d933e6af","Preparation","Quest","Area  -  Venore Amazon Camp","Destroy Field runes in case your path gets blocked by Fire Fields casted by Witches (not necessarily needed)"},
+{"957e2687623ca3","Route","Note  -  Two separate quests listed are listed on this page, since they are very close to each other and have similar requirements. However, the spoiler will be in two parts. / These quests are not complicated; the only difficulty is defeating the creatures that guard the rewards."},
+{"406169e42b2e59","Required Equipment","Destroy Field runes in case your path gets blocked by Fire Fields casted by Witches (not necessarily needed)"},
+{"cb8fcc590272b2","Adviced level and skills","(Taken from Hunting Places Amazon Camp):","Knights: At least level 9 and skills 45/40.","Paladins: At least level 9 and 40 distance.","Mages: At least level 7.","Watch out for lured Witches!"},
+{"6c0dc1ce888877","Witch Hill (Skull of Ratha)","Travel through Green Claw Swamp to the Amazon Encampment, North of Venore.","\"Witch Hill\" is located near the center of the camp, 32846,31920,7.","After defeating two Witches, three Valkeries and two Lions, open the two boxes to obtain 2 bags: one containing a White Pearl, the Skull of Ratha and a second containing a Wolf Tooth Chain and a Dwarven Ring. Do not throw the Skull of Ratha away, you can trade it to the Explorer Society outposts in Northport or Port Hope for a 250 gp reward."},
+{"eb2adbdf316740","Crystal Necklace and Black Pearls","This quest is located under-ground east of \"Witch Hill\". To get there go downstairs the \"Witch house\" (purple mark).","Follow the map of this basement in order to obtain your reward, it is guarded by a Witch and 3-5 Valkeries. / Once they are defeated, open the chest to find a bag with 100gp, a Crystal Necklace, and 2 Black Pearls."},
+{"63aed6b5980e3f","Rewards","White Pearl","2 x Black Pearl","Skull of Ratha","Wolf Tooth Chain","Dwarven Ring","Crystal Necklace","GOLD  -  100"},
+{"408db1540a0dd3","Encounters","Valkyrie  -  DANGER","Lion  -  DANGER","Witch  -  DANGER","Amazon  -  DANGER"},
+{"ee53f1972eaa57","Origins rewards / recheck","Title match - Skull of Ratha (4 AP in earlier records). Verify before claiming."},
+}

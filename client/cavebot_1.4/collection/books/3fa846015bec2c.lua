@@ -1,0 +1,10 @@
+QuestBook24={id="3fa846015bec2c",
+{"3b8d09d1160efd","Preparation","Quest","Area  -  Ab'Dendriel, Elvenbane","Pack or check  -  Destroy Field Rune, Mirror, Shovel + Rope"},
+{"86b0a4c2b09d0d","Required Equipment","Destroy Field Rune","Shovel","Rope","Mirror (provided by Eroth)"},
+{"ffbda46ea7dcd6","Method","Go to Ab'Dendriel. Go up one floor in the depot and head west. Talk to the NPC Eroth about a mission. He will say you have to destroy an orb in the top of the tower of Elvenbane with a Mirror.","Enter the Elvenbane Fortress 32579,31680,7 (you'll need a Destroy Field Rune) and go into the central tower. Go up to the last floor (be prepared to face many monsters, listed above) and use the Mirror on the Scrying Ball you see there.","Report back to Eroth to get your reward."},
+{"52902f983d1987","Dialogue / Transcripts","Eroth in Ab'Dendriel","Talk to Eroth  -  hi  >  mission  >  yes","Talk to Eroth  -  hi  >  mission"},
+{"2e81ca23d7b4f8","Rewards","10 x Platinum Coin","Elven Amulet"},
+{"9a6406f6ebfc18","Encounters","Orc  -  DANGER","Orc Shaman  -  DANGER","Orc Warrior  -  DANGER","Orc Berserker  -  DANGER","Troll  -  DANGER","Minotaur Mage  -  DANGER","Minotaur  -  DANGER","Minotaur Guard  -  DANGER","Dragon  -  DANGER","Demon Skeleton  -  DANGER","Elf Arcanist  -  DANGER","Dwarf  -  DANGER"},
+{"efcb1908f3dff1","NPCs","Eroth  -  CONTACT"},
+{"0a32b28af4eeb6","Locations","Elvenbane, Ab'Dendriel"},
+}

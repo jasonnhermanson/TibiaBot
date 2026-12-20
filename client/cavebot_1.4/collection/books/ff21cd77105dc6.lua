@@ -1,0 +1,10 @@
+QuestBook24={id="ff21cd77105dc6",
+{"004925c6406249","Preparation","Premium","Area  -  Nibelor, Svargrond","Pack or check  -  Barbarian Test Quest, Nibelor 5, 100 green perch or rainbow trout (99 then 1)"},
+{"bff3185d721fdb","Requirements","Access to Nibelor (complete the Barbarian Test Quest and The Ice Islands Quest, up to Nibelor 5: Cure the Dogs)."},
+{"6b3bc706d0ff72","Method","You will need to give a combined total of 99 Green Perches or Rainbow Trouts to Sinatuki and after that give her one more Green Perch or Rainbow Trout (100 fishes in total). There are multiple ways to obtain the fish:","Ice Fishing in and around Svargrond.","Loot them from Chakoyas or other creatures.","Buy from other players.","After obtaining the required amount of fish, go to Sinatuki and talk to them. After delivering all fish you will get your reward of 5 Shards and the achievement Jamjam."},
+{"1b1b4005cff798","Dialogue / Transcripts","Talk to Sinatuki  -  Hi  >  Chuqua  >  Nupi","Sinatuki will take the first stack of fishes the player have (green perches or rainbow trouts)","Talk to Sinatuki  -  Chuqua  >  Nupi","Sinatuki will take the last stack of those fishes (green perches or rainbow trouts) from player's inventory. If you have 100 fishes, you must take one away from your inventory, or else you will have to deliver another fish, because the NPC eats the entire stack.","Talk to Sinatuki  -  Chuqua  >  Nupi"},
+{"39558bc6668258","Rewards","5 x Shard","Jamjam"},
+{"91d24f1b58d04d","Encounters","Rat  -  DANGER","Polar Bear  -  DANGER","Winter Wolf  -  DANGER"},
+{"28e3c3f2e9e4cc","NPCs","Sinatuki  -  CONTACT"},
+{"0285bdea8b23fe","Locations","Nibelor, Svargrond"},
+}

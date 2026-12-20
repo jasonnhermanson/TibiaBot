@@ -1,0 +1,7 @@
+QuestBook24={id="79c5e179515474",
+{"9a49f05c338551","Preparation","Mini world change  /  Premium","Area  -  Tiquanda"},
+{"b9ddfab5735bbe","Messages","Strange sounds echo through Trapwood as hunters and dworcs fight over the holy grounds and the game that roams there.","Beware of Tiquanda's dworcs, you all! In their voodoo circle, heads will fall!","when the Dworcs dominate","Hunters in the Tiquanda jungle have made camp, behaving like tramps!","when the Hunters dominate"},
+{"b4c0efc8a6d5b0","Method","This MWC revolves around the war between Hunters and Dworcs over some holy grounds in Tiquanda, 32900,32792,7. One day, you might find Hunters and Poachers roaming here in a Hunter Camp, but on another the Dworcs might be on the winning hand and dominating the grounds in a Dworc Camp. Depending on who is dominating at the moment you might also encounter the boss of that clan, namely Arthom the Hunter or Oodok Witchmaster."},
+{"7dd0402e94ea44","Encounters","Hunter  -  DANGER","Dworc Voodoomaster  -  DANGER","Dworc Fleshhunter  -  DANGER","Dworc Venomsniper  -  DANGER","Poacher  -  DANGER","Arthom The Hunter  -  BOSS","Oodok Witchmaster  -  BOSS"},
+{"2b2769e72f8c23","Locations","Tiquanda, Hunter Camp, Dworc Camp"},
+}

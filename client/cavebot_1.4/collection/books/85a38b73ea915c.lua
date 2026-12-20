@@ -1,0 +1,10 @@
+QuestBook24={id="85a38b73ea915c",
+{"5481df9eaa6c64","Preparation","Access quest  /  Level 250  /  Premium","Area  -  Asura Palace","Pack or check  -  Asura Palace Quest, The Lost Brother Quest, Dwarven Ring (optional)"},
+{"b393d71e82e537","Vault keys","At level 250 or higher enter Asura Palace north of Port Hope. Descend at 32951,32669,7. Explore the cracks on the first basement level and recover the keys for the south and east doors.","Take the southwest descent to basement three. Go north and east through the portal for Silver Chimes. Return to basement two."},
+{"388a92dcbaee29","Three portals","Wear a red nonmetal armour such as a Doublet. Fight The Diamond Blossom and take ebony from the chest.","Equip Silver Chimes in the shield hand before entering The Blazing Rose's portal. Collect the Perfume Flacon.","Down on basement three, use the perfume before entering the central death portal. Defeat The Lily of Night and take the skull. Find The Peacock Ballad in the northern chest."},
+{"5bfeaa7cc02902","Break the curse","Join ebony and skull, then use a Strand of Hair on the unstrung fiddle. Play it at the purple portal on basement two. The first failure should update The Secret Library log.","Visit 32621,32738,6 above Port Hope depot. Say hi / daughter. Return to the same portal and play again.","Enter and inspect the north desk for the Secret Map. Report on Cormaya at 33343,32021,7 if continuing the Library."},
+{"2377e2e96e4e32","Rewards","Asura Vaults  -  Full access to True Asuri and the final chamber","Bone Fiddle","Secret Map"},
+{"3ce98a494b0c38","Encounters","Dawnfire Asura  -  DANGER","Midnight Asura  -  DANGER","Frost Flower Asura  -  DANGER","True Dawnfire Asura  -  DANGER","True Midnight Asura  -  DANGER","True Frost Flower Asura  -  DANGER","The Diamond Blossom  -  BOSS","The Blazing Rose  -  BOSS","The Lily of Night  -  BOSS"},
+{"acccf12ff5ff98","NPCs","Dedoras  -  CONTACT","Gail  -  CONTACT"},
+{"ca00f70547b6c4","Locations","Asura Palace, Cormaya, Asura Vaults, Port Hope"},
+}

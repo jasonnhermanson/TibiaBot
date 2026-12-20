@@ -1,0 +1,10 @@
+QuestBook24={id="b70c761273790e",
+{"3310d2ee6d62bd","Preparation","Level 32","Area  -  Kazordoon","Pack or check  -  Rope"},
+{"5930e00d99dc29","Required Equipment","Rope"},
+{"dec1173ab1da71","Notes","Do not underestimate this quest's difficulty, as the circle room has a fast respawn and Dwarf Geomancers, Dwarf Guards and Dwarf Soldiers will come to you from all sides."},
+{"20ef4d6c5edb60","Method","Go to Kazordoon, and enter the Dwarf mine located 32495,31975,7.","You will be in a very small cave with one or two Dwarves. Go down a level.","Follow this path to the north-east, and go down the hole:","Follow this path to the north, and then east, and go down the hole:","Follow this path to the south, west, and then north. Watch out for groups of Dwarf Soldiers. Go down the hole:","This level has many small groups of Dwarf Guards. Even though it is a short walk, they come at you from both directions. Go directly south, and go down the hole:","Follow this path to the south, west, and north through the Dwarf Guards. Here you will have to go through the Level 32 Door of Expertise. Before going down the hole, get ready with your rope, in case you need to make a quick exit. You will be swarmed with Dwarf Soldiers, Dwarf Guards and Dwarf Geomancers down this hole:","This room is where the quest boxes are. Work your way through the Dwarves to the far south end of the room to get your reward. Be very careful, there are a lot of Dwarf Geomancers and Dwarf Guards waiting for you! By staying to the eastern side of the room, you will avoid most of the Dwarves or save mana for the quest since Dwarf Geomancers will use mana drain (0-80). Kill the geomancers fast using distance weapons or runes, but be careful when using melee, as they heal quickly and might lure you into a group of dwarves."},
+{"93a75d7f4405e0","Rewards","Dwarven Axe","War Hammer"},
+{"28e7b03a6cfaaf","Encounters","Rotworm  -  DANGER","Poison Spider  -  DANGER"},
+{"73973228bc3a13","Locations","Kazordoon"},
+{"ae952f8eef92ab","Origins rewards / recheck","Inferred match - War Hammer and Dwarven Axe (5 AP in earlier records). Verify before claiming."},
+}

@@ -1,0 +1,410 @@
+# Quest atlas • TibiaBot 1.9.24
+## Installation
+Close Origins. Back up your profile. For an upgrade, copy your existing 1.9.23 folder, change the version in the copy to 1.9.24, and merge the matching update folder into it. Keep the class and slot. Select the copy in the bot menu. The update includes Rare Loot. Your saved Target settings, routes and character storage stay in the copy. For a clean install extract one full client folder under bot with main.lua directly inside it.
+
+## Reading a guide
+Open Main → Quests → All, pick a title and choose Detailed guide. Select a chapter and read left to right across each row. Use Next for more pages. Mark read advances to the next section. Resume goes to the first unread section. The old 2,439 checklist steps and quest completion flags remain separate. Nothing in the guides moves your character, talks to NPCs or grants rewards. For a larger view open Quest_Atlas_1.9.24.html offline. Use search to check the full guide text. Coordinates open TibiaMaps online.
+
+## Coverage
+All 366 original entries have a guide. Five are directories and Brave New World is a historical shortcut. Lower Roshamuul covers the early stages of the broader Roshamuul quest. Alternative paths, unresolved puzzles, event schedules and legacy content need game checks. Some map-dependent steps require opening the linked source. Other Tibia guides contains 24 additional references kept separate from server-confirmed quests.
+
+The [standard index](https://tibia.gg/en/browse/quests) has 516 rows. 123 are key records. The original 366 names pointed to 365 distinct pages. The 28 remaining non-key pages yielded 24 guides. Four have no standalone route in the material retrieved, including the Lower Roshamuul label. See the audit CSV. Make Believe uses the Tibia Wiki BR route for standard 15.30. It is unverified on Origins.
+
+## Origins verification
+[Server info](https://tibiaorigins.com/serverinfo.php), [news](https://tibiaorigins.com/sub.php?page=news), [changelog](https://tibiaorigins.com/changelog.php) and [calculator](https://tibiaorigins.com/calculator.php) do not provide a complete quest roster. The server advertises expanded attribute rewards. The linked [server wiki](https://tibia-origins.fandom.com/wiki/Quests) and [attribute list](https://tibia-origins.fandom.com/wiki/Quest_Attribute_Rewards) were unavailable during the audit. The reward CSV maps 84 previously recorded objectives to related titles. Values and inferred matches require verification. The [13 Origins entries](Origins_Routes.md) incorporate supplied server notes and need live confirmation. Standard Tibia availability does not establish Origins availability.
+
+Open the native English Quest Log, show completed titles and choose Main → Quests → Review log gaps. Scroll through the native log and use Scan again for each screen. This local read-only check shows unmatched labels, including possible aliases and interface text. It cannot see undiscovered quests. No entries are added or marked complete. Auto log remains independent.
+
+## Credits
+Guide text and facts adapted from TibiaWiki contributors via TibiaGG. Chapters, extracted player keywords, coordinate labels, tables and summaries were rearranged for the client. Adapted CC content is shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Original authors retain their rights. Source links include contributor references. See JOURNAL.md for server notes and earlier adaptations.
+
+- [20 Years a Cook](https://tibia.gg/en/wiki/20-years-a-cook) — EN 20 Years a Cook Quest, EN 20 Years a Cook Quest/Spoiler
+- [25 Years of Tibia](https://tibia.gg/en/wiki/25-years-of-tibia) — EN 25 Years of Tibia Quest, EN 25 Years of Tibia Quest/Spoiler
+- [A Father's Burden](https://tibia.gg/en/wiki/a-fathers-burden) — EN A Father's Burden Quest, EN A Father's Burden Quest/Spoiler
+- [A Piece of Cake](https://tibia.gg/en/wiki/a-piece-of-cake) — EN A Piece of Cake, EN A Piece of Cake/Spoiler
+- [A Pirate's Death to Me](https://tibia.gg/en/wiki/a-pirates-death-to-me) — EN A Pirate's Death to Me, EN A Pirate's Death to Me/Spoiler
+- [A Pirate's Tail](https://tibia.gg/en/wiki/a-pirates-tail) — EN A Pirate's Tail Quest, EN A Pirate's Tail Quest/Spoiler
+- [Adorned UH Rune Quest](https://tibia.gg/en/wiki/adorned-uh-rune-quest) — EN Adorned UH Rune Quest, EN Adorned UH Rune Quest/Spoiler
+- [Adventurers Guild](https://tibia.gg/en/wiki/adventurers-guild)
+- [Adventures of Galthen](https://tibia.gg/en/wiki/adventures-of-galthen) — EN Adventures of Galthen Quest, EN Adventures of Galthen Quest/Spoiler
+- [Afflicted Outfits Quest](https://tibia.gg/en/wiki/afflicted-outfits-quest) — BR Afflicted Outfits Quest, EN Afflicted Outfits Quest, EN Afflicted Outfits Quest/Spoiler
+- [Against the Spider Cult Quest](https://tibia.gg/en/wiki/against-the-spider-cult-quest) — EN Against the Spider Cult Quest, EN Against the Spider Cult Quest/Spoiler
+- [Alawar's Vault Quest](https://tibia.gg/en/wiki/alawars-vault-quest) — EN Alawar's Vault Quest, EN Alawar's Vault Quest/Spoiler
+- [An Interest In Botany Quest](https://tibia.gg/en/wiki/an-interest-in-botany-quest) — EN An Interest In Botany Quest, EN An Interest In Botany Quest/Spoiler
+- [An Uneasy Alliance](https://tibia.gg/en/wiki/an-uneasy-alliance) — EN An Uneasy Alliance Quest, EN An Uneasy Alliance Quest/Spoiler
+- [Ancient Aucar Outfits Quest](https://tibia.gg/en/wiki/ancient-aucar-outfits-quest) — EN Ancient Aucar Outfits Quest, EN Ancient Aucar Outfits Quest/Spoiler
+- [Annual Autumn Vintage](https://tibia.gg/en/wiki/annual-autumn-vintage) — EN Annual Autumn Vintage, EN Annual Autumn Vintage/Spoiler
+- [Arito's Task Quest](https://tibia.gg/en/wiki/aritos-task-quest) — EN Arito's Task Quest, EN Arito's Task Quest/Spoiler
+- [Assassin Outfits Quest](https://tibia.gg/en/wiki/assassin-outfits-quest) — BR Assassin Outfits Quest, EN Assassin Outfits Quest, EN Assassin Outfits Quest/Spoiler
+- [Asura Palace Quest](https://tibia.gg/en/wiki/asura-palace-quest) — EN Asura Palace Quest, EN Asura Palace Quest/Spoiler
+- [Awash World Change](https://tibia.gg/en/wiki/awash-world-change) — EN Awash World Change, EN Awash World Change/Spoiler
+- [Bank Robbery Mini World Change](https://tibia.gg/en/wiki/bank-robbery-mini-world-change) — EN Bank Robbery Mini World Change, EN Bank Robbery Mini World Change/Spoiler
+- [Barbarian Arena Quest](https://tibia.gg/en/wiki/barbarian-arena-quest) — EN Barbarian Arena Quest, EN Barbarian Arena Quest/Spoiler
+- [Barbarian Axe Quest](https://tibia.gg/en/wiki/barbarian-axe-quest) — EN Barbarian Axe Quest, EN Barbarian Axe Quest/Spoiler
+- [Barbarian Outfits Quest](https://tibia.gg/en/wiki/barbarian-outfits-quest) — BR Barbarian Outfits Quest, EN Barbarian Outfits Quest, EN Barbarian Outfits Quest/Spoiler
+- [Barbarian Test Quest](https://tibia.gg/en/wiki/barbarian-test-quest) — EN Barbarian Test Quest, EN Barbarian Test Quest/Spoiler
+- [Battle Axe Quest](https://tibia.gg/en/wiki/battle-axe-quest) — EN Battle Axe Quest, EN Battle Axe Quest/Spoiler
+- [Battle Mage Outfits Quest](https://tibia.gg/en/wiki/battle-mage-outfits-quest) — EN Battle Mage Outfits Quest, EN Battle Mage Outfits Quest/Spoiler
+- [Bear Room Quest](https://tibia.gg/en/wiki/bear-room-quest) — EN Bear Room Quest, EN Bear Room Quest/Spoiler
+- [Beggar Outfits Quest](https://tibia.gg/en/wiki/beggar-outfits-quest) — EN Beggar Outfits Quest, EN Beggar Outfits Quest/Spoiler
+- [Behemoth Quest](https://tibia.gg/en/wiki/behemoth-quest) — BR Behemoth Quest, EN Behemoth Quest, EN Behemoth Quest/Spoiler
+- [Berserk Potion Quest](https://tibia.gg/en/wiki/berserk-potion-quest) — EN Berserk Potion Quest, EN Berserk Potion Quest/Spoiler
+- [Berserker Treasure Quest](https://tibia.gg/en/wiki/berserker-treasure-quest) — EN Berserker Treasure Quest, EN Berserker Treasure Quest/Spoiler
+- [Bewitched](https://tibia.gg/en/wiki/bewitched) — EN Bewitched, EN Bewitched/Spoiler
+- [Bigfoot's Burden](https://tibia.gg/en/wiki/bigfoots-burden) — BR Bigfoot's Burden Quest, EN Bigfoot's Burden Quest, EN Bigfoot's Burden Quest/Spoiler
+- [Black Knight Quest](https://tibia.gg/en/wiki/black-knight-quest) — BR Black Knight Quest, EN Black Knight Quest, EN Black Knight Quest/Spoiler
+- [Blood Brothers](https://tibia.gg/en/wiki/blood-brothers) — EN Blood Brothers Quest, EN Blood Brothers Quest/Spoiler
+- [Blood Herb Quest](https://tibia.gg/en/wiki/blood-herb-quest) — BR Blood Herb Quest, EN Blood Herb Quest, EN Blood Herb Quest/Spoiler
+- [Bored Mini World Change](https://tibia.gg/en/wiki/bored-mini-world-change) — EN Bored Mini World Change, EN Bored Mini World Change/Spoiler
+- [Braindeath Quest](https://tibia.gg/en/wiki/braindeath-quest) — EN Braindeath Quest, EN Braindeath Quest/Spoiler
+- [Brave New World](https://tibia.gg/en/wiki/brave-new-world)
+- [Brotherhood Outfits Quest](https://tibia.gg/en/wiki/brotherhood-outfits-quest) — BR Brotherhood Outfits Quest, EN Brotherhood Outfits Quest, EN Brotherhood Outfits Quest/Spoiler
+- [Captain Iglues Treasure Quest](https://tibia.gg/en/wiki/captain-iglues-treasure-quest) — EN Captain Iglues Treasure Quest, EN Captain Iglues Treasure Quest/Spoiler
+- [Cartography 101 Quest](https://tibia.gg/en/wiki/cartography-101-quest) — EN Cartography 101 Quest, EN Cartography 101 Quest/Spoiler
+- [Cave Explorer Outfits Quest](https://tibia.gg/en/wiki/cave-explorer-outfits-quest) — EN Cave Explorer Outfits Quest, EN Cave Explorer Outfits Quest/Spoiler
+- [Chakoya Iceberg Mini World Change](https://tibia.gg/en/wiki/chakoya-iceberg-mini-world-change) — EN Chakoya Iceberg Mini World Change, EN Chakoya Iceberg Mini World Change/Spoiler
+- [Child of Destiny](https://tibia.gg/en/wiki/child-of-destiny) — EN Child of Destiny Quest, EN Child of Destiny Quest/Spoiler
+- [Children of the Revolution](https://tibia.gg/en/wiki/children-of-the-revolution) — BR Children of the Revolution Quest, EN Children of the Revolution Quest, EN Children of the Revolution Quest/Spoiler
+- [Chyllfroest Mini World Change](https://tibia.gg/en/wiki/chyllfroest-mini-world-change) — EN Chyllfroest Mini World Change, EN Chyllfroest Mini World Change/Spoiler
+- [Circle Room Quest](https://tibia.gg/en/wiki/circle-room-quest) — EN Circle Room Quest, EN Circle Room Quest/Spoiler
+- [Citizen Outfits Quest](https://tibia.gg/en/wiki/citizen-outfits-quest) — BR Citizen Outfits Quest, EN Citizen Outfits Quest, EN Citizen Outfits Quest/Spoiler
+- [Citizen Outfits Quest on Rook](https://tibia.gg/en/wiki/citizen-outfits-quest-on-rook) — EN Citizen Outfits Quest on Rook, EN Citizen Outfits Quest on Rook/Spoiler
+- [Citizen of Issavi Outfits Quest](https://tibia.gg/en/wiki/citizen-of-issavi-outfits-quest) — EN Citizen of Issavi Outfits Quest, EN Citizen of Issavi Outfits Quest/Spoiler
+- [Combat Knife Quest](https://tibia.gg/en/wiki/combat-knife-quest) — EN Combat Knife Quest, EN Combat Knife Quest/Spoiler
+- [Crusader Helmet Quest](https://tibia.gg/en/wiki/crusader-helmet-quest) — BR Crusader Helmet Quest, EN Crusader Helmet Quest, EN Crusader Helmet Quest/Spoiler
+- [Crystal Wand Quest](https://tibia.gg/en/wiki/crystal-wand-quest) — EN Crystal Wand Quest, EN Crystal Wand Quest/Spoiler
+- [Crystal Warlord Outfits Quest](https://tibia.gg/en/wiki/crystal-warlord-outfits-quest) — BR Crystal Warlord Outfits Quest, EN Crystal Warlord Outfits Quest, EN Crystal Warlord Outfits Quest/Spoiler
+- [Cults of Tibia](https://tibia.gg/en/wiki/cults-of-tibia) — EN Cults of Tibia Quest, EN Cults of Tibia Quest/Spoiler
+- [Dangerous Depths](https://tibia.gg/en/wiki/dangerous-depths) — EN Dangerous Depths Quest, EN Dangerous Depths Quest/Spoiler
+- [Darashia Dragon Quest](https://tibia.gg/en/wiki/darashia-dragon-quest) — EN Darashia Dragon Quest, EN Darashia Dragon Quest/Spoiler
+- [Dark Armor Quest](https://tibia.gg/en/wiki/dark-armor-quest) — EN Dark Armor Quest, EN Dark Armor Quest/Spoiler
+- [Dark Trails](https://tibia.gg/en/wiki/dark-trails) — EN Dark Trails Quest, EN Dark Trails Quest/Spoiler
+- [Dawnport Quest](https://tibia.gg/en/wiki/dawnport-quest) — EN Dawnport Quest, EN Dawnport Quest/Spoiler
+- [Dead Archer Quest](https://tibia.gg/en/wiki/dead-archer-quest) — EN Dead Archer Quest, EN Dead Archer Quest/Spoiler
+- [Decaying Defender Outfits Quest](https://tibia.gg/en/wiki/decaying-defender-outfits-quest) — EN Decaying Defender Outfits Quest, EN Decaying Defender Outfits Quest/Spoiler
+- [Deeper Fibula Quest](https://tibia.gg/en/wiki/deeper-fibula-quest) — BR Deeper Fibula Quest, EN Deeper Fibula Quest, EN Deeper Fibula Quest/Spoiler
+- [Deepling Outfits Quest](https://tibia.gg/en/wiki/deepling-outfits-quest) — BR Deepling Outfits Quest
+- [Deeplings World Change](https://tibia.gg/en/wiki/deeplings-world-change) — EN Deeplings World Change, EN Deeplings World Change/Spoiler
+- [Demon Helmet Quest](https://tibia.gg/en/wiki/demon-helmet-quest) — BR The Demon Helmet Quest, EN Demon Helmet Quest, EN Demon Helmet Quest/Spoiler
+- [Demon Outfits Quest](https://tibia.gg/en/wiki/demon-outfits-quest) — EN Demon Outfits Quest, EN Demon Outfits Quest/Spoiler
+- [Demon Wars World Change](https://tibia.gg/en/wiki/demon-wars-world-change) — EN Demon Wars World Change, EN Demon Wars World Change/Spoiler
+- [Demon's Lullaby](https://tibia.gg/en/wiki/demons-lullaby) — EN Demon's Lullaby, EN Demon's Lullaby/Spoiler
+- [Demona Ring Quest](https://tibia.gg/en/wiki/demona-ring-quest) — EN Demona Ring Quest, EN Demona Ring Quest/Spoiler
+- [Devil Helmet Quest](https://tibia.gg/en/wiki/devil-helmet-quest) — EN Devil Helmet Quest, EN Devil Helmet Quest/Spoiler
+- [Devovorga's Essence Mini World Change](https://tibia.gg/en/wiki/devovorgas-essence-mini-world-change) — EN Devovorga's Essence Mini World Change, EN Devovorga's Essence Mini World Change/Spoiler
+- [Discoverer Outfits Quest](https://tibia.gg/en/wiki/discoverer-outfits-quest) — BR Discoverer Outfits Quest
+- [Double Hero Quest](https://tibia.gg/en/wiki/double-hero-quest) — EN Double Hero Quest, EN Double Hero Quest/Spoiler
+- [Doublet Quest](https://tibia.gg/en/wiki/doublet-quest) — EN Doublet Quest, EN Doublet Quest/Spoiler
+- [Down the Drain Mini World Change](https://tibia.gg/en/wiki/down-the-drain-mini-world-change) — EN Down the Drain Mini World Change, EN Down the Drain Mini World Change/Spoiler
+- [Draccoon Herald Outfits Quest](https://tibia.gg/en/wiki/draccoon-herald-outfits-quest) — EN Draccoon Herald Outfits Quest, EN Draccoon Herald Outfits Quest/Spoiler
+- [Draconia Quest](https://tibia.gg/en/wiki/draconia-quest) — EN Draconia Quest, EN Draconia Quest/Spoiler
+- [Dragon Corpse Quest](https://tibia.gg/en/wiki/dragon-corpse-quest) — EN Dragon Corpse Quest, EN Dragon Corpse Quest/Spoiler
+- [Dragon Slayer Outfits Quest](https://tibia.gg/en/wiki/dragon-slayer-outfits-quest) — EN Dragon Slayer Outfits Quest, EN Dragon Slayer Outfits Quest/Spoiler
+- [Dragon Tower Quest](https://tibia.gg/en/wiki/dragon-tower-quest) — EN Dragon Tower Quest, EN Dragon Tower Quest/Spoiler
+- [Dream Warden Outfits Quest](https://tibia.gg/en/wiki/dream-warden-outfits-quest) — EN Dream Warden Outfits Quest, EN Dream Warden Outfits Quest/Spoiler
+- [Dream Warrior Outfits Quest](https://tibia.gg/en/wiki/dream-warrior-outfits-quest) — EN Dream Warrior Outfits Quest, EN Dream Warrior Outfits Quest/Spoiler
+- [Dreamer's Challenge Quest](https://tibia.gg/en/wiki/dreamers-challenge-quest) — EN Dreamer's Challenge Quest, EN Dreamer's Challenge Quest/Spoiler
+- [Druid Outfits Quest](https://tibia.gg/en/wiki/druid-outfits-quest) — EN Druid Outfits Quest, EN Druid Outfits Quest/Spoiler
+- [Druid Outfits Quest on Rook](https://tibia.gg/en/wiki/druid-outfits-quest-on-rook) — EN Druid Outfits Quest on Rook, EN Druid Outfits Quest on Rook/Spoiler
+- [Edron Goblin Quest](https://tibia.gg/en/wiki/edron-goblin-quest) — EN Edron Goblin Quest, EN Edron Goblin Quest/Spoiler
+- [Elemental Spheres](https://tibia.gg/en/wiki/elemental-spheres) — EN Elemental Spheres Quest, EN Elemental Spheres Quest/Spoiler
+- [Elementalist Outfits Quest](https://tibia.gg/en/wiki/elementalist-outfits-quest) — BR Elementalist Outfits Quest, EN Elementalist Outfits Quest, EN Elementalist Outfits Quest/Spoiler
+- [Elephant Tusk Quest](https://tibia.gg/en/wiki/elephant-tusk-quest) — EN Elephant Tusk Quest, EN Elephant Tusk Quest/Spoiler
+- [Elvenbane Quest](https://tibia.gg/en/wiki/elvenbane-quest) — EN Elvenbane Quest, EN Elvenbane Quest/Spoiler
+- [Emperor's Cookies Quest](https://tibia.gg/en/wiki/emperors-cookies-quest) — EN Emperor's Cookies Quest, EN Emperor's Cookies Quest/Spoiler
+- [Explorer Brooch Quest](https://tibia.gg/en/wiki/explorer-brooch-quest) — EN Explorer Brooch Quest, EN Explorer Brooch Quest/Spoiler
+- [Falconer Outfits Quest](https://tibia.gg/en/wiki/falconer-outfits-quest) — EN Falconer Outfits Quest, EN Falconer Outfits Quest/Spoiler
+- [Fanfare Quest](https://tibia.gg/en/wiki/fanfare-quest) — EN Fanfare Quest, EN Fanfare Quest/Spoiler
+- [Feaster of Souls](https://tibia.gg/en/wiki/feaster-of-souls) — EN Feaster of Souls Quest, EN Feaster of Souls Quest/Spoiler
+- [Ferumbras' Ascension Quest](https://tibia.gg/en/wiki/ferumbras-ascension-quest) — BR Ferumbras' Ascendant Quest, EN Ferumbras' Ascension Quest, EN Ferumbras' Ascension Quest/Spoiler
+- [Festive Outfits Quest](https://tibia.gg/en/wiki/festive-outfits-quest) — EN Festive Outfits Quest, EN Festive Outfits Quest/Spoiler
+- [Fire Axe Quest](https://tibia.gg/en/wiki/fire-axe-quest) — EN Fire Axe Quest, EN Fire Axe Quest/Spoiler
+- [Fire from the Earth Mini World Change](https://tibia.gg/en/wiki/fire-from-the-earth-mini-world-change) — EN Fire from the Earth Mini World Change, EN Fire from the Earth Mini World Change/Spoiler
+- [Fire-Fighter Outfits Quest](https://tibia.gg/en/wiki/fire-fighter-outfits-quest) — EN Fire-Fighter Outfits Quest, EN Fire-Fighter Outfits Quest/Spoiler
+- [Fishing Box Quest](https://tibia.gg/en/wiki/fishing-box-quest) — EN Fishing Box Quest, EN Fishing Box Quest/Spoiler
+- [Forgotten Knowledge](https://tibia.gg/en/wiki/forgotten-knowledge) — EN Forgotten Knowledge Quest, EN Forgotten Knowledge Quest/Spoiler
+- [Formal Dress Outfits Quest](https://tibia.gg/en/wiki/formal-dress-outfits-quest) — EN Formal Dress Outfits Quest, EN Formal Dress Outfits Quest/Spoiler
+- [Formorgar Mines Hoist Quest](https://tibia.gg/en/wiki/formorgar-mines-hoist-quest) — EN Formorgar Mines Hoist Quest, EN Formorgar Mines Hoist Quest/Spoiler
+- [Formorgar Mines Quest](https://tibia.gg/en/wiki/formorgar-mines-quest) — EN Formorgar Mines Quest, EN Formorgar Mines Quest/Spoiler
+- [Friends and Traders](https://tibia.gg/en/wiki/friends-and-traders)
+- [Frost Dragon Quest](https://tibia.gg/en/wiki/frost-dragon-quest) — EN Frost Dragon Quest, EN Frost Dragon Quest/Spoiler
+- [Fury Gates Mini World Change](https://tibia.gg/en/wiki/fury-gates-mini-world-change) — EN Fury Gates Mini World Change, EN Fury Gates Mini World Change/Spoiler
+- [Geomancer Quest](https://tibia.gg/en/wiki/geomancer-quest) — EN Geomancer Quest, EN Geomancer Quest/Spoiler
+- [Ghoul Room Quest](https://tibia.gg/en/wiki/ghoul-room-quest) — EN Ghoul Room Quest, EN Ghoul Room Quest/Spoiler
+- [Giant Smithhammer Quest](https://tibia.gg/en/wiki/giant-smithhammer-quest) — EN Giant Smithhammer Quest, EN Giant Smithhammer Quest/Spoiler
+- [Glooth Engineer Outfits Quest](https://tibia.gg/en/wiki/glooth-engineer-outfits-quest) — EN Glooth Engineer Outfits Quest, EN Glooth Engineer Outfits Quest/Spoiler
+- [Glooth Glider Quest](https://tibia.gg/en/wiki/glooth-glider-quest) — BR Glooth Glider Quest
+- [Goblin Merchant](https://tibia.gg/en/wiki/goblin-merchant) — BR Goblin Merchant Quest, EN Goblin Merchant Quest, EN Goblin Merchant Quest/Spoiler
+- [Goblin Temple Quest](https://tibia.gg/en/wiki/goblin-temple-quest) — EN Goblin Temple Quest, EN Goblin Temple Quest/Spoiler
+- [Golden Outfits Quest](https://tibia.gg/en/wiki/golden-outfits-quest) — EN Golden Outfits Quest, EN Golden Outfits Quest/Spoiler
+- [Grave Danger](https://tibia.gg/en/wiki/grave-danger) — EN Grave Danger Quest, EN Grave Danger Quest/Spoiler
+- [Griffin Shield Quest](https://tibia.gg/en/wiki/griffin-shield-quest) — EN Griffin Shield Quest, EN Griffin Shield Quest/Spoiler
+- [Grimvale](https://tibia.gg/en/wiki/grimvale) — EN Grimvale Quest, EN Grimvale Quest/Spoiler
+- [Grimvale Mini World Change](https://tibia.gg/en/wiki/grimvale-mini-world-change) — EN Grimvale Mini World Change, EN Grimvale Mini World Change/Spoiler
+- [Hand of the Inquisition Outfits Quest](https://tibia.gg/en/wiki/hand-of-the-inquisition-outfits-quest) — EN Hand of the Inquisition Outfits Quest, EN Hand of the Inquisition Outfits Quest/Spoiler
+- [Heart of Destruction](https://tibia.gg/en/wiki/heart-of-destruction) — BR Heart of Destruction Quest, EN Heart of Destruction Quest, EN Heart of Destruction Quest/Spoiler
+- [Heaven Blossom Quest](https://tibia.gg/en/wiki/heaven-blossom-quest) — EN Heaven Blossom Quest, EN Heaven Blossom Quest/Spoiler
+- [Hero of Rathleton](https://tibia.gg/en/wiki/hero-of-rathleton) — EN Hero of Rathleton Quest, EN Hero of Rathleton Quest/Spoiler
+- [Hidden Threats Quest](https://tibia.gg/en/wiki/hidden-threats-quest) — EN Hidden Threats Quest, EN Hidden Threats Quest/Spoiler
+- [Hive Born World Change](https://tibia.gg/en/wiki/hive-born-world-change) — EN Hive Born World Change, EN Hive Born World Change/Spoiler
+- [Hive Outpost Mini World Change](https://tibia.gg/en/wiki/hive-outpost-mini-world-change) — EN Hive Outpost Mini World Change, EN Hive Outpost Mini World Change/Spoiler
+- [Horse Station World Change](https://tibia.gg/en/wiki/horse-station-world-change) — EN Horse Station World Change, EN Horse Station World Change/Spoiler
+- [Hot Cuisine](https://tibia.gg/en/wiki/hot-cuisine) — EN Hot Cuisine Quest, EN Hot Cuisine Quest/Spoiler
+- [Hunter Outfits Quest](https://tibia.gg/en/wiki/hunter-outfits-quest) — BR Hunter Outfits Quest, EN Hunter Outfits Quest, EN Hunter Outfits Quest/Spoiler
+- [Hunting for Tokens Quest](https://tibia.gg/en/wiki/hunting-for-tokens-quest) — EN Hunting for Tokens Quest, EN Hunting for Tokens Quest/Spoiler
+- [Hydra Egg Quest](https://tibia.gg/en/wiki/hydra-egg-quest) — EN Hydra Egg Quest, EN Hydra Egg Quest/Spoiler
+- [In Service Of Yalahar](https://tibia.gg/en/wiki/in-service-of-yalahar) — BR In Service of Yalahar Quest, EN In Service of Yalahar Quest, EN In Service of Yalahar Quest/Spoiler
+- [Insectoid Invasion World Change](https://tibia.gg/en/wiki/insectoid-invasion-world-change) — EN Insectoid Invasion World Change, EN Insectoid Invasion World Change/Spoiler
+- [Insectoid Outfits Quest](https://tibia.gg/en/wiki/insectoid-outfits-quest) — EN Insectoid Outfits Quest, EN Insectoid Outfits Quest/Spoiler
+- [Into The Bone Pit Quest](https://tibia.gg/en/wiki/into-the-bone-pit-quest) — EN Into The Bone Pit Quest, EN Into The Bone Pit Quest/Spoiler
+- [Inukaya Quest](https://tibia.gg/en/wiki/inukaya-quest) — EN Inukaya Quest, EN Inukaya Quest/Spoiler
+- [Iron Hammer Quest](https://tibia.gg/en/wiki/iron-hammer-quest) — EN Iron Hammer Quest, EN Iron Hammer Quest/Spoiler
+- [Iron Helmet Quest](https://tibia.gg/en/wiki/iron-helmet-quest) — EN Iron Helmet Quest, EN Iron Helmet Quest/Spoiler
+- [Iron Ore Quest](https://tibia.gg/en/wiki/iron-ore-quest) — EN Iron Ore Quest, EN Iron Ore Quest/Spoiler
+- [Isle of the Mists Quest](https://tibia.gg/en/wiki/isle-of-the-mists-quest) — EN Isle of the Mists Quest, EN Isle of the Mists Quest/Spoiler
+- [Jack to the Future Quest](https://tibia.gg/en/wiki/jack-to-the-future-quest) — EN Jack to the Future Quest, EN Jack to the Future Quest/Spoiler
+- [Jester Outfits Quest](https://tibia.gg/en/wiki/jester-outfits-quest) — BR Jester Outfits Quest
+- [Jungle Camp Mini World Change](https://tibia.gg/en/wiki/jungle-camp-mini-world-change) — EN Jungle Camp Mini World Change, EN Jungle Camp Mini World Change/Spoiler
+- [Katana Quest](https://tibia.gg/en/wiki/katana-quest) — EN Katana Quest, EN Katana Quest/Spoiler
+- [Killing in the Name of...](https://tibia.gg/en/wiki/killing-in-the-name-of) — EN Killing in the Name of... Quest, EN Killing in the Name of... Quest/Spoiler
+- [Kilmaresh (Quest)](https://tibia.gg/en/wiki/kilmaresh-quest) — BR Kilmaresh Quest, EN Kilmaresh Quest, EN Kilmaresh Quest/Spoiler
+- [Kingsday Mini World Change](https://tibia.gg/en/wiki/kingsday-mini-world-change) — EN Kingsday Mini World Change, EN Kingsday Mini World Change/Spoiler
+- [Kissing a Pig](https://tibia.gg/en/wiki/kissing-a-pig) — EN Kissing a Pig Quest, EN Kissing a Pig Quest/Spoiler
+- [Knight Outfits Quest](https://tibia.gg/en/wiki/knight-outfits-quest) — BR Knight Outfits Quest, EN Knight Outfits Quest, EN Knight Outfits Quest/Spoiler
+- [Koshei the Deathless Quest](https://tibia.gg/en/wiki/koshei-the-deathless-quest) — EN Koshei the Deathless Quest, EN Koshei the Deathless Quest/Spoiler
+- [Krailos (Quest)](https://tibia.gg/en/wiki/krailos-quest) — EN Krailos Quest, EN Krailos Quest/Spoiler
+- [Last Creep Standing](https://tibia.gg/en/wiki/last-creep-standing) — EN Last Creep Standing, EN Last Creep Standing/Spoiler
+- [Life Ring Quest](https://tibia.gg/en/wiki/life-ring-quest) — EN Life Ring Quest, EN Life Ring Quest/Spoiler
+- [Lion Trophy Quest](https://tibia.gg/en/wiki/lion-trophy-quest) — EN Lion Trophy Quest, EN Lion Trophy Quest/Spoiler
+- [Lion's Rock Quest](https://tibia.gg/en/wiki/lions-rock-quest) — BR Lion's Rock Quest, EN Lion's Rock Quest, EN Lion's Rock Quest/Spoiler
+- [Liquid Black](https://tibia.gg/en/wiki/liquid-black) — EN Liquid Black Quest, EN Liquid Black Quest/Spoiler
+- [Lone Medusa Quest](https://tibia.gg/en/wiki/lone-medusa-quest) — EN Lone Medusa Quest, EN Lone Medusa Quest/Spoiler
+- [Longsword Quest](https://tibia.gg/en/wiki/longsword-quest) — EN Longsword Quest, EN Longsword Quest/Spoiler
+- [Loose Ends](https://tibia.gg/en/wiki/loose-ends) — EN Loose Ends Quest, EN Loose Ends Quest/Spoiler
+- [Lottery Ticket Quest](https://tibia.gg/en/wiki/lottery-ticket-quest) — BR Lottery Ticket Quest
+- [Lumberjack Mini World Change](https://tibia.gg/en/wiki/lumberjack-mini-world-change) — EN Lumberjack Mini World Change, EN Lumberjack Mini World Change/Spoiler
+- [Machinery of War Quest](https://tibia.gg/en/wiki/machinery-of-war-quest) — EN Machinery of War Quest, EN Machinery of War Quest/Spoiler
+- [Mad Mage Room Quest](https://tibia.gg/en/wiki/mad-mage-room-quest) — BR Mintwallin Quest, EN Mad Mage Room Quest, EN Mad Mage Room Quest/Spoiler
+- [Mage Outfits Quest](https://tibia.gg/en/wiki/mage-outfits-quest) — BR Mage Outfits Quest, EN Mage Outfits Quest, EN Mage Outfits Quest/Spoiler
+- [Makeshift Warrior Outfits Quest](https://tibia.gg/en/wiki/makeshift-warrior-outfits-quest) — EN Makeshift Warrior Outfits Quest, EN Makeshift Warrior Outfits Quest/Spoiler
+- [Marlin Trophy Quest](https://tibia.gg/en/wiki/marlin-trophy-quest) — EN Marlin Trophy Quest, EN Marlin Trophy Quest/Spoiler
+- [Mastermind Potion Quest](https://tibia.gg/en/wiki/mastermind-potion-quest) — EN Mastermind Potion Quest, EN Mastermind Potion Quest/Spoiler
+- [Measuring Tibia](https://tibia.gg/en/wiki/measuring-tibia) — EN Measuring Tibia Quest, EN Measuring Tibia Quest/Spoiler
+- [Medusa Shield Quest](https://tibia.gg/en/wiki/medusa-shield-quest) — EN Medusa Shield Quest, EN Medusa Shield Quest/Spoiler
+- [Minotaur Hell Quest](https://tibia.gg/en/wiki/minotaur-hell-quest) — EN Minotaur Hell Quest, EN Minotaur Hell Quest/Spoiler
+- [Minotaur Leather Quest](https://tibia.gg/en/wiki/minotaur-leather-quest) — EN Minotaur Leather Quest, EN Minotaur Leather Quest/Spoiler
+- [Mintwallin Cyclops Quest](https://tibia.gg/en/wiki/mintwallin-cyclops-quest) — EN Mintwallin Cyclops Quest, EN Mintwallin Cyclops Quest/Spoiler
+- [Naginata Quest](https://tibia.gg/en/wiki/naginata-quest) — EN Naginata Quest, EN Naginata Quest/Spoiler
+- [Newly Wed Outfits Quest](https://tibia.gg/en/wiki/newly-wed-outfits-quest) — BR Newly Wed Outfits Quest
+- [Nightmare Isles Mini World Change](https://tibia.gg/en/wiki/nightmare-isles-mini-world-change) — EN Nightmare Isles Mini World Change, EN Nightmare Isles Mini World Change/Spoiler
+- [Nightmare Outfits Quest](https://tibia.gg/en/wiki/nightmare-outfits-quest) — BR Nightmare Outfits Quest, EN Nightmare Outfits Quest, EN Nightmare Outfits Quest/Spoiler
+- [Nightmare Teddy Quest](https://tibia.gg/en/wiki/nightmare-teddy-quest) — EN Nightmare Teddy Quest, EN Nightmare Teddy Quest/Spoiler
+- [Nimmersatt's Lair](https://tibia.gg/en/wiki/nimmersatts-lair) — EN Nimmersatt's Lair, EN Nimmersatt's Lair/Spoiler
+- [Noble Armor Quest](https://tibia.gg/en/wiki/noble-armor-quest) — EN Noble Armor Quest, EN Noble Armor Quest/Spoiler
+- [Nobleman Outfits Quest](https://tibia.gg/en/wiki/nobleman-outfits-quest) — BR Nobleman Outfits Quest, EN Nobleman Outfits Quest, EN Nobleman Outfits Quest/Spoiler
+- [Nomads Land Quest](https://tibia.gg/en/wiki/nomads-land-quest) — EN Nomads Land Quest, EN Nomads Land Quest/Spoiler
+- [Nomads Mini World Change](https://tibia.gg/en/wiki/nomads-mini-world-change) — EN Nomads Mini World Change, EN Nomads Mini World Change/Spoiler
+- [Noodles is Gone Mini World Change](https://tibia.gg/en/wiki/noodles-is-gone-mini-world-change) — EN Noodles is Gone Mini World Change, EN Noodles is Gone Mini World Change/Spoiler
+- [Norseman Outfits Quest](https://tibia.gg/en/wiki/norseman-outfits-quest) — BR Norseman Outfits Quest, EN Norseman Outfits Quest, EN Norseman Outfits Quest/Spoiler
+- [Obsidian Knife Quest](https://tibia.gg/en/wiki/obsidian-knife-quest) — EN Obsidian Knife Quest, EN Obsidian Knife Quest/Spoiler
+- [Opticording Sphere Quest](https://tibia.gg/en/wiki/opticording-sphere-quest) — EN Opticording Sphere Quest, EN Opticording Sphere Quest/Spoiler
+- [Oramond (Quest)](https://tibia.gg/en/wiki/oramond-quest) — EN Oramond Quest, EN Oramond Quest/Spoiler
+- [Orc Fortress Quest](https://tibia.gg/en/wiki/orc-fortress-quest) — BR Orc Fortress Quest, EN Orc Fortress Quest, EN Orc Fortress Quest/Spoiler
+- [Orc Shaman Quest](https://tibia.gg/en/wiki/orc-shaman-quest) — EN Orc Shaman Quest, EN Orc Shaman Quest/Spoiler
+- [Orcsoberfest](https://tibia.gg/en/wiki/orcsoberfest) — EN Orcsoberfest, EN Orcsoberfest/Spoiler
+- [Oriental Outfits Quest](https://tibia.gg/en/wiki/oriental-outfits-quest) — EN Oriental Outfits Quest, EN Oriental Outfits Quest/Spoiler
+- [Oriental Trader Mini World Change](https://tibia.gg/en/wiki/oriental-trader-mini-world-change) — EN Oriental Trader Mini World Change, EN Oriental Trader Mini World Change/Spoiler
+- [Ornamented Shield Quest](https://tibia.gg/en/wiki/ornamented-shield-quest) — EN Ornamented Shield Quest, EN Ornamented Shield Quest/Spoiler
+- [Outfit and Addon Quests](https://tibia.gg/en/wiki/outfit-and-addon-quests)
+- [Overhunting World Change](https://tibia.gg/en/wiki/overhunting-world-change) — EN Overhunting World Change, EN Overhunting World Change/Spoiler
+- [Panpipe Quest](https://tibia.gg/en/wiki/panpipe-quest) — BR Panpipe Quest, EN Panpipe Quest, EN Panpipe Quest/Spoiler
+- [Parchment Room Quest](https://tibia.gg/en/wiki/parchment-room-quest) — EN Parchment Room Quest, EN Parchment Room Quest/Spoiler
+- [Pick Quest](https://tibia.gg/en/wiki/pick-quest) — EN Pick Quest, EN Pick Quest/Spoiler
+- [Pilgrimage of Ashes Quest](https://tibia.gg/en/wiki/pilgrimage-of-ashes-quest) — EN Pilgrimage of Ashes Quest, EN Pilgrimage of Ashes Quest/Spoiler
+- [Pirate Outfits Quest](https://tibia.gg/en/wiki/pirate-outfits-quest) — EN Pirate Outfits Quest, EN Pirate Outfits Quest/Spoiler
+- [Plate Armor Quest](https://tibia.gg/en/wiki/plate-armor-quest) — EN Plate Armor Quest, EN Plate Armor Quest/Spoiler
+- [Poacher Caves Mini World Change](https://tibia.gg/en/wiki/poacher-caves-mini-world-change) — EN Poacher Caves Mini World Change, EN Poacher Caves Mini World Change/Spoiler
+- [Podzilla](https://tibia.gg/en/wiki/podzilla) — EN Podzilla Quest, EN Podzilla Quest/Spoiler
+- [Poison Daggers Quest](https://tibia.gg/en/wiki/poison-daggers-quest) — EN Poison Daggers Quest, EN Poison Daggers Quest/Spoiler
+- [Poltergeist Outfits Quest](https://tibia.gg/en/wiki/poltergeist-outfits-quest) — EN Poltergeist Outfits Quest, EN Poltergeist Outfits Quest/Spoiler
+- [Power Bolts Quest](https://tibia.gg/en/wiki/power-bolts-quest) — EN Power Bolts Quest, EN Power Bolts Quest/Spoiler
+- [Power Ring Quest](https://tibia.gg/en/wiki/power-ring-quest) — EN Power Ring Quest, EN Power Ring Quest/Spoiler
+- [Present Quest](https://tibia.gg/en/wiki/present-quest) — EN Present Quest, EN Present Quest/Spoiler
+- [Primal Ordeal](https://tibia.gg/en/wiki/primal-ordeal) — BR Primal Ordeal Quest, EN Primal Ordeal Quest, EN Primal Ordeal Quest/Spoiler
+- [Purple Tome Quest](https://tibia.gg/en/wiki/purple-tome-quest) — EN Purple Tome Quest, EN Purple Tome Quest/Spoiler
+- [Rapier Quest](https://tibia.gg/en/wiki/rapier-quest) — EN Rapier Quest, EN Rapier Quest/Spoiler
+- [Rascoohan Outfits Quest](https://tibia.gg/en/wiki/rascoohan-outfits-quest) — EN Rascoohan Outfits Quest, EN Rascoohan Outfits Quest/Spoiler
+- [Rathleton (Quest)](https://tibia.gg/en/wiki/rathleton-quest) — EN Rathleton Quest, EN Rathleton Quest/Spoiler
+- [Realm of Dreams Quest](https://tibia.gg/en/wiki/realm-of-dreams-quest) — EN Realm of Dreams Quest, EN Realm of Dreams Quest/Spoiler
+- [Research and Development Quest](https://tibia.gg/en/wiki/research-and-development-quest) — EN Research and Development Quest, EN Research and Development Quest/Spoiler
+- [Rest in Hallowed Ground Quest](https://tibia.gg/en/wiki/rest-in-hallowed-ground-quest) — EN Rest in Hallowed Ground Quest, EN Rest in Hallowed Ground Quest/Spoiler
+- [Revenant Outfits Quest](https://tibia.gg/en/wiki/revenant-outfits-quest) — EN Revenant Outfits Quest, EN Revenant Outfits Quest/Spoiler
+- [Rift Warrior Outfits Quest](https://tibia.gg/en/wiki/rift-warrior-outfits-quest) — EN Rift Warrior Outfits Quest, EN Rift Warrior Outfits Quest/Spoiler
+- [Ring Quest](https://tibia.gg/en/wiki/ring-quest) — EN Ring Quest, EN Ring Quest/Spoiler
+- [Rise of Devovorga](https://tibia.gg/en/wiki/rise-of-devovorga) — EN Rise of Devovorga, EN Rise of Devovorga/Spoiler
+- [River Runs Deep Mini World Change](https://tibia.gg/en/wiki/river-runs-deep-mini-world-change) — EN River Runs Deep Mini World Change, EN River Runs Deep Mini World Change/Spoiler
+- [Rootwalker Outfits Quest](https://tibia.gg/en/wiki/rootwalker-outfits-quest) — EN Rootwalker Outfits Quest, EN Rootwalker Outfits Quest/Spoiler
+- [Roshamuul (Lower Roshamuul)](https://tibia.gg/en/wiki/roshamuul-quest) — EN Roshamuul Quest, EN Roshamuul Quest/Spoiler
+- [Roshamuul (Quest)](https://tibia.gg/en/wiki/roshamuul-quest) — EN Roshamuul Quest, EN Roshamuul Quest/Spoiler
+- [Rotten Blood](https://tibia.gg/en/wiki/rotten-blood) — BR Rotten Blood Quest, EN Rotten Blood Quest, EN Rotten Blood Quest/Spoiler
+- [Rottin Wood and the Married Men](https://tibia.gg/en/wiki/rottin-wood-and-the-married-men) — EN Rottin Wood and the Married Men Quest, EN Rottin Wood and the Married Men Quest/Spoiler
+- [Royal Bounacean Advisor Outfits Quest](https://tibia.gg/en/wiki/royal-bounacean-advisor-outfits-quest) — BR Royal Bounacean Advisor Outfits Quest, EN Royal Bounacean Advisor Outfits Quest, EN Royal Bounacean Advisor Outfits Quest/Spoiler
+- [Royal Costume Outfits Quest](https://tibia.gg/en/wiki/royal-costume-outfits-quest) — EN Royal Costume Outfits Quest, EN Royal Costume Outfits Quest/Spoiler
+- [Sam's Old Backpack Quest](https://tibia.gg/en/wiki/sams-old-backpack-quest) — EN Sam's Old Backpack Quest, EN Sam's Old Backpack Quest/Spoiler
+- [Sanctuary of the Lizard God Quest](https://tibia.gg/en/wiki/sanctuary-of-the-lizard-god-quest) — EN Sanctuary of the Lizard God Quest, EN Sanctuary of the Lizard God Quest/Spoiler
+- [Scale Armor Quest](https://tibia.gg/en/wiki/scale-armor-quest) — EN Scale Armor Quest, EN Scale Armor Quest/Spoiler
+- [Sea of Light](https://tibia.gg/en/wiki/sea-of-light) — EN Sea of Light Quest, EN Sea of Light Quest/Spoiler
+- [Secret Service](https://tibia.gg/en/wiki/secret-service) — EN Secret Service Quest, EN Secret Service Quest/Spoiler
+- [Serpentine Tower Quest](https://tibia.gg/en/wiki/serpentine-tower-quest) — EN Serpentine Tower Quest, EN Serpentine Tower Quest/Spoiler
+- [Shadows of Yalahar](https://tibia.gg/en/wiki/shadows-of-yalahar) — EN Shadows of Yalahar Quest, EN Shadows of Yalahar Quest/Spoiler
+- [Shaman Outfits Quest](https://tibia.gg/en/wiki/shaman-outfits-quest) — BR Shaman Outfits Quest, EN Shaman Outfits Quest, EN Shaman Outfits Quest/Spoiler
+- [Shaman Treasure Quest](https://tibia.gg/en/wiki/shaman-treasure-quest) — EN Shaman Treasure Quest, EN Shaman Treasure Quest/Spoiler
+- [Short Sword Quest](https://tibia.gg/en/wiki/short-sword-quest) — EN Short Sword Quest, EN Short Sword Quest/Spoiler
+- [Silver Amulet Quest](https://tibia.gg/en/wiki/silver-amulet-quest) — EN Silver Amulet Quest, EN Silver Amulet Quest/Spoiler
+- [Silver Brooch Quest](https://tibia.gg/en/wiki/silver-brooch-quest) — EN Silver Brooch Quest, EN Silver Brooch Quest/Spoiler
+- [Sinatuki Quest](https://tibia.gg/en/wiki/sinatuki-quest) — EN Sinatuki Quest, EN Sinatuki Quest/Spoiler
+- [Six Rubies Quest](https://tibia.gg/en/wiki/six-rubies-quest) — EN Six Rubies Quest, EN Six Rubies Quest/Spoiler
+- [Skeleton Decoration Quest](https://tibia.gg/en/wiki/skeleton-decoration-quest) — EN Skeleton Decoration Quest, EN Skeleton Decoration Quest/Spoiler
+- [Skull of Ratha Quest](https://tibia.gg/en/wiki/skull-of-ratha-quest) — EN Skull of Ratha Quest, EN Skull of Ratha Quest/Spoiler
+- [Small Health Potion Quest](https://tibia.gg/en/wiki/small-health-potion-quest) — EN Small Health Potion Quest, EN Small Health Potion Quest/Spoiler
+- [Small Ruby Quest](https://tibia.gg/en/wiki/small-ruby-quest) — EN Small Ruby Quest, EN Small Ruby Quest/Spoiler
+- [Small Sapphire Quest](https://tibia.gg/en/wiki/small-sapphire-quest) — EN Small Sapphire Quest, EN Small Sapphire Quest/Spoiler
+- [Soil Guardian Outfits Quest](https://tibia.gg/en/wiki/soil-guardian-outfits-quest) — BR Soil Guardian Outfits Quest, EN Soil Guardian Outfits Quest, EN Soil Guardian Outfits Quest/Spoiler
+- [Soul War](https://tibia.gg/en/wiki/soul-war) — BR Soul War Quest, EN Soul War Quest, EN Soul War Quest/Spoiler
+- [Spider Nest Mini World Change](https://tibia.gg/en/wiki/spider-nest-mini-world-change) — EN Spider Nest Mini World Change, EN Spider Nest Mini World Change/Spoiler
+- [Spike Sword Quest](https://tibia.gg/en/wiki/spike-sword-quest) — EN Spike Sword Quest, EN Spike Sword Quest/Spoiler
+- [Spike Tasks](https://tibia.gg/en/wiki/spike-tasks) — EN Spike Tasks Quest, EN Spike Tasks Quest/Spoiler
+- [Spirit Grounds Mini World Change](https://tibia.gg/en/wiki/spirit-grounds-mini-world-change) — EN Spirit Grounds Mini World Change, EN Spirit Grounds Mini World Change/Spoiler
+- [Spirithunters Quest](https://tibia.gg/en/wiki/spirithunters-quest) — EN Spirithunters Quest, EN Spirithunters Quest/Spoiler
+- [Spring into Life](https://tibia.gg/en/wiki/spring-into-life) — EN Spring into Life, EN Spring into Life/Spoiler
+- [Stampede Mini World Change](https://tibia.gg/en/wiki/stampede-mini-world-change) — EN Stampede Mini World Change, EN Stampede Mini World Change/Spoiler
+- [Steal From Thieves Quest](https://tibia.gg/en/wiki/steal-from-thieves-quest) — EN Steal From Thieves Quest, EN Steal From Thieves Quest/Spoiler
+- [Stealth Ring Quest](https://tibia.gg/en/wiki/stealth-ring-quest) — EN Stealth Ring Quest, EN Stealth Ring Quest/Spoiler
+- [Steamship World Change](https://tibia.gg/en/wiki/steamship-world-change) — EN Steamship World Change, EN Steamship World Change/Spoiler
+- [Steel Helmet Quest](https://tibia.gg/en/wiki/steel-helmet-quest) — EN Steel Helmet Quest, EN Steel Helmet Quest/Spoiler
+- [Strong Potions Quest](https://tibia.gg/en/wiki/strong-potions-quest) — EN Strong Potions Quest, EN Strong Potions Quest/Spoiler
+- [Studded Legs Quest](https://tibia.gg/en/wiki/studded-legs-quest) — EN Studded Legs Quest, EN Studded Legs Quest/Spoiler
+- [Studded Shield Quest](https://tibia.gg/en/wiki/studded-shield-quest) — EN Studded Shield Quest, EN Studded Shield Quest/Spoiler
+- [Summoner Outfits Quest](https://tibia.gg/en/wiki/summoner-outfits-quest) — BR Summoner Outfits Quest, EN Summoner Outfits Quest, EN Summoner Outfits Quest/Spoiler
+- [Swamp Fever World Change](https://tibia.gg/en/wiki/swamp-fever-world-change) — EN Swamp Fever World Change, EN Swamp Fever World Change/Spoiler
+- [Thais Lighthouse Quest](https://tibia.gg/en/wiki/thais-lighthouse-quest) — EN Thais Lighthouse Quest, EN Thais Lighthouse Quest/Spoiler
+- [Thawing Mini World Change](https://tibia.gg/en/wiki/thawing-mini-world-change) — EN Thawing Mini World Change, EN Thawing Mini World Change/Spoiler
+- [The Ancient Tombs](https://tibia.gg/en/wiki/the-ancient-tombs) — BR The Ancient Tombs Quest, EN The Ancient Tombs Quest, EN The Ancient Tombs Quest/Spoiler
+- [The Annihilator Quest](https://tibia.gg/en/wiki/the-annihilator-quest) — BR The Annihilator Quest, EN The Annihilator Quest, EN The Annihilator Quest/Spoiler
+- [The Ape City](https://tibia.gg/en/wiki/the-ape-city) — EN The Ape City Quest, EN The Ape City Quest/Spoiler
+- [The Beginning](https://tibia.gg/en/wiki/the-beginning) — EN The Beginning Quest, EN The Beginning Quest/Spoiler
+- [The Blessed Stake Quest](https://tibia.gg/en/wiki/the-blessed-stake-quest) — EN The Blessed Stake Quest, EN The Blessed Stake Quest/Spoiler
+- [The Colours of Magic](https://tibia.gg/en/wiki/the-colours-of-magic) — EN The Colours of Magic, EN The Colours of Magic/Spoiler
+- [The Cradle Of Monsters](https://tibia.gg/en/wiki/the-cradle-of-monsters) — BR The Cradle of Monsters Quest, EN The Cradle of Monsters Quest, EN The Cradle of Monsters Quest/Spoiler
+- [The Cursed Crystal Quest](https://tibia.gg/en/wiki/the-cursed-crystal-quest) — EN The Cursed Crystal Quest, EN The Cursed Crystal Quest/Spoiler
+- [The Demon Oak Quest](https://tibia.gg/en/wiki/the-demon-oak-quest) — EN The Demon Oak Quest, EN The Demon Oak Quest/Spoiler
+- [The Desert Dungeon](https://tibia.gg/en/wiki/the-desert-dungeon) — BR The Desert Dungeon Quest, EN The Desert Dungeon Quest, EN The Desert Dungeon Quest/Spoiler
+- [The Djinn War - Efreet Faction](https://tibia.gg/en/wiki/the-djinn-war-efreet-faction) — EN The Djinn War - Efreet Faction, EN The Djinn War - Efreet Faction/Spoiler
+- [The Djinn War - Marid Faction](https://tibia.gg/en/wiki/the-djinn-war-marid-faction) — BR The Djinn War Quest, EN The Djinn War - Marid Faction, EN The Djinn War - Marid Faction/Spoiler
+- [The Dream Courts](https://tibia.gg/en/wiki/the-dream-courts) — BR The Dream Courts Quest, EN The Dream Courts Quest, EN The Dream Courts Quest/Spoiler
+- [The Explorer Society](https://tibia.gg/en/wiki/the-explorer-society) — BR The Explorer Society Quest, EN The Explorer Society Quest, EN The Explorer Society Quest/Spoiler
+- [The Exterminator Quest](https://tibia.gg/en/wiki/the-exterminator-quest) — EN The Exterminator Quest, EN The Exterminator Quest/Spoiler
+- [The Fire-Feathered Serpent World Change](https://tibia.gg/en/wiki/the-fire-feathered-serpent-world-change) — EN The Fire-Feathered Serpent World Change, EN The Fire-Feathered Serpent World Change/Spoiler
+- [The First Dragon (Quest)](https://tibia.gg/en/wiki/the-first-dragon-quest) — EN The First Dragon Quest, EN The First Dragon Quest/Spoiler
+- [The Gravedigger of Drefia](https://tibia.gg/en/wiki/the-gravedigger-of-drefia) — EN The Gravedigger of Drefia Quest, EN The Gravedigger of Drefia Quest/Spoiler
+- [The Great Dragon Hunt Quest](https://tibia.gg/en/wiki/the-great-dragon-hunt-quest) — EN The Great Dragon Hunt Quest, EN The Great Dragon Hunt Quest/Spoiler
+- [The Hidden City of Beregar](https://tibia.gg/en/wiki/the-hidden-city-of-beregar) — EN The Hidden City of Beregar Quest, EN The Hidden City of Beregar Quest/Spoiler
+- [The Hunt for the Sea Serpent Quest](https://tibia.gg/en/wiki/the-hunt-for-the-sea-serpent-quest) — EN The Hunt for the Sea Serpent Quest, EN The Hunt for the Sea Serpent Quest/Spoiler
+- [The Ice Islands](https://tibia.gg/en/wiki/the-ice-islands) — BR The Ice Islands Quest, EN The Ice Islands Quest, EN The Ice Islands Quest/Spoiler
+- [The Inquisition](https://tibia.gg/en/wiki/the-inquisition) — BR The Inquisition Quest, EN The Inquisition Quest, EN The Inquisition Quest/Spoiler
+- [The Isle Of Evil](https://tibia.gg/en/wiki/the-isle-of-evil) — EN The Isle of Evil Quest, EN The Isle of Evil Quest/Spoiler
+- [The Lament](https://tibia.gg/en/wiki/the-lament) — BR The Lament Quest
+- [The Lightbearer](https://tibia.gg/en/wiki/the-lightbearer) — EN The Lightbearer, EN The Lightbearer/Spoiler
+- [The Lost Brother Quest](https://tibia.gg/en/wiki/the-lost-brother-quest) — EN The Lost Brother Quest, EN The Lost Brother Quest/Spoiler
+- [The Mage's Tower World Change](https://tibia.gg/en/wiki/the-mages-tower-world-change) — EN The Mage's Tower World Change, EN The Mage's Tower World Change/Spoiler
+- [The Mermaid Marina Quest](https://tibia.gg/en/wiki/the-mermaid-marina-quest) — EN The Mermaid Marina Quest, EN The Mermaid Marina Quest/Spoiler
+- [The Mummy's Curse World Change](https://tibia.gg/en/wiki/the-mummys-curse-world-change) — EN The Mummy's Curse World Change, EN The Mummy's Curse World Change/Spoiler
+- [The New Frontier](https://tibia.gg/en/wiki/the-new-frontier) — BR The New Frontier Quest, EN The New Frontier Quest, EN The New Frontier Quest/Spoiler
+- [The Order of the Cobra](https://tibia.gg/en/wiki/the-order-of-the-cobra) — BR The Order of the Cobra Quest
+- [The Order of the Falcon](https://tibia.gg/en/wiki/the-order-of-the-falcon) — BR The Order of the Falcon Quest
+- [The Order of the Lion](https://tibia.gg/en/wiki/the-order-of-the-lion) — EN The Order of the Lion Quest, EN The Order of the Lion Quest/Spoiler
+- [The Outlaw Camp](https://tibia.gg/en/wiki/the-outlaw-camp) — EN The Outlaw Camp Quest, EN The Outlaw Camp Quest/Spoiler
+- [The Paradox Tower](https://tibia.gg/en/wiki/the-paradox-tower) — BR The Paradox Tower Quest, EN The Paradox Tower Quest, EN The Paradox Tower Quest/Spoiler
+- [The Pits of Inferno](https://tibia.gg/en/wiki/the-pits-of-inferno) — BR The Pits of Inferno Quest, EN The Pits of Inferno Quest, EN The Pits of Inferno Quest/Spoiler
+- [The Postman Missions](https://tibia.gg/en/wiki/the-postman-missions) — BR The Postman Missions Quest, EN The Postman Missions Quest, EN The Postman Missions Quest/Spoiler
+- [The Queen of the Banshees](https://tibia.gg/en/wiki/the-queen-of-the-banshees) — EN The Queen of the Banshees Quest, EN The Queen of the Banshees Quest/Spoiler
+- [The Repenters](https://tibia.gg/en/wiki/the-repenters) — EN The Repenters Quest, EN The Repenters Quest/Spoiler
+- [The Rookie Guard](https://tibia.gg/en/wiki/the-rookie-guard) — EN The Rookie Guard Quest, EN The Rookie Guard Quest/Spoiler
+- [The Scatterbrained Sorcerer](https://tibia.gg/en/wiki/the-scatterbrained-sorcerer) — EN The Scatterbrained Sorcerer Quest, EN The Scatterbrained Sorcerer Quest/Spoiler
+- [The Secret Library](https://tibia.gg/en/wiki/the-secret-library) — BR The Secret Library Quest, EN The Secret Library Quest, EN The Secret Library Quest/Spoiler
+- [The Shattered Isles](https://tibia.gg/en/wiki/the-shattered-isles) — BR The Shattered Isles Quest, EN The Shattered Isles Quest, EN The Shattered Isles Quest/Spoiler
+- [The Spirit Will Get You Quest](https://tibia.gg/en/wiki/the-spirit-will-get-you-quest) — EN The Spirit Will Get You Quest, EN The Spirit Will Get You Quest/Spoiler
+- [The Sweaty Cyclops Quest](https://tibia.gg/en/wiki/the-sweaty-cyclops-quest) — EN The Sweaty Cyclops Quest, EN The Sweaty Cyclops Quest/Spoiler
+- [The Tainted Souls Quest](https://tibia.gg/en/wiki/the-tainted-souls-quest) — EN The Tainted Souls Quest, EN The Tainted Souls Quest/Spoiler
+- [The Thieves Guild](https://tibia.gg/en/wiki/the-thieves-guild) — EN The Thieves Guild Quest, EN The Thieves Guild Quest/Spoiler
+- [The Travelling Trader Quest](https://tibia.gg/en/wiki/the-travelling-trader-quest) — EN The Travelling Trader Quest, EN The Travelling Trader Quest/Spoiler
+- [The Ultimate Booze Quest](https://tibia.gg/en/wiki/the-ultimate-booze-quest) — EN The Ultimate Booze Quest, EN The Ultimate Booze Quest/Spoiler
+- [The Ultimate Challenges](https://tibia.gg/en/wiki/the-ultimate-challenges)
+- [The White Raven Monastery](https://tibia.gg/en/wiki/the-white-raven-monastery) — BR The White Raven Monastery Quest, EN The White Raven Monastery Quest, EN The White Raven Monastery Quest/Spoiler
+- [Their Master's Voice World Change](https://tibia.gg/en/wiki/their-masters-voice-world-change) — EN Their Master's Voice World Change, EN Their Master's Voice World Change/Spoiler
+- [Thornfire World Change](https://tibia.gg/en/wiki/thornfire-world-change) — EN Thornfire World Change, EN Thornfire World Change/Spoiler
+- [Threatened Dreams](https://tibia.gg/en/wiki/threatened-dreams) — BR Threatened Dreams Quest, EN Threatened Dreams Quest, EN Threatened Dreams Quest/Spoiler
+- [Throwing Star Quest](https://tibia.gg/en/wiki/throwing-star-quest) — EN Throwing Star Quest, EN Throwing Star Quest/Spoiler
+- [Tibia Anniversary](https://tibia.gg/en/wiki/tibia-anniversary) — EN Tibia Anniversary, EN Tibia Anniversary/Spoiler
+- [Tibia Tales](https://tibia.gg/en/wiki/tibia-tales) — EN Tibia Tales
+- [Time Ring Quest](https://tibia.gg/en/wiki/time-ring-quest) — EN Time Ring Quest, EN Time Ring Quest/Spoiler
+- [Tinder Box Quest](https://tibia.gg/en/wiki/tinder-box-quest) — EN Tinder Box Quest, EN Tinder Box Quest/Spoiler
+- [To Appease the Mighty Quest](https://tibia.gg/en/wiki/to-appease-the-mighty-quest) — EN To Appease the Mighty Quest, EN To Appease the Mighty Quest/Spoiler
+- [To Blind the Enemy Quest](https://tibia.gg/en/wiki/to-blind-the-enemy-quest) — EN To Blind the Enemy Quest, EN To Blind the Enemy Quest/Spoiler
+- [To Outfox a Fox Quest](https://tibia.gg/en/wiki/to-outfox-a-fox-quest) — EN To Outfox a Fox Quest, EN To Outfox a Fox Quest/Spoiler
+- [Tomes of Knowledge Quest](https://tibia.gg/en/wiki/tomes-of-knowledge-quest) — EN Tomes of Knowledge Quest, EN Tomes of Knowledge Quest/Spoiler
+- [Too Hot To Handle](https://tibia.gg/en/wiki/too-hot-to-handle) — EN Too Hot to Handle Quest, EN Too Hot to Handle Quest/Spoiler
+- [Top of the City Quest](https://tibia.gg/en/wiki/top-of-the-city-quest) — EN Top of the City Quest, EN Top of the City Quest/Spoiler
+- [Torch Quest](https://tibia.gg/en/wiki/torch-quest) — EN Torch Quest, EN Torch Quest/Spoiler
+- [Tower Defence Quest](https://tibia.gg/en/wiki/tower-defence-quest) — EN Tower Defence Quest, EN Tower Defence Quest/Spoiler
+- [Treasure Hunt Quest](https://tibia.gg/en/wiki/treasure-hunt-quest) — EN Treasure Hunt Quest, EN Treasure Hunt Quest/Spoiler
+- [Treasure Island Quest](https://tibia.gg/en/wiki/treasure-island-quest) — EN Treasure Island Quest, EN Treasure Island Quest/Spoiler
+- [Triangle Tower Quest](https://tibia.gg/en/wiki/triangle-tower-quest) — EN Triangle Tower Quest, EN Triangle Tower Quest/Spoiler
+- [Troll Cave Quest](https://tibia.gg/en/wiki/troll-cave-quest) — EN Troll Cave Quest, EN Troll Cave Quest/Spoiler
+- [Troll Sabotage Quest](https://tibia.gg/en/wiki/troll-sabotage-quest) — EN Troll Sabotage Quest, EN Troll Sabotage Quest/Spoiler
+- [Tutorial](https://tibia.gg/en/wiki/tutorial) — EN Tutorial, EN Tutorial/Spoiler
+- [Twenty Miles Beneath The Sea](https://tibia.gg/en/wiki/twenty-miles-beneath-the-sea) — EN Twenty Miles Beneath the Sea Quest, EN Twenty Miles Beneath the Sea Quest/Spoiler
+- [Twisted Waters World Change](https://tibia.gg/en/wiki/twisted-waters-world-change) — EN Twisted Waters World Change, EN Twisted Waters World Change/Spoiler
+- [Unnatural Selection](https://tibia.gg/en/wiki/unnatural-selection) — EN Unnatural Selection Quest, EN Unnatural Selection Quest/Spoiler
+- [Vampire Hunter Quest](https://tibia.gg/en/wiki/vampire-hunter-quest) — EN Vampire Hunter Quest, EN Vampire Hunter Quest/Spoiler
+- [Vampire Shield Quest](https://tibia.gg/en/wiki/vampire-shield-quest) — EN Vampire Shield Quest, EN Vampire Shield Quest/Spoiler
+- [Venore Daily Tasks](https://tibia.gg/en/wiki/venore-daily-tasks) — EN Venore Daily Tasks Quest, EN Venore Daily Tasks Quest/Spoiler
+- [Voodoo Doll Quest](https://tibia.gg/en/wiki/voodoo-doll-quest) — EN Voodoo Doll Quest, EN Voodoo Doll Quest/Spoiler
+- [War Against The Hive](https://tibia.gg/en/wiki/war-against-the-hive) — EN War Against the Hive Quest, EN War Against the Hive Quest/Spoiler
+- [Warmaster Outfits Quest](https://tibia.gg/en/wiki/warmaster-outfits-quest) — BR Warmaster Outfits Quest, EN Warmaster Outfits Quest, EN Warmaster Outfits Quest/Spoiler
+- [Warpath Mini World Change](https://tibia.gg/en/wiki/warpath-mini-world-change) — EN Warpath Mini World Change, EN Warpath Mini World Change/Spoiler
+- [Warrior Outfits Quest](https://tibia.gg/en/wiki/warrior-outfits-quest) — BR Warrior Outfits Quest, EN Warrior Outfits Quest, EN Warrior Outfits Quest/Spoiler
+- [Waterfall Quest](https://tibia.gg/en/wiki/waterfall-quest) — EN Waterfall Quest, EN Waterfall Quest/Spoiler
+- [Waterskin of Mead Quest](https://tibia.gg/en/wiki/waterskin-of-mead-quest) — EN Waterskin of Mead Quest, EN Waterskin of Mead Quest/Spoiler
+- [Wayfarer Outfits Quest](https://tibia.gg/en/wiki/wayfarer-outfits-quest) — BR Wayfarer Outfits Quest, EN Wayfarer Outfits Quest, EN Wayfarer Outfits Quest/Spoiler
+- [Wedding Ring Quest](https://tibia.gg/en/wiki/wedding-ring-quest) — EN Wedding Ring Quest, EN Wedding Ring Quest/Spoiler
+- [What a foolish Quest](https://tibia.gg/en/wiki/what-a-foolish-quest) — EN What a Foolish Quest, EN What a Foolish Quest/Spoiler
+- [Winterlight Solstice](https://tibia.gg/en/wiki/winterlight-solstice) — EN Winterlight Solstice, EN Winterlight Solstice/Spoiler
+- [Within the Tides](https://tibia.gg/en/wiki/within-the-tides) — EN Within the Tides Quest, EN Within the Tides Quest/Spoiler
+- [Wizard Outfits Quest](https://tibia.gg/en/wiki/wizard-outfits-quest) — BR Wizard Outfits Quest, EN Wizard Outfits Quest, EN Wizard Outfits Quest/Spoiler
+- [Wrath of the Emperor](https://tibia.gg/en/wiki/wrath-of-the-emperor) — BR Wrath of the Emperor Quest, EN Wrath of the Emperor Quest, EN Wrath of the Emperor Quest/Spoiler
+- [Yalaharian Outfits Quest](https://tibia.gg/en/wiki/yalaharian-outfits-quest) — EN Yalaharian Outfits Quest, EN Yalaharian Outfits Quest/Spoiler
+- [Banner's Return](https://tibia.gg/en/wiki/banners-return) — BR Banner's Return Quest, EN Banner's Return Quest, EN Banner's Return Quest/Spoiler
+- [Between the Lines](https://tibia.gg/en/wiki/between-the-lines) — EN Between the Lines Quest, EN Between the Lines Quest/Spoiler
+- [Bloody Tusks](https://tibia.gg/en/wiki/bloody-tusks) — EN Bloody Tusks Quest, EN Bloody Tusks Quest/Spoiler
+- [Exchange Quests](https://tibia.gg/en/wiki/exchange-quests) — EN Exchange Quests, EN Exchange Quests/Spoiler
+- [Feral Trappers Quest](https://tibia.gg/en/wiki/feral-trappers-quest) — EN Feral Trappers Quest, EN Feral Trappers Quest/Spoiler
+- [Fiend Slayer Outfits Quest](https://tibia.gg/en/wiki/fiend-slayer-outfits-quest) — EN Fiend Slayer Outfits Quest, EN Fiend Slayer Outfits Quest/Spoiler
+- [I smell a rat](https://tibia.gg/en/wiki/i-smell-a-rat) — BR I Smell a Rat Quest, EN I Smell a Rat Quest, EN I Smell a Rat Quest/Spoiler
+- [Illuminated Warrior Outfits Quest](https://tibia.gg/en/wiki/illuminated-warrior-outfits-quest) — EN Illuminated Warrior Outfits Quest, EN Illuminated Warrior Outfits Quest/Spoiler
+- [Illuminator Outfits Quest](https://tibia.gg/en/wiki/illuminator-outfits-quest) — EN Illuminator Outfits Quest, EN Illuminator Outfits Quest/Spoiler
+- [Kingdom of Kormarak Quest](https://tibia.gg/en/wiki/kingdom-of-kormarak-quest) — EN Kingdom of Kormarak Quest, EN Kingdom of Kormarak Quest/Spoiler
+- [Magic Sword Quest](https://tibia.gg/en/wiki/magic-sword-quest) — EN Magic Sword Quest, EN Magic Sword Quest/Spoiler
+- [Make Believe](https://www.tibiawiki.com.br/wiki/Make_Believe_Quest) — EN Make Believe Quest
+- [Mystery of the Valley](https://tibia.gg/en/wiki/mystery-of-the-valley) — EN Mystery of the Valley Quest, EN Mystery of the Valley Quest/Spoiler
+- [Newhaven](https://tibia.gg/en/wiki/newhaven) — EN Newhaven Quest, EN Newhaven Quest/Spoiler
+- [Newhaven Legion Helmet Quest](https://tibia.gg/en/wiki/newhaven-legion-helmet-quest) — EN Newhaven Legion Helmet Quest, EN Newhaven Legion Helmet Quest/Spoiler
+- [No Rest For The Wicked](https://tibia.gg/en/wiki/no-rest-for-the-wicked) — EN No Rest for the Wicked Quest, EN No Rest for the Wicked Quest/Spoiler
+- [Percht Raider Outfits Quest](https://tibia.gg/en/wiki/percht-raider-outfits-quest) — BR Percht Raider Outfits Quest
+- [Ravenous Madness Quest](https://tibia.gg/en/wiki/ravenous-madness-quest) — EN Ravenous Madness Quest, EN Ravenous Madness Quest/Spoiler
+- [Shards of a Broken Moon](https://tibia.gg/en/wiki/shards-of-a-broken-moon) — EN Shards of a Broken Moon Quest, EN Shards of a Broken Moon Quest/Spoiler
+- [Targuna](https://tibia.gg/en/wiki/targuna) — EN Targuna Quest, EN Targuna Quest/Spoiler
+- [The Great Expedition](https://tibia.gg/en/wiki/the-great-expedition) — EN The Great Expedition, EN The Great Expedition/Spoiler
+- [The Order of the Stag](https://tibia.gg/en/wiki/the-order-of-the-stag) — EN The Order of the Stag Quest, EN The Order of the Stag Quest/Spoiler
+- [The Roost of the Graveborn](https://tibia.gg/en/wiki/the-roost-of-the-graveborn) — EN The Roost of the Graveborn Quest, EN The Roost of the Graveborn Quest/Spoiler
+- [The Way of the Monk](https://tibia.gg/en/wiki/the-way-of-the-monk) — EN The Way of the Monk Quest, EN The Way of the Monk Quest/Spoiler

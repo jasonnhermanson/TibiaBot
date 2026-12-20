@@ -1,0 +1,10 @@
+QuestBook24={id="dec140f7086039",
+{"78b82a1410d27a","Preparation","Mini world change","Area  -  Green Claw Swamp"},
+{"f9574da36d6595","Messages","Sharpen your sword! The witch Wyda seems to be bored so pay her a visit!","Hear ye! Hear ye! The witch Wyda seems to be bored. Pay her a visit but sharpen your sword. She might come up with a terrible surprise, are you brave enough to believe your eyes?"},
+{"41107abfc6507d","Method","Visit Wyda in the Green Claw Swamp. When Wyda is bored she will react different to keywords. If after saying \"quest\" she tells you that she's bored, you can bring her Blood Herbs and you have the chance to get a Torn Teddy and the achievement Torn Treasures. It's also possible to earn the achievement Someone's Bored by killing one of the fake Giant Spiders which spawn around Wyda's house."},
+{"421b54c3a32206","Dialogue / Transcripts","Talk to Wyda  -  hi  >  quest  >  blood herb  >  yes  >  blood herb  >  yes  >  bye"},
+{"380e5fd0bc0f28","Rewards","Torn Treasures","Someone's Bored","Torn Teddy"},
+{"dd8263cfe245f3","Encounters","Rotworm  -  DANGER","Snake  -  DANGER"},
+{"9fb796557171eb","NPCs","Wyda  -  CONTACT"},
+{"3ed93db29e9054","Locations","Green Claw Swamp"},
+}

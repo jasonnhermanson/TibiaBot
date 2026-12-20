@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="TibiaBot 1.9.24 • Origins field guide">
+<defs>
+ <linearGradient id="sky" x2=".98" y2=".2"><stop stop-color="#091c29"/><stop offset=".65" stop-color="#12424a"/><stop offset="1" stop-color="#296563"/></linearGradient>
+ <linearGradient id="moon" x2="0" y2="1"><stop stop-color="#fff1ba"/><stop offset="1" stop-color="#db9956"/></linearGradient>
+ <path id="pine" d="M0 0l-8 20h4l-9 16h6l-11 19h15v9h6v-9h15L7 36h6L4 20h4Z"/>
+ <path id="star" d="M0-7 1-1 6 0 1 1 0 7-1 1-6 0-1-1Z"/>
+</defs>
+<rect width="1200" height="280" rx="16" fill="url(#sky)"/>
+<circle cx="928" cy="116" r="83" fill="url(#moon)"/>
+<g fill="none" stroke="#e8ce91" opacity=".28"><circle cx="928" cy="116" r="93"/><circle cx="928" cy="116" r="118" stroke-dasharray="1 8"/></g>
+<g fill="#ffe5a4"><use href="#star" x="727" y="52"/><use href="#star" x="1093" y="61"/><use href="#star" x="814" y="115"/><circle cx="622" cy="82" r="2"/><circle cx="792" cy="37" r="2"/><circle cx="1152" cy="96" r="2"/><circle cx="682" cy="117" r="1.5"/></g>
+<path fill="#38736e" d="M389 280 743 127 800 173 859 142 948 201 1093 107 1146 146 1200 105V260Q1200 280 1184 280Z"/>
+<path fill="#20505a" d="M290 280 591 180 640 197 709 167 798 210 964 167 1010 187 1117 151 1200 180V260Q1200 280 1184 280Z"/>
+<g fill="#0d303d">
+<path d="M856 207V128h-6l17-33 17 33h-6v21h14V98h-6l19-43 19 43h-6v24h16V81h-5l14-26 14 26h-5v56h11v-16h6v5h6v-5h6v5h6v-5h6v77Z"/>
+<path d="M904 67V28l28 8-26 6v25M942 62V38l19 6-17 5v13"/>
+<path d="M576 280 752 212 838 190 883 168 968 164 1040 209 1200 150V260Q1200 280 1184 280Z"/>
+</g>
+<g fill="#ffd985"><path d="M864 136h5v11h-5zm37-30h5v12h-5zm38-17h5v12h-5zm0 22h5v12h-5zm34 26h5v10h-5z"/><path d="M906 173v-13q9-22 18 0v13Z"/></g>
+<g fill="#081d29"><path d="M409 280Q620 213 817 241T1200 197V264Q1200 280 1184 280Z"/><use href="#pine" x="702" y="190"/><use href="#pine" x="741" y="205"/><use href="#pine" transform="translate(1141 121) scale(1.7)"/><use href="#pine" transform="translate(1100 159) scale(1.4)"/><use href="#pine" transform="translate(1181 155) scale(1.3)"/></g>
+<g transform="translate(115 139)" fill="none" stroke="#edce8f"><circle r="55"/><circle r="47" stroke-dasharray="2 5"/><path d="M0-68 10-10 64 0 10 10 0 68-10 10-64 0-10-10Z"/><path fill="#edce8f" d="M0-68 10-10 0 0-10 10-64 0 0 0V68L10 10 0 0 64 0 10-10 0 0Z"/><circle r="6" fill="#102c35"/></g>
+<g font-family="DejaVu Sans, sans-serif"><text x="210" y="83" fill="#ebce94" letter-spacing="5" font-size="17" font-weight="bold">ORIGINS  /  1.9.24</text><text x="205" y="168" fill="#fff7df" font-family="DejaVu Serif, serif" font-size="82" font-weight="bold">TibiaBot</text><text x="211" y="212" fill="#c4e3dd" font-size="21">Quest atlas   •   Class profiles   •   Rare loot</text></g></svg>

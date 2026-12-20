@@ -1,0 +1,13 @@
+QuestBook24={id="73a7361dcfcbcc",
+{"bccb0faf806ce1","Preparation","Level 30  /  Premium","Area  -  Darashia, Ashta'daramai, Mal'ouquah"},
+{"961ec50fb23155","Route","Warning  -  You CANNOT do this quest if you have started or completed either Blue or Green Djinn Quest!"},
+{"32b96465b53790","Djinn Greeting","Before you begin, talk to Melchior to be able to speak with the Djinn. He is a wandering NPC that lives in Ankrahmun. Ask him about greeting.","It may take a while to find Melchior but he cannot walk outside the shaded area and may not be too far from where he starts."},
+{"8bebc0c045a191","Visit The Djinn","Talk to Kazzan in Darashia (33231,32389,6) and ask about a mission. He will tell you to offer an appeasement treaty to the Djinn races.","You may talk to the Djinn in any order, none of them will accept.","Head to either the Blue Djinn Fortress or the Green Djinn Fortress. Greet the Djinn NPC (Umar in blue, Ubaid in green) by saying DJANNI'HAH. Ask about a mission. Say Kazzan sent you, and say he wants an appeasement.","After doing this, head to the other Djinn Fortress and say the same to the Djinn NPC there."},
+{"d6af1c9634b189","Shorter Alternative","Alternatively you can go to Umar in the Blue Djinn Fortress and offer peace. He will agree and you won't have to visit the green Djinn fortress."},
+{"b77b1092ed14d1","Reward","Return to Kazzan to collect your reward."},
+{"7778c77cb348c3","Transcripts","Caliph Kazzan in Darashia","Talk to Kazzan  -  Hi  >  Mission  >  Yes  >  Yes","Melchior in Ankrahmun","Talk to Melchior  -  Hi  >  Greeting","Umar in Kha'labal","Talk to Umar  -  DJANNI'HAH  >  Mission  >  Kazzan  >  Appeasement  >  peace","Ubaid in Kha'labal if you said Appeasement instead of Peace","Talk to Ubaid  -  DJANNI'HAH  >  Mission  >  Kazzan","Caliph Kazzan in Darashia","Talk to Kazzan  -  Hi  >  Mission (if you said appeasement earlier)  >  mission (if you said peace earlier)"},
+{"5d7c52839780d4","Rewards","20 x Platinum Coin"},
+{"daa8c7082285d3","Encounters","Scorpion  -  DANGER","Stone Golem  -  DANGER","Cobra  -  DANGER","Larva  -  DANGER","Scarab  -  DANGER","Hyaena  -  DANGER","Nomad  -  DANGER"},
+{"5849896730a383","NPCs","Kazzan  -  CONTACT","Melchior  -  CONTACT","Ubaid  -  CONTACT","Umar  -  CONTACT"},
+{"1893ae5e471183","Locations","Ashta'daramai, Mal'ouquah, Darashia"},
+}

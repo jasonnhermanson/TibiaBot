@@ -1,0 +1,9 @@
+QuestBook24={id="fbd2c4aa70eda9",
+{"1094efa359a6c8","Preparation","Premium","Area  -  Rathleton","Pack or check  -  Hero of Rathleton, Glooth Glider Blueprint, Glooth Glider Casing, Glooth Glider Crank, Glooth Glider Gear Wheel, Glooth Glider Hinge, Glooth Glider Tubes and Wires, Roll of Covering"},
+{"ca9561e7fd7fec","Factory work","Become a Rathleton Citizen. Complete Four Demanding Statues at 33585,31988,12 and Nature's Balance at 33702,31942,12.","Finish Tending Gloothworms at 33624,31897,12 and The Mutated Glooth Plague at 33588,31907,12.","At 33609,31974,4 complete the three Gloud Ship jobs for Strong Cloth, Bottle of Airlight Gloo and Filled Gas Bag."},
+{"5e70e5fb4347b6","Parts and assembly","Obtain the blueprint through Hero of Rathleton. Look for the casing from Professor Maxxen, hinge from Empowered Glooth Horror and tubes and wires from Deep Terror.","In west, south and east factory raids respectively, obtain the crank from Tremor Worm, gear wheel from Glooth Bomb and covering from Moohtant Wallbreaker. You can trade for missing parts.","Read the blueprint to check progress. Use it again next to Peremin and say hi / build / yes. Check for the mount and Fabled Construction."},
+{"99a89e15e26b57","Rewards","Glooth Glider","Fabled Construction"},
+{"ee125aa774da74","Encounters","Deep Terror  -  BOSS","Professor Maxxen  -  BOSS","Empowered Glooth Horror  -  BOSS","Glooth Bomb  -  BOSS","Moohtant Wallbreaker  -  BOSS","Tremor Worm  -  BOSS"},
+{"a8f0be0e06663b","NPCs","Drystan Wildweed  -  CONTACT","Georgia Rainbird  -  CONTACT","Peremin  -  QUEST_GIVER","Wesley  -  CONTACT","Zeronex  -  CONTACT","Elbert  -  CONTACT"},
+{"1e79506fefe3e9","Locations","Glooth Factory, Underground Glooth Factory"},
+}

@@ -1,0 +1,9 @@
+QuestBook24={id="979bfc59ee3b25",
+{"3077dc63a5f558","Preparation","Premium","Area  -  Treasure Island","Pack or check  -  Treasure Map (Item), Shovel + Rope"},
+{"57e8b3420afcb3","Required Equipment","Shovel","Rope","Travel Money (200 gp to reach Treasure Island and 50 gp to return)","One or more Pirate Treasure Maps (NOT the Treasure Map you buy on the island)"},
+{"f03a3215ec7962","Method","Go to Captain Waverider in a small hut south-east of Liberty Bay and ask him to take you to \"treasure island\"","Once on the island, you will need to \"dig\" specific spots to find hidden holes that lead underground. Here is a map of the spots you can dig:","Note  -  When you dig on these spots, if you do not have a Pirate Treasure Map in your backpack, it will say \"Sorry, not possible.\". For each hole dug, one Pirate Treasure Map will dissapear from your backpack.","Note  -  The holes are booby-trapped and can spawn Scorpions at first. Keep digging, and you will open the hole.","Note  -  You will face all enemies at once when you go down the hole, so be prepared.","The top left hole leads to an open, circular room with lots of enemies. GFB is recommended. Going down again there are more enemies, along with what looks to be a graveyard and a plaque condemning a horrible navigator.","The top right hole leads to crabs and blood crabs. Here you can view, but not access, 2 treasure chests on the -2 level.","All other holes lead to an extensive and interconnecting undead cave.","There is no known reward or quest on treasure island."},
+{"f07f050fbf8fad","Encounters","Ghoul  -  DANGER","Skeleton  -  DANGER","Crab  -  DANGER","Pirate Skeleton  -  DANGER","Pirate Ghost  -  DANGER","Blood Crab  -  DANGER"},
+{"29ebcd781ff1c5","NPCs","Captain Waverider  -  CONTACT"},
+{"3ecaf6d7ebf418","Locations","Treasure Island"},
+{"24899064e57251","Rewards","Unknown"},
+}

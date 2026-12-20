@@ -1,0 +1,9 @@
+QuestBook24={id="cec1a4ab176fdb",
+{"5e08b42869e67e","Preparation","Outfit quest  /  Premium","Area  -  Fiehonja","Pack or check  -  Liquid Black, Jaul's Pearl, Obujos' Shell, Tanjis' Sight, Small Golden Anchor"},
+{"f51de1cb8dbff5","Trilogy of Death","Enter Fiehonja via Liquid Black. Take several Keys to the Drowned Library. Search the seashell bookcases at 33465,31332,13 and 33458,31193,14. Other shelves are at 33459,31192,12 and 33463,31177,11.","Each attempt costs a key and can fail. Collect one of each volume I, II and III. Read all three before trading them.","In Edron, climb the Ivory Towers to Spectulus at 33268,31832,1. Say hi / book / yes and give him the set."},
+{"dc2e3c2d261ff5","Weapon and helmet","Collect Jaul's Pearl, Obujos' Shell and Tanjis' Sight from their bosses in stage 3 or trade for them. Go to Gray Beach at 33453,31330,7. Use collect and confirm once per item, then ask collect again for the addon.","During stage 3 use a Small Golden Anchor on the large golden anchor in the boss hub. In Navigator's room at 33640,31377,9 ask for helmet and confirm. This spends the small anchor."},
+{"c29bbe21c664fc","Rewards","Deepling (Outfit)","Navigational Error","Spolium Profundis","EXPERIENCE  -  3,000"},
+{"666e94f6d29978","Encounters","Deepling Warrior  -  DANGER","Deepling Guard  -  DANGER","Deepling Spellsinger  -  DANGER","Deepling Brawler  -  DANGER","Deepling Master Librarian  -  DANGER","Deepling Tyrant  -  DANGER","Deepling Elite  -  DANGER","Jaul  -  BOSS","Obujos  -  BOSS","Tanjis  -  BOSS"},
+{"afb7154373d7bf","NPCs","Navigator  -  CONTACT","Rock Steady  -  CONTACT","Spectulus  -  QUEST_GIVER"},
+{"e920b01f36ca5b","Locations","Edron, Gray Beach, Fiehonja"},
+}

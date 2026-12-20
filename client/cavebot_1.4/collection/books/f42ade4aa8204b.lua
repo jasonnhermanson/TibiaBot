@@ -1,0 +1,13 @@
+QuestBook24={id="f42ade4aa8204b",
+{"fe911d53284b74","Preparation","Addon quest  /  Premium","Area  -  Norma, Amber","Pack or check  -  100 x Chicken Feather, 50 x Honeycomb, Legion Helmet, 100 x Minotaur Leather"},
+{"18687aeb16ce41","Outfit","All players have this outfit available. Only the addons are part of this quest."},
+{"2663f5c50b5158","Required Equipment","100 Chicken Feathers","50 Honeycombs","1 Legion Helmet"},
+{"0951afa2f4d447","Method","Both males and females need to visit Norma (32097,32180,7) at her shop right north the Academy.","Norma will make the hat for you, but she needs certain materials first.","Give her the items you have collected, and she will make the hat for you.","Collect Chicken Feathers by killing chickens.","Get a legion helmet from Seymour in the Rookgaard academy (you will need a present to change for legion helmet)."},
+{"8aca40f731a0bf","Transcripts","Talk to Norma  -  hi  >  hat  >  yes  >  bye"},
+{"25e25c97a17c47","Required Equipment","100 Minotaur Leathers"},
+{"54e09332f0f1ec","Method","Go to Amber (32103,32183,8) in the Resting Room under the Academy.","Ask about her \"outfit\" (the backpack). She will tell you it is not for sale, but she can make one for you if you bring the leather that she needs.","Give her the Minotaur Leathers you collected.","Come back to her in two hours and she will give you the backpack addon."},
+{"a4a1bcae54dff1","Transcripts","Talk to NPC  -  hi  >  addon  >  minotaur leather  >  yes","Talk to NPC  -  hi  >  backpack  >  yes  >  bye","- 2 hours later -","Talk to NPC  -  hi  >  addon  >  bye"},
+{"a5a73858887884","Rewards","Citizen"},
+{"7336932b3ba91e","Encounters","Bear  -  DANGER","Minotaur  -  DANGER","Wasp  -  DANGER","Chicken  -  DANGER"},
+{"2e75289fc58ee7","NPCs","Amber (NPC)  -  QUEST_GIVER","Norma  -  QUEST_GIVER","Seymour  -  CONTACT"},
+}

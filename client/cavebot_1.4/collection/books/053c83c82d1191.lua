@@ -1,0 +1,9 @@
+QuestBook24={id="053c83c82d1191",
+{"2c006e7f1558c4","Preparation","Mini world change","Area  -  Ferngrims Gate"},
+{"58fe1f20171bc8","When Game dominates.","The wild animals north of the Green Claw Swamp clearly dominate the area. But poachers come here to hunt them.","Wild animals roam beneath the loam of the Orc Lands. The hunters need some helping hands!"},
+{"8ddcafc6f8cacb","When Poachers dominate.","Poachers are ravaging the wildlife north of the Green Claw Swamp. But the animals seem to fight back!","Poachers roam beneath the loam of the Orc Lands. The animals need vengeful pals!"},
+{"43bf29d9ce7645","When Ghost / Gloom Wolves dominate.","Poachers have slaughtered nearly all wild animals north of the Green Claw Swamp. But vengeful spirits show up there now!","Ghostly animals roam beneath the loam of the Orc Lands. Poaching is stunted, hunters are hunted!"},
+{"05933bde30d34a","Method","This MWC is active every day and features a tug of war between Poachers and the game they hunt over some caves located at Ferngrims Gate, 32756,31928,7. Due to these struggles, there are three variations possible of these caves:","Poacher Caves/Game (when game dominates).","Poacher Caves/Poachers (when Poachers dominate).","Poacher Caves/Gloomy (when Ghost Wolves & Gloom Wolves dominate).","It all depends on your actions who comes out victorious and dominates the cave for a while."},
+{"64af3ae2757595","Encounters","War Wolf  -  DANGER","Hunter  -  DANGER","Bear  -  DANGER","Wolf  -  DANGER","Poacher  -  DANGER","Boar  -  DANGER","Gloom Wolf  -  DANGER","Ghost Wolf  -  DANGER"},
+{"c416086b2db2d4","Locations","Ferngrims Gate"},
+}

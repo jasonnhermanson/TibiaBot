@@ -1,8 +1,8 @@
-# Knight interface • 1.7.4 preview
+# Knight • 1.9.24
 
 ## Install
 
-Close Origins. To keep your 1.7.3 settings, back up the existing profile and merge the contents of the matching class folder from the update into it, including the two files under classes. Use the cavebot_1.4 patch folder for the stock profile. Leave storage, routes, target profiles and other class files intact. Rename the profile folder to 1.7.4_Knight_03 if desired and reselect it. For a clean install, extract the individual Knight ZIP into bot/1.7.4_Knight_03. Check that main.lua is directly inside that folder.
+Follow the [profile setup](MULTICLIENT.md) for 1.9.24_Knight_03. Back up existing storage and routes before upgrading.
 
 ## First hunt
 

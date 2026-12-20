@@ -1,0 +1,10 @@
+QuestBook24={id="fc81f29162cfac",
+{"d8dc0a7929344e","Preparation","Mini world change","Area  -  Fields of Glory"},
+{"8dcbe1cde49149","Messages","Looks like the Queen's own royal trees are being cut down! The lumberjacks responsible shall be put to justice.","Hear ye! Hear ye! North of the Queen's town, the royal trees are cut down. Will you deal with the suspect or report such kind of disrespect?","Note  -  These messages will only appear before anyone has told the Queen about the lumberjack."},
+{"71288aadad4640","Method","This Mini World Change happens in the fields between Ab'Dendriel and Carlin.","Sometimes the trees north of Carlin are cut down by the lumberjack Chip. He will buy pieces of wood for 50 gp. The Queen of Carlin will not be very amused about that.","Mention Chip or lumberjack to Queen Eloise to get the achievement Whistle-Blower.","Note  -  You need to talk to Chip before talking to Queen Eloise, or else she will just reply with How would you know? when you mention him."},
+{"70799a3a1dc816","Dialogue / Transcripts","Talking with Chip","Talk to Chip  -  hi  >  queen  >  bye","First person to tell Queen Eloise about Chip","Talk to Queen Eloise  -  hail queen  >  lumberjack  >  yes","After someone else has already told the Queen about Chip","Talk to Queen Eloise  -  hail queen  >  lumberjack"},
+{"5ec07d0d7269d4","Rewards","Whistle-Blower","Wood"},
+{"d2d294ac5b05ac","Encounters","Wolf  -  DANGER"},
+{"73ff8b03c7a0e3","NPCs","Chip  -  CONTACT","Queen Eloise  -  CONTACT"},
+{"cebf7a530d8e73","Locations","Fields of Glory"},
+}

@@ -1,0 +1,13 @@
+QuestBook24={id="58cdb6a2d0ca2d",
+{"c0f5511eeb64f2","Preparation","Outfit quest  /  Level 80  /  Premium","Area  -  Yalahar, Vengoth","Pack or check  -  Vampiric Crest"},
+{"d2025fc8181b65","Route","Note  -  this outfit quest is special, because you will only be able to obtain one of two available addons, not both."},
+{"6c69a2e3fc76a2","Outfit","Complete the In Service of Yalahar Quest."},
+{"287609cd3af5f2","Required Equipment","Vampiric Crest (obtained through the Blood Brothers Quest)."},
+{"b299587b5611ef","Method","After completing the Blood Brothers Quest, bring the Vampiric Crest to Palimuth in Yalahar, if you choose Palimuth's side in mission 9 of the Yalahar main quest you will get this addon. To obtain the addon say addon to Palimuth while holding the crest."},
+{"480b83a4f413b4","Required Equipment","Vampiric Crest (obtained through the Blood Brothers Quest)."},
+{"c33a4e1395ed6d","Method","After completing the Blood Brothers Quest, bring the Vampiric Crest to Palimuth in Yalahar, if you choose Azerus' side in mission 9 of the Yalahar main quest you will get this addon. To obtain the addon say addon to Palimuth while holding the crest."},
+{"58dba944773dfd","Rewards","Yalaharian","Yalahari of Wisdom, Yalahari of Power"},
+{"512e771d1a65f5","Encounters","War Wolf  -  DANGER","Bonelord  -  DANGER","Slime  -  DANGER","Poison Spider  -  DANGER","Demon Skeleton  -  DANGER","Giant Spider  -  DANGER","Scorpion  -  DANGER","Vampire  -  DANGER","Banshee  -  DANGER","Elder Bonelord  -  DANGER","Bat  -  DANGER","Tarantula  -  DANGER","Dark Torturer  -  DANGER","Spectre  -  DANGER","Fury  -  DANGER","Nightmare  -  DANGER","Energy Elemental  -  DANGER","Vampire Bride  -  DANGER","Mutated Bat  -  DANGER","Werewolf  -  DANGER","Haunted Treeling  -  DANGER","Zombie  -  DANGER","Nightmare Scion  -  DANGER","Hellspawn  -  DANGER","Nightstalker  -  DANGER","Boreth  -  BOSS","Arthei  -  BOSS","Marziel  -  BOSS","Lersatio  -  BOSS","Azerus  -  BOSS"},
+{"7bd39f5cc9127e","NPCs","Palimuth  -  CONTACT","Yalahari  -  CONTACT"},
+{"35eea95e8c37f9","Locations","Vengoth, Yalahar"},
+}

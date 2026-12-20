@@ -141,6 +141,7 @@ local function goals(s,d)
         local custom=p.quests[n] and not QuestIndex1912[n]
         local complete=r.finished or (custom and r.started==nil and #steps>0 and done==#steps)
         local state=complete and "Complete" or (r.started or (custom and r.started==nil)) and "In progress" or "Not started"
+        if not complete and state=="Not started" then state=Collections18.logStatus(n) or state end
         local row=card(n,n,#steps>0 and (done.." / "..#steps.." checked") or "Manual progress",state,
           complete and 1 or done/math.max(1,#steps),
           (ref[5] and "Origins" or custom and "My quest" or ref[4]~="" and "Tibia "..ref[4] or "Version unverified")..

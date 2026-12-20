@@ -1,26 +1,28 @@
 HuntNav191 < Button
+  border-width: 1
+  border-color: #42545b
   height: 25
   margin-bottom: 2
 
 HuntCell191 < Button
   border-width: 1
-  border-color: #555555
+  border-color: #40575e
   height: 28
   margin-bottom: 3
 
 HuntFrame < Panel
-  background-color: #15151527
+  background-color: #10232be0
   border-width: 1
-  border-color: #686663
+  border-color: #446269
 
 HuntHeading < Label
-  background-color: #151515a0
-  color: #dad7d1
+  background-color: #193940
+  color: #f4d594
   height: 19
   text-align: center
 
 HuntDashboard191 < MainWindow
-  text: TibiaBot 1.9.22
+  text: TibiaBot 1.9.24
   width: 700
   height: 750
 
@@ -68,7 +70,7 @@ HuntDashboard191 < MainWindow
     anchors.top: sessionFrame.top
     anchors.left: sessionFrame.left
     margin: 7
-    color: #e2c181
+    color: #f0cd8a
     text: Hunt session
 
   HuntHeading
@@ -85,7 +87,7 @@ HuntDashboard191 < MainWindow
     anchors.left: sessionTime.left
     anchors.right: sessionTime.right
     margin-top: 3
-    color: #c9a5de
+    color: #9bdfd3
 
   HuntHeading
     id: sessionGold
@@ -108,7 +110,7 @@ HuntDashboard191 < MainWindow
     anchors.left: healthFrame.left
     margin: 7
     text: Character
-    color: #e2c181
+    color: #f0cd8a
 
   Label
     id: hpCaption
@@ -128,7 +130,7 @@ HuntDashboard191 < MainWindow
     margin-right: 8
     margin-top: 3
     height: 14
-    background-color: #202020
+    background-color: #101d23
 
   Panel
     id: hpFill
@@ -136,7 +138,7 @@ HuntDashboard191 < MainWindow
     anchors.top: hpTrack.top
     anchors.bottom: hpTrack.bottom
     width: 1
-    background-color: #9d534d
+    background-color: #c75e59
 
   Label
     id: hpValue
@@ -162,7 +164,7 @@ HuntDashboard191 < MainWindow
     margin-right: 8
     margin-top: 3
     height: 14
-    background-color: #202020
+    background-color: #101d23
 
   Panel
     id: mpFill
@@ -170,7 +172,7 @@ HuntDashboard191 < MainWindow
     anchors.top: mpTrack.top
     anchors.bottom: mpTrack.bottom
     width: 1
-    background-color: #526c9c
+    background-color: #417cae
 
   Label
     id: mpValue
@@ -191,7 +193,7 @@ HuntDashboard191 < MainWindow
     anchors.top: actionFrame.top
     anchors.left: actionFrame.left
     margin: 6
-    color: #e2c181
+    color: #f0cd8a
 
   Panel
     id: body
@@ -231,6 +233,14 @@ HuntDashboard191 < MainWindow
       layout:
         type: verticalBox
 
+  UIWidget
+    id: questSketch
+    anchors.horizontalCenter: body.horizontalCenter
+    anchors.bottom: body.bottom
+    margin-bottom: 4
+    phantom: true
+    visible: false
+
   HuntHeading
     id: live
     anchors.left: parent.left
@@ -246,7 +256,7 @@ HuntDashboard191 < MainWindow
     anchors.bottom: live.top
     margin-bottom: 1
     height: 22
-    color: #d0cbc2
+    color: #cee0dc
     text-align: left
 
   Button

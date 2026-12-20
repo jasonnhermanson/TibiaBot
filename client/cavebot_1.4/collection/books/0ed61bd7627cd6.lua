@@ -1,0 +1,9 @@
+QuestBook24={id="0ed61bd7627cd6",
+{"6f4cacc6073339","Preparation","Level 40","Area  -  Thais Dragon Lair","Pack or check  -  Rope + Pick"},
+{"9cd62b76966c8d","Required Equipment","Rope","Pick","Recommended Destroy Field runes"},
+{"911fd50b5d5d99","Method","Go into the cave north of Alatar Lake (32357,32085,7).","Follow the passage to the south-east, and go down another level.","Continue to the south, and then to the east. Go up the ladder.","Follow this short passage to the south-west and go down two levels.","Follow this passage around to the south, and go up.","Go directly west, and then down a level.","Follow the passage north and go down again.","In this room, Go up a level to enter the Dragon Lair.","In the dragon lair, you will encounter many Dragons from all directions. There will also be one or two Dragon Lords in the north end of the room.","Go to the small room in to the north. There will be a large rock over a hole. Use a Pick on the rock until the rock breaks, then go down the hole. WARNING! While destroying the rock you lose Hitpoints.","Here will be a hole on the other side of the level 40 Door of Expertise. Down the hole will be 2 Dragon Lords (very slow Respawn).","The reward is in a chest in the north end of this room."},
+{"7ada8c4bee93a6","Rewards","Naginata"},
+{"0dcc0ed33177fb","Encounters","Cyclops  -  DANGER","Rotworm  -  DANGER","Snake  -  DANGER","Spider  -  DANGER","Dragon  -  DANGER","Dragon Lord  -  DANGER","Carrion Worm  -  DANGER","Dragon Hatchling  -  DANGER","Dragon Lord Hatchling  -  DANGER"},
+{"1cc07ce943c52e","Locations","Thais Dragon Lair"},
+{"1d411f952953ce","Origins rewards / recheck","Title match - Naginata (10 AP in earlier records). Verify before claiming."},
+}

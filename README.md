@@ -1,49 +1,35 @@
-# TibiaBot • 1.9.22 • [Bot Journal and Origins journal](JOURNAL.md)
+![TibiaBot 1.9.24 · Origins field guide](docs/banner.svg)
 
-**Main → Quests** now covers 366 entries. Select a category and title, then use Steps or Walkthrough. See [route details and limitations](JOURNAL.md#using-the-366-entry-catalog).
+# TibiaBot for OTClient
 
-[Grizzly tasks and all bosses](TASKS.md) · [Forge controls](EXCHANGE.md) · [Dashboard](DASHBOARD.md)
-[Outfits, tasks and quests](COLLECTIONS.md) · [Game Interface](DASHBOARD.md#game-interface)
+[**Install profiles**](MULTICLIENT.md)  ·  [**Origins shortcuts**](Origins_Routes.md)  ·  [**Download the offline atlas**](https://raw.githubusercontent.com/jasonnhermanson/TibiaBot/main/Quest_Atlas_1.9.24.html)  ·  [**Changes**](CHANGELOG.md)
 
-[Dashboard status and shortcuts](DASHBOARD.md#live-hunt-status) · [Backpack picker](BACKPACKS.md)
+Use **Main → Quests** to browse 366 catalog entries, resume a guide or review unmatched Quest Log labels. Open **Other Tibia guides** for 24 additional references. For the offline atlas, save the HTML file and open it in a browser.
 
-[Battle list pursuit and rest percentages](DASHBOARD.md#rookstayer-chase-and-rest)
+> [!IMPORTANT]
+> The 13 [Origins routes](Origins_Routes.md) describe server-specific exceptions. Check these first. Live Origins compatibility and full server coverage remain unverified.
 
-[Configure spells and optional movement](DASHBOARD.md#aiming-waves-and-beams)
+## Choose a starting point
 
-[Set up healing and Fire Wave](DASHBOARD.md#rookstayer-autocasting)
+| Task | In the client | Reference |
+| --- | --- | --- |
+| Find a walkthrough | Main → Quests → All → Detailed guide | [Guide sources](GUIDES_1.9.24.md) · [Journal](JOURNAL.md) |
+| Skip optional access steps | Main → Quests → Origins → Origins route | [Server rules](Origins_Routes.md) · [Reward matches](Origins_Rewards_1.9.24.csv) |
+| Keep listed items and rare gear | Target → Loot → List + Rare+ | [Backpack and rarity setup](RARE_LOOT.md) |
+| Set up a character | Main → Classes | [Knight](KNIGHT.md) · [Paladin](PALADIN.md) · [Rookstayer](DASHBOARD.md#rookstayer-chase-and-rest) |
 
-[Dashboard setup and Origins compatibility check](DASHBOARD.md)
+<details>
+<summary>More controls and guides</summary>
 
-[Session setup, pricing and comparisons](ANALYTICS.md)
+- **Hunting** • [Dashboard](DASHBOARD.md) · [Combat](COMBAT.md) · [Actions](ACTIONS.md) · [Navigation](NAVIGATION.md) · [Tasks](TASKS.md)
+- **Items** • [Inventory](INVENTORY.md) · [Backpacks](BACKPACKS.md) · [Depot](DEPOT.md) · [Supplies](SUPPLIES.md) · [Trade](TRADE.md) · [Forge](EXCHANGE.md)
+- **Tracking** • [Collections](COLLECTIONS.md) · [Analytics](ANALYTICS.md) · [Roadmap](ROADMAP.md)
 
-[Bestiary, tasks, outfit materials, bosses and hunt suggestions](COLLECTIONS.md)
+</details>
 
-[Rarity and forge preview](EXCHANGE.md)
+## Build all five profiles
 
-[Shop orders and restock routes](TRADE.md)
-
-[Knight controls and installation](KNIGHT.md)
-
-[Stash, depot and Main menu fix](DEPOT.md)
-
-[Backpack organization and protection](BACKPACKS.md)
-
-[Supply alerts](SUPPLIES.md)
-
-[Inventory setup](INVENTORY.md)
-
-[Knight setup](KNIGHT.md)
-
-[Paladin setup](PALADIN.md)
-
-[Action editor](ACTIONS.md)
-
-[Multi-client setup and Rookstayer](MULTICLIENT.md)
-
-[Navigation](NAVIGATION.md) · [Combat setup](COMBAT.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
-
-An incremental Lua upgrade of CaveBot 1.3 for compatible OTClient bot loaders. The original Cave and Target engines, recorder, configuration editors, HP and Tools modules stay in the client. A separate LÖVE desktop app displays multiple clients. The desktop app is read-only. It cannot run hunts without the client modules.
+Run `python scripts/clients.py --individual` from the repository root. This creates the combined archive and five individual ZIPs. Keep personal storage and routes outside the repository.
 
 ## Install beside 1.3
 
@@ -87,6 +73,8 @@ lua tests/trade.lua
 lua tests/collections.lua
 lua tests/dashboard.lua
 lua tests/journal.lua
+lua tests/questlog.lua
+lua tests/rareloot.lua
 lua tests/aim.lua
 lua tests/rookwave.lua
 lua tests/session.lua

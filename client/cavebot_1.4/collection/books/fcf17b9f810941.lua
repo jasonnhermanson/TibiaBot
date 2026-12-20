@@ -1,0 +1,13 @@
+QuestBook24={id="fcf17b9f810941",
+{"6b67e27cf1c668","Preparation","Level 35","Area  -  Dwarf Mines, Kazordoon, Thais","Pack or check  -  Rope, Melee weapon or firebug"},
+{"c3d29438d034df","Requirements","Requirement  /  Note","A partner (optional)  -  Recommended below level 50 if you cannot handle multiple Giant Spiders solo","A melee weapon or Fire Bug  -  Cuts the spider webs blocking the final tunnel","Rope"},
+{"bf3d290afb1851","Step 1: Reach the deep Dwarf Mines","This quest requires level 35 (40-50+ recommended solo), works on a Free account, and takes about 20 minutes. Pick whichever entrance is closer; both lead to the same floor of the Dwarf Mines."},
+{"e4cff183cecd1b","Route A: Mount Sternum (faster, from Thais)","Head north from Thais and descend into 32450,32070,7. Walk north-west past Cyclopses and occasional Cyclops Drones, then drop down 32418,32041,8.","You enter the Mount Sternum Undead Cave among Skeletons. Go slightly north and drop down 32416,32024,9. On the Skeleton and Ghoul floor, head north-east and take 32427,31989,10.","Clear the three Dwarf Soldiers at the landing, continue north and north-east past more Dwarf Soldiers and Dwarf Guards, and descend 32438,31967,11."},
+{"db407b1fb8468e","Route B: Pick 'N Shovel Mine (from Kazordoon)","Enter the 32548,31987,7 west of Kazordoon. Head east down the first hole, then straight down a second hole. Walk all the way west and descend another hole, then go north-west and drop down one final hole to meet Route A."},
+{"720d32aacb1cab","Step 2: Reach the level 35 gate","On this floor of Dwarf Guards, head east and take 32469,31972,12. Push north through more Dwarf Guards and pass through the level 35 Gate of Expertise."},
+{"39e587d35dc3e9","Step 3: Clear the Giant Spiders and loot the helmet","Tip  -  Lure the Giant Spiders back one at a time and keep poison cure ready. Four spawn in the cave, though you normally meet only three along the direct path.","Drop down 32477,31943,13. Cut through the spider webs blocking the tunnel using a melee weapon or Fire Bug, then push west past the Giant Spiders.","Open the 32426,31940,14 to claim your Crusader Helmet."},
+{"1fc9e299a16f7f","Rewards","Reward  /  Note","Crusader Helmet  -  Inside the skeleton at the west end of the tunnel","Crusader Helmet"},
+{"f36c2e000b7519","Encounters","Ghoul  -  DANGER","Cyclops  -  DANGER","Skeleton  -  DANGER","Giant Spider  -  DANGER","Dwarf  -  DANGER","Dwarf Guard  -  DANGER","Dwarf Soldier  -  DANGER"},
+{"020ddc73a02ff9","Locations","Kazordoon, Thais, Dwarf Mines"},
+{"42d9b9a78f782c","Origins rewards / recheck","Title match - Crusader Helmet (10 AP in earlier records). Verify before claiming."},
+}

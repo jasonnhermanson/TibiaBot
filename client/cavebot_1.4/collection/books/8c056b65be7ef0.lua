@@ -1,0 +1,9 @@
+QuestBook24={id="8c056b65be7ef0",
+{"713af1b6d833fb","Preparation","Premium","Area  -  Edron Orc Cave","Pack or check  -  Stealth Ring (optional), Shovel + Rope"},
+{"e961cbcb1bf91a","Required Equipment","Shovel","Rope","Stealth Ring (Advisable, not necessary)"},
+{"2a7e7f87204171","Method","Go to the Edron Orc Cave through a hole in the basement of Edron Flats.","Head south, facing Snakes, Poison Spiders, Orcs, Orc Spearmen,Orc Warriors on the surface and go down the hole leading into a cave near the southern most coast.","On this floor you will find Poison Spiders, Orcs, Orc Spearmen and Orc Warriors. Follow the arrow down the hole.","On this floor you will encounter Poison Spiders, Orcs, Orc Spearmen, Orc Warriors and probably one or two lured Orc Berserkers.","Once down this hole you will face Orc Berserkers, Poison Spiders and Orc Warriors. To save supplies, it is best to stand in the bottom left corner, so that only 3 monsters can hit you at a time. It is advisable to kill the Orc Berserkers first.","Continue with caution! Right after going down the hole, you will encounter 3 - 5 Orc Berserkers, so it is advisable to use a Stealth Ring. Follow the arrow, and beware of more Orc Berserkers. As you head south into the final room, you will have to face 3+ Orc Berserkers, 2 Orc Leaders and 2-3 Orc Warriors. Open the box at the southern end of the room to claim your reward."},
+{"c566976252d26b","Rewards","Barbarian Axe","Scimitar"},
+{"2496f1cd7f6ad1","Encounters","Orc  -  DANGER","Orc Warrior  -  DANGER","Orc Berserker  -  DANGER","Snake  -  DANGER","Poison Spider  -  DANGER","Orc Spearman  -  DANGER","Orc Leader  -  DANGER"},
+{"7fcbff90b64631","Locations","Edron Orc Cave"},
+{"037a4540773a59","Origins rewards / recheck","Inferred match - Barbarian Axe / Scimitar (8 AP in earlier records). Verify before claiming."},
+}

@@ -1,0 +1,9 @@
+QuestBook24={id="2635915fd30739",
+{"d2cf4bc524f2c0","Preparation","Quest","Area  -  Rookgaard, Poison Spider","Pack or check  -  Antidote Potion (optional), Rope"},
+{"1d278b53b63a1b","Required Equipment","Rope","Recommend two Antidote Potions for Poison Gases, or enough Small Health Potions to withstand the poison"},
+{"7cc44625d33ada","Method","Note: There are many ways to reach this quest (the caves under Rookgaard are almost all connected somehow). This spoiler will show the most direct route, not necessarily the safest.","Go to the poison spider tower in northern Rookgaard (32058,32091,7), and down one level.","Go to the south, and down the first hole you come along. Then go up at the spot east of you and head north to the next hole:","On this floor are many Poison Spiders along with 2 Poison Gases. Follow the way to the north-west walking through the Poison Gases. Using an Antidote Potion is recommended, but Small Health Potions are more economical:","Go down another level, here you will find 3 Poison Spiders:","Follow this passage and then go down a level. There are no creatures here:","You will now be in an area with stone walls, go down the stairs. Watch out for Skeletons, you will find two chests:","These two chests are guarded by two Skeletons. The left chest contains 12 Salmon and a Stamped Letter but is a daily spawn. The right chest is a Chest (Quest) and contains 2 Salmon:","Note  -  You may take the Salmon to Amber in the Rookgaard Academy, she will trade it for some information about the Orc Language."},
+{"d6110adbfc61a0","Rewards","Salmon"},
+{"c73f9bfd4bccaa","Encounters","Spider  -  DANGER","Skeleton  -  DANGER","Poison Spider  -  DANGER"},
+{"02e31d456b18a0","NPCs","Amber (NPC)  -  CONTACT"},
+{"922d19ec291a79","Locations","Rookgaard"},
+}

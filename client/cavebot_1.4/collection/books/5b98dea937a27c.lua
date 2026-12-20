@@ -1,0 +1,10 @@
+QuestBook24={id="5b98dea937a27c",
+{"14a0942d5b6a9e","Preparation","Quest","Area  -  Tibian","Pack or check  -  Silver Raid Token"},
+{"bbfa1c0e1b41dc","Required Equipment","Silver Raid Token"},
+{"3ff3e90ec59c3c","Method","Visit Jorge at the Adventurers' Guild and talk to him. He will let you know about his story and that he will trade tokens for items in different categories."},
+{"281f763b5360d3","Hunting for tokens","You can trade 20 Silver Raid Tokens for one of the following items:","Abacus (Replica)","Assassin Doll (Replica)","Bag of Oriental Spices (Replica)","Bookworm Doll (Replica)","Crimson Doll (Replica)","Doll of Durin The Almighty (Replica)","Dragon Eye (Replica)","Dragon Goblet (Replica)","Draken Doll (Replica)","Emblem (Replica)","Encyclopedia (Replica)","Friendship Amulet (Replica)","Frozen Heart (Replica)","Golden Falcon (Replica)","Golden Newspaper (Replica)","Goromaphone (Replica)","Hand Puppets (Replica)","Imortus (Replica)","Jade Amulet (Replica)","Key of Numerous Locks (Replica)","Little Adventurer Doll (Replica)","Loremaster Doll (Replica)","Lucky Clover Amulet (Replica)","Mathmaster Shield (Replica)","Medusa Skull (Replica)","Music Box (Replica)","Noble Sword (Replica)","Norseman Doll (Replica)","Old Radio (Replica)","Orc's Jaw Shredder (Replica)","Pigeon Trophy (Replica)","Phoenix Statue (Replica)","Shield of Endless Search (Replica)","The Mexcalibur (Replica)","Shield of Destiny (Replica)"},
+{"b229977bc042be","Dialogue / Transcripts","Talk to Jorge  -  hi  >  yes  >  carving  >  replicating  >  help  >  yes  >  yes"},
+{"7624b8d372d329","Dialogue / Hunting for tokens","Talk to Jorge  -  hi  >  souvenir"},
+{"f399936f98c9be","NPCs","Jorge  -  CONTACT"},
+{"5354b2e0a30980","Rewards","Trade unique items."},
+}

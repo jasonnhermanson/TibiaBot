@@ -1,0 +1,11 @@
+QuestBook24={id="60dd4e3d1f1557",
+{"54078b2784d007","Preparation","Exchange  /  Premium","Area  -  Meriana","Pack or check  -  10 x Spider Silk"},
+{"5692c9341972ac","Method","Marina, the mermaid from Meriana will help you to create yarn from spider silk, but first you have to bring her 50 honeycombs. You can get them by hunting Wasps and Bears."},
+{"ad1b0cdb5028c6","Transcripts","Talk to Marina  -  silk yarn  >  yes  >  yes  >  50 honeycombs  >  yes"},
+{"06c561c19ccbeb","Required Equipment","10 Spider Silk"},
+{"f2d7f4677c8f98","Transcripts","Talk to Marina  -  silk yarn  >  yes"},
+{"dc0829e30a8e3c","Encounters","Rat  -  DANGER","Poison Spider  -  DANGER","Wasp  -  DANGER","Cobra  -  DANGER","Crab  -  DANGER","Crimson Frog  -  DANGER"},
+{"65a69e01232e25","NPCs","Marina  -  CONTACT"},
+{"1e8662bf9850de","Locations","Meriana"},
+{"6bc9520ece775c","Rewards","Marina"},
+}

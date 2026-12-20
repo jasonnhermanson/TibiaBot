@@ -1,0 +1,10 @@
+QuestBook24={id="4c14e929690017",
+{"a302a6997c6eec","Unverified on Origins","Additional standard Tibia entry. Check the server version and Quest Log before committing supplies."},
+{"062ded0618aaa9","Preparation","Outfit quest  /  Level 250  /  Premium"},
+{"8f88ca3423ee72","Base Outfit","To obtain the base outfit, you need to complete the No Rest for the Wicked Quest."},
+{"f559f16c5da716","Addon 1","Use a Set of Demon Claws and you will receive the first addon, these can be looted from Arbaziloth, when killed on easy mode."},
+{"b32b63d3a4913d","Addon 2","Use a Demon Skull and you will receive the second addon, this can be looted from Arbaziloth, when killed on hard mode.","Upon receiving both addons, you'll receive the achievement Fiend Slayer."},
+{"8f727a02714066","Rewards","Fiend Slayer (Outfit)","Fiend Slayer"},
+{"8828a78cb91c83","Encounters","Spellreaper Inferniarch  -  DANGER","Hellhunter Inferniarch  -  DANGER","Brinebrute Inferniarch  -  DANGER","Sineater Inferniarch  -  DANGER","Broodrider Inferniarch  -  DANGER","Gorger Inferniarch  -  DANGER","Arbaziloth  -  BOSS"},
+{"687546846161ee","Locations","Edron, Azzilon"},
+}

@@ -401,7 +401,7 @@ press("Walkthrough 0/46")
 for i=1,6 do w.nextPage:onClick() end
 visibleCell("[ ] 46   Step") press("Jump to step 1") visibleCell("[ ] 1   Step")
 print("PASS: starter coverage, legacy labels, mainland filtering and resume")
-assert(steps==2095)
+assert(steps==2439)
 local added,newSteps=0,0
 for name,kind in pairs(QuestGuide22)do
   local list=QuestWalk18[name]
@@ -524,5 +524,30 @@ for width=2,3 do
     assert(routes[name]==old,name)
   end
 end
-assert(seen==206)
-print("PASS: all 303 new guides and 103 chapter links in two and three columns")
+assert(seen==326)
+print("PASS: all 303 new guides and 163 chapter links in two and three columns")
+for layout=1,2 do
+ button("Quests") press("Endgame") seek("+ The Pits of Inferno"):onClick()
+ press("Detailed guide")
+ press("Resume section "..layout)
+ press("[ ] Mark read")
+ press("Contents")
+ press("Resume section "..(layout+1))
+ press("Contents") press("Back to quest")
+ assert(routes["The Pits of Inferno"].walk_c01 and not routes["The Pits of Inferno"].finished)
+ button("Quests") seek("Other Tibia guides"):onClick() press("Banner's Return")
+ press("Resume section 1") press("Contents") press("Back to quest") press("Groups")
+ rootWidget={getId=function()return "questlogwindow"end,getChildren=function()return {
+  {getText=function()return "Test Origins Hunt (completed)"end},
+  {getText=function()return "Blood Brothers (completed)"end}} end}
+ g_ui.getRootWidget=function()return rootWidget end
+ seek("Review log gaps"):onClick() visibleCell("test origins hunt") press("Scan again") press("Groups")
+ assert(not routes["Test Origins Hunt"])
+ w.sizing:onClick()
+end
+print("PASS: guide layouts, progress, alternate guides and log review")
+button("Quests") seek("Origins access"):onClick() press("Origins")
+seek("Blood Brothers"):onClick() press("Origins route")
+assert(w.actionTitle.label:find("Origins route"))
+press("Contents") press("Back to quest")
+print("PASS: Origins route")

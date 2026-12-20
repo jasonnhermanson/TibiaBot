@@ -1,0 +1,13 @@
+QuestBook24={id="1147a6d37c0deb",
+{"f1653a5d0e9cc4","Preparation","Outfit quest  /  Level 100  /  Premium","Area  -  Edron, Plains of Havoc"},
+{"96fc81e21e6075","Method","After completing the Annihilator Quest, talk to Avar Tar in Edron."},
+{"7062e95a836d71","Transcripts","Talk to Avar Tar  -  hi  >  outfits  >  yes  >  base  >  bye"},
+{"94e4149a44853e","Method","After completing the Demon Helmet Quest, talk to Avar Tar in Edron."},
+{"7d221c4de2a0c9","Transcripts","Talk to Avar Tar  -  hi  >  outfits  >  yes  >  shield  >  bye"},
+{"3ff1fc406166d9","Method","After completing the Demon Oak Quest, talk to Avar Tar in Edron."},
+{"173ab4a9e558e0","Transcripts","Talk to Avar Tar  -  hi  >  outfits  >  yes  >  helmet  >  bye"},
+{"9b0282530aaf1c","Rewards","True Dedication"},
+{"5ba4a14da1a1bd","Encounters","Demon  -  DANGER","Giant Spider  -  DANGER","Banshee  -  DANGER","Lich  -  DANGER","Hand of Cursed Fate  -  DANGER","Undead Dragon  -  DANGER","Betrayed Wraith  -  DANGER","Dark Torturer  -  DANGER","Blightwalker  -  DANGER","Grim Reaper  -  DANGER"},
+{"430709a4e6cbf8","NPCs","Avar Tar  -  CONTACT"},
+{"a83d1434d9382a","Locations","Plains of Havoc, Edron"},
+}

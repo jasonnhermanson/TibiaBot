@@ -1,0 +1,11 @@
+QuestBook24={id="3ae8f05eccce90",
+{"c5498988ea853b","Preparation","Outfit quest  /  Premium","Area  -  Gnomegate","Pack or check  -  Bigfoot's Burden (optional), Gnomish Voucher Type MB or 20 x Major Crystalline Token, Gnomish Voucher Type MA1 or 70 x Minor Crystalline Token, Gnomish Voucher Type MA2 or Gnomish Supply Package"},
+{"5535381e129f9a","Requirements","Requirement  /  Note","Bigfoot's Burden (optional)  -  Only needed if farming tokens or trading with Gnomally yourself","Gnomish Voucher Type MB or 20 x Major Crystalline Token  -  Base outfit","Gnomish Voucher Type MA1 or 70 x Minor Crystalline Token  -  First addon (cape)","Gnomish Voucher Type MA2 or Gnomish Supply Package  -  Second addon (shield); low drop chance per supply package"},
+{"d063c77b87d640","Walkthrough","This quest requires a Premium account. You unlock the Soil Guardian outfit and both addons by using three vouchers.","Tip  -  All three vouchers, tokens, and Gnomish Supply Packages are tradeable. Buying all three vouchers on the Market unlocks the full outfit without doing Bigfoot's Burden."},
+{"845b1ddc271024","Base outfit","If earning it yourself (level 120+ recommended for Bigfoot's Burden), trade 20 Major Crystalline Tokens with 32794,31746,10 in Gnomegate for a Gnomish Voucher Type MB, then use the voucher."},
+{"c5770e19b1dac0","First addon: Cape","Trade 70 Minor Crystalline Tokens with 32794,31746,10 for a Gnomish Voucher Type MA1, then use the voucher."},
+{"17eccb1bea79a2","Second addon: Shield","Open Gnomish Supply Packages until one yields a Gnomish Voucher Type MA2 (the chance is small, so buying the voucher from another player is usually faster), then use the voucher. Unlocking both addons awards the Funghitastic achievement."},
+{"86a5b4cabb4069","Rewards","Reward  /  Note","Soil Guardian  -  Base outfit, first addon (cape), and second addon (shield)","Funghitastic  -  Achievement for unlocking both addons","Soil Guardian","Funghitastic"},
+{"bc46e235157008","NPCs","Gnomally  -  CONTACT"},
+{"0b5d8b827b0589","Locations","Gnomegate"},
+}

@@ -1,0 +1,8 @@
+QuestBook24={id="5fd36cb7d17386",
+{"61e479a4d23e76","Preparation","Outfit quest","Pack or check  -  Wedding Ring, Wedding Outfit Box"},
+{"35f280cd789de9","Before the ceremony","Each partner needs an unengraved Wedding Ring and a Wedding Outfit Box. Buy the ring at a jeweller and the box at 32953,32103,6 in Venore.","Meet at the priest in Thais at 32333,32200,7 or Carlin at 32318,31783,7. Both players should be online and ready to speak."},
+{"598ebe93cf771d","Vows and passage","Each partner says hi / marriage and confirms the item handover. One begins ceremony, confirms the prompts, says may the gods bless us and supplies the other character's exact name.","The second partner responds My heart belongs to followed by the first character's name and confirms. Check both engraved rings and the outfit.","Within 24 hours ask the priest for meluna and confirm to reach the Fibula boat. Leaving after that window ends prevents a return under this booking."},
+{"713d3dbca3d27d","Rewards","Newly Wed","Engraved Wedding Ring","Meluna  -  24-hour honeymoon access","The Day After","Commitment Phobic"},
+{"4f3f885ab6a8fa","NPCs","Brewster  -  CONTACT","Briasol  -  CONTACT","Ferryman Kamil  -  CONTACT","Ferus  -  QUEST_GIVER","Llathriel  -  QUEST_GIVER","Lugri  -  CONTACT","Lynda  -  QUEST_GIVER","Norbert  -  CONTACT","Tibra  -  QUEST_GIVER"},
+{"aa301ae1870130","Locations","Meluna, Ab'Dendriel, Carlin, Kazordoon, Thais, Venore"},
+}

@@ -1,0 +1,12 @@
+QuestBook24={id="9fceefdf663413",
+{"038a8db55b0ada","Preparation","Outfit quest  /  Level 80  /  Premium","Area  -  Farmine, Zao","Pack or check  -  The New Frontier, Children of the Revolution, Unnatural Selection Quest, Serpent Crest, Tribal Crest"},
+{"16a363061224a9","Requirements","Requirement  /  Note","The New Frontier  -  Base outfit (through mission 9, Mortal Combat)","Children of the Revolution  -  Source of the Serpent Crest","Unnatural Selection Quest  -  Source of the Tribal Crest","Serpent Crest  -  First addon (nobori)","Tribal Crest  -  Second addon (kabuto)"},
+{"31aa36e4fa5e10","Walkthrough","Unlocking the full outfit and both addons requires three questlines in Zao (level 80 minimum, level 130+ recommended). The two addons can be handed in in either order."},
+{"15c8350d0c6abf","Outfit","Complete through Mission 9 (Mortal Combat) of The New Frontier and use the armor rack inside the arena's reward room to claim the base Warmaster outfit."},
+{"5157e248c96fbd","First addon: the nobori","Complete Children of the Revolution to obtain the Serpent Crest, then bring it to Cael 33028,31513,10, north of Ongulf:","Talk to Cael  -  hi  >  crest  >  yes"},
+{"f8f60ba332d428","Second addon: the kabuto","Complete the Unnatural Selection Quest to obtain the Tribal Crest, then hand it over to Cael in the same way:","Talk to Cael  -  hi  >  crest  >  yes","Handing in both crests grants the full outfit and the Master of War achievement."},
+{"390e539f9b2c86","Rewards","Reward  /  Note","Warmaster  -  Base outfit, nobori (addon 1) and kabuto (addon 2)","Master of War  -  Achievement upon completing both addons","Warmaster","Master of War"},
+{"77858a1e5d25d7","Encounters","War Wolf  -  DANGER","Ghoul  -  DANGER","Wolf  -  DANGER","Skeleton  -  DANGER","Demon Skeleton  -  DANGER","Stone Golem  -  DANGER","Bat  -  DANGER","Dragon Hatchling  -  DANGER","Eternal Guardian  -  DANGER","Lizard Zaogun  -  DANGER","Lizard Chosen  -  DANGER","Insect Swarm  -  DANGER","Lizard Legionnaire  -  DANGER","Lizard High Guard  -  DANGER","Sandcrawler  -  DANGER","Mooh'Tah Master  -  BOSS","Shard of Corruption  -  BOSS","Enraged Squirrel  -  DANGER"},
+{"43773a24a1e7ae","NPCs","Cael  -  CONTACT","Ongulf  -  CONTACT"},
+{"db024a330f6efc","Locations","Zao, Farmine"},
+}

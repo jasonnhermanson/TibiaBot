@@ -310,7 +310,7 @@ end
 -- Reuse the original dashboard cells when custom styles are unsupported.
 local sheet,renderSheet,classic,readNative
 local function sheetPage(title,hint,content)
-  sheet.grid,sheet.turn,sheet.pin,sheet.focus=nil,nil,nil,nil
+  sheet.grid,sheet.turn,sheet.pin,sheet.focus,sheet.sketch=nil,nil,nil,nil,nil
   sheet.title,sheet.hint,sheet.content=title,hint,content
   page,message=1,nil
   items={}
@@ -636,8 +636,99 @@ local function questPage(filter)
       if not r["walk_"..v[1]] then return i end
     end
   end
+  local function book(title,back,origins)
+    local id=QuestBooks24[title]
+    if not id then return end
+    if not QuestBook24 or QuestBook24.id~=id then
+      dofile("/collection/books/"..id..".lua")
+    end
+    local chapters=QuestBook24
+    local overview,read
+    local function marked(i)
+      return p.guideChecks24 and p.guideChecks24[title] and p.guideChecks24[title][chapters[i][1]]
+    end
+    read=function(i)
+      local ch=chapters[i]
+      sheetPage(title,"Read across each row. Next turns pages. Section checks are local and do not complete quests.",function()
+        if QuestIndex1912[title] and QuestIndex1912[title][5] then
+          sheet.hint=i==1 and "Origins rules. Read across each row. Next continues. Mark read only tracks reading." or "Standard reference or earlier reward notes. Check Origins route before following these steps."
+        end
+        sheet.title=i.."/"..#chapters.."  "..ch[2]
+        add("Contents",overview)
+        add(marked(i) and "[x] Read" or "[ ] Mark read",function()
+          local live=Collections18.library() if not live or live.p~=p then return end
+          p.guideChecks24=p.guideChecks24 or {}
+          local m=p.guideChecks24[title] or {}
+          p.guideChecks24[title]=m
+          m[ch[1]]=not m[ch[1]] or nil
+          d.commit()
+          if m[ch[1]] and i<#chapters then read(i+1) else overview() end
+        end)
+        if columns==3 then add(i<#chapters and "Next section" or "Back to quest",function()
+          if i<#chapters then read(i+1) else back() end
+        end) end
+        pinRows()
+        for j=3,#ch do
+          local line=ch[j]
+          local words=tostring(j-2).."."
+          local function flush()
+            add(words,nil,line)
+            words=""
+          end
+          for word in line:gmatch("%S+") do
+            if #words>0 and #words+#word>25 then flush() end
+            while #word>26 do words=word:sub(1,26) flush() word=word:sub(27) end
+            words=words=="" and word or words.." "..word
+          end
+          if words~="" then flush() end
+          padRow()
+        end
+        if i<#chapters then add("Next section",function()read(i+1)end) end
+        add("Back to quest",back)
+      end)
+    end
+    overview=function()
+      sheetPage(title,QuestIndex1912[title] and "Standard routes. Check Origins notes first. Read markers are independent of quest credit." or "Standard Tibia reference. Availability on Origins is unverified.",function()
+        add("Back to quest",back)
+        local first
+        for i=1,#chapters do if not marked(i) then first=i break end end
+        add(first and "Resume section "..first or "Read again",function()read(first or 1)end)
+        pinRows()
+        for i,ch in ipairs(chapters) do
+          local index=i
+          local label=(marked(i) and "[x] " or "")..i..". "..ch[2]
+          add(#label>28 and label:sub(1,25).."..." or label,function()read(index)end,ch[2])
+        end
+      end)
+    end
+    if origins then read(1) else overview() end
+  end
+  local function moreBooks()
+    sheetPage("Other Tibia guides","Extra references only. Check availability in Origins before using these routes.",function()
+      add("Groups",function()questPage()end)
+      pinRows()
+      for _,name in ipairs(QuestExtras24)do
+        local selected=name
+        add(name,function()book(selected,moreBooks)end,name)
+      end
+    end)
+  end
+  local function gaps()
+    local titles,reason=Collections18.reviewTitles24()
+    sheetPage("Visible log review",reason or "Unmatched text may be a title, alias or window label. Scroll the Quest Log and rescan.",function()
+      add("Groups",function()questPage()end)
+      add("Scan again",gaps)
+      pinRows()
+      for _,name in ipairs(titles or {})do add(name,nil,name) end
+      if titles and #titles==0 then add("No unmatched labels") end
+    end)
+  end
   local function detail(n,mode)
     local r=p.routes1912[n] or {}
+    -- A log scan can finish a quest while the user is reading its checklist.
+    local function refreshRecord()
+      r=p.routes1912[n] or r
+    end
     local access=false
     for _,entry in ipairs(QuestAccess21)do if entry[1]==n then access=true break end end
     local spec=QuestIndex1912[n]
@@ -686,6 +777,7 @@ local function questPage(filter)
           local key="walk_"..v[1]
           local line=v[2].." "..v[3]
           local function check()
+            refreshRecord()
             local last=page
             r[key]=not r[key]
             if not r.finished then r.started=true end
@@ -741,12 +833,95 @@ local function questPage(filter)
           end
         end
         field("ORIGINS","Access routes are open. Level checks, encounter rules and reward conditions can still apply.")
-        if spec[5] then field("SERVER STEPS",spec[3]:gsub("|"," / ")) end
+        if spec[5] then add("Origins route",function()book(n,function()detail(n)end,true)end) padRow() end
         field("NOTES",wiki[5])
         field("PLACES",wiki[3])
         field("REWARD HIGHLIGHTS",wiki[4])
         field("SUPPLIES / ACCESS",spec[2]:gsub("|"," / "))
         if not spec[5] then field("MISSIONS",spec[3]:gsub("|"," / ")) end
+      end)
+    end
+    local function linkPage(label,url,back)
+      sheetPage(n.." / "..label,"External reference. If the client blocks links, use the corresponding source in JOURNAL.md.",function()
+        sheet.grid=true
+        add("Return",back)
+        add("Open in browser",function()
+          local openUrl=g_platform and g_platform.openUrl
+          local ok,result=pcall(openUrl,url)
+          message=ok and result~=false and "Requested external browser" or "Browser API unavailable. See JOURNAL.md."
+        end)
+        add("Copy link",function()
+          local ok,result=pcall(g_window and g_window.setClipboardText,url)
+          message=ok and result~=false and "Link copied" or "Copy unavailable. See JOURNAL.md."
+        end)
+        padRow()
+        rowText(url)
+      end)
+    end
+    local facts=QuestField23[n]
+    local function landmarks()
+      sheetPage(n.." / Landmarks","Standard map. Direction is a straight bearing. Click a coordinate for a map link. No movement.",function()
+        add("Checklist",function()detail(n)end)
+        add("Your position",function()
+          local me=g_game.getLocalPlayer()
+          local at=me and me.getPosition and me:getPosition()
+          message=at and ("You are at "..at.x..", "..at.y..", "..at.z) or "Position unavailable"
+        end)
+        pinRows()
+        for _,point in ipairs(facts.pins)do
+          local label,x,y,z=point[1],point[2],point[3],point[4]
+          local xyz=x..","..y..","..z
+          local function map() linkPage("Map", "https://tibiamaps.io/map#"..xyz..":2",landmarks) end
+          local function bearing()
+            local me=g_game.getLocalPlayer()
+            local at=me and me.getPosition and me:getPosition()
+            if not at or not at.x or not at.y or not at.z then return label end
+            local dx,dy,dz=x-at.x,y-at.y,z-at.z
+            local function delta(v,a,b) return v==0 and "" or " "..math.abs(v)..(v<0 and a or b) end
+            return dx==0 and dy==0 and dz==0 and "Here" or delta(dx,"W","E")..delta(dy,"N","S")..delta(dz," up"," down")
+          end
+          add(label,map)
+          add(columns==3 and xyz or function()return xyz.." / "..bearing()end,map)
+          if columns==3 then add(bearing,map) end
+        end
+      end)
+    end
+    local function dossier()
+      sheetPage(n.." / Field notes","Standard NPC topics, not a script. Check Origins rules before committing to a faction or trade.",function()
+        add("Checklist",function()detail(n)end)
+        add("Wiki guide",guide)
+        pinRows()
+        for _,npc in ipairs(facts.people or {})do
+          add("  "..npc[1])
+          if npc[2]~="" then rowText(npc[2]) end
+          padRow()
+        end
+        for _,pair in ipairs({{"BOSSES",facts.boss},{"ENCOUNTERS",facts.foes}})do
+          if pair[2] then
+            add("  "..pair[1])
+            for _,name in ipairs(pair[2])do add(name) end
+            padRow()
+          end
+        end
+      end)
+    end
+    local sketches=QuestSketch23[n]
+    local function puzzle(j)
+      local entry=sketches[j]
+      sheetPage(entry[2],entry[3],function()
+        add("Checklist",function()detail(n)end)
+        add("Directions",function()
+          sheetPage(entry[2],entry[3],function()
+            sheet.grid=true
+            add("Diagram",function()puzzle(j)end)
+            add("Checklist",function()detail(n)end)
+            pinRows()
+            rowText(entry[3])
+          end)
+        end)
+        if #sketches>1 then add("Diagram "..j.."/"..#sketches.." >",function()puzzle(j%#sketches+1)end) end
+        sheet.grid=true
+        sheet.sketch=entry[1]
       end)
     end
     if mode=="chapters" then chapters() return end
@@ -756,14 +931,40 @@ local function questPage(filter)
     sheetPage(n,guideHint or help,function()
       sheet.grid=true
       add("All quests",function()questPage(filter)end)
-      if not r.finished then add(r.started and "Pause" or "Start",function()r.started=not r.started save()end) end
-      add(r.finished and "Reopen" or "Complete",function()r.finished=not r.finished r.started=true save()end)
+      if not r.finished then add(r.started and "Pause" or "Start",function()refreshRecord() if not r.finished then r.started=not r.started end save()end) end
+      local reopen=r.finished
+      add(reopen and "Reopen" or "Complete",function()refreshRecord() r.finished=not reopen r.started=true save()end)
       if steps then
         add((kind and "Steps " or "Walkthrough ")..progress(),walk)
         if kind and nextStep(n,r) then add("Resume step "..nextStep(n,r),function()walk(nextStep(n,r))end) end
         if chapters then add("Chapters",chapters) else add("  "..(kind or QuestWalkArea19(n)):upper(),walk) end
       end
+      if spec[5] then add("Origins route",function()book(n,function()detail(n)end,true)end) end
+      add("Detailed guide",function()book(n,function()detail(n)end)end)
       add("Wiki guide",guide)
+      if sketches then add("Puzzle diagrams",function()puzzle(1)end) end
+      if facts.pins then add("Landmarks ("..#facts.pins..")",landmarks) end
+      if facts.people or facts.boss or facts.foes then add("Field notes",dossier) end
+      if facts.url then add("Guide link",function()linkPage("Guide",facts.url,function()detail(n)end)end) end
+      if QuestMission23[n] then
+        add("Log missions",function()
+          sheetPage(n.." / Log missions","Enable Auto log and select the quest in the game log. Matches leave manual steps alone.",function()
+            add("Checklist",function()detail(n)end)
+            add("Wiki guide",guide)
+            pinRows()
+            for _,m in ipairs(QuestMission23[n])do
+              local key=n.."#"..m[1]
+              add(m[1]..". "..m[2],nil,m[2])
+              add(function()
+                if p.missionLog23 and p.missionLog23[key] then return "Seen complete" end
+                return Collections18.logStatus(key)=="listed" and "Listed" or "Unconfirmed"
+              end)
+              padRow()
+            end
+          end)
+        end)
+      end
+      if p.autoLog23 then add(function()return Collections18.logStatus(n) or "No visible match" end) end
       if spec[1]>0 then add("Level "..spec[1]) elseif wiki[1]~="" and wiki[1]~="0" then add("Level "..wiki[1]) end
       if wiki[2]~="" then add("Suggested "..wiki[2]) end
       if wiki[3]~="" then add("Where: "..wiki[3]:match("^[^,]+"),guide,wiki[3]) end
@@ -779,6 +980,7 @@ local function questPage(filter)
           local key=(i==3 and "m" or "i")..index
           local name=entry
           add((r[key] and "[x] " or "[ ] ")..entry:sub(1,25),function()
+            refreshRecord()
             r[key]=not r[key] r.started=true r.finished=false save() message=name
           end,entry)
         end
@@ -788,10 +990,32 @@ local function questPage(filter)
   sheetPage("Quests","Choose a group. Use Next for more titles. [x] is complete, + is active.",function()
     sheet.grid=true
     if not filter then
-      for _,t in ipairs({"Rookgaard","Walkthroughs","Mainland guides","Access chains","Active","Complete","All","Endgame","Outfits","Events","World changes","Quest groups","Origins","Reference","Routes","A-D","E-H","I-L","M-P","Q-T","U-Z"})do
+      add(function()return p.autoLog23 and "Auto log ON" or "Auto log OFF" end,function()
+        p.autoLog23=not p.autoLog23
+        Collections18.pollLog()
+        d.commit()
+        message=p.autoLog23 and "Keep Quest Log open. Only confirmed completions save automatically." or "Log matching stopped"
+      end,"Every 4 seconds read visible Quest Log titles. Save explicit completions after two scans.")
+      add(function()return p.autoLog23 and (Collections18.logStatus() or "Open Quest Log") or "How log matching works" end,function()
+        sheetPage("Automatic matching","Only explicit completion labels are saved. Manual steps stay separate.",function()
+          sheet.grid=true
+          add("Groups",function()questPage()end)
+          padRow()
+          rowText("Enable Auto log. Open the game Quest Log with completed rows shown. Wait eight seconds after each scroll. Unmarked titles remain listed only. No hidden steps or mission progress are inferred.")
+        end)
+      end)
+      for _,t in ipairs({"Rookgaard","Walkthroughs","Mainland guides","Access chains","Active","Complete","All","Endgame","Outfits","Events","World changes","Quest groups","Origins","Reference","Routes","Diagrams","Landmarks","A-D","E-H","I-L","M-P","Q-T","U-Z"})do
         local group=t
         add(t,function()questPage(group)end)
       end
+      add("Origins access",function()
+        sheetPage("Origins access","Rules from the supplied server guide.",function()
+          add("Groups",function()questPage()end) add("Origins",function()questPage("Origins")end) pinRows()
+          rowText("Quest areas, doors, travel and boss entrances are open to everyone. Level checks, cooldowns, fight mechanics, room limits and reward conditions still apply unless a specific exception is listed.")
+        end)
+      end)
+      add("Other Tibia guides",moreBooks)
+      add("Review log gaps",gaps)
       return
     end
     add("Groups",function()questPage()end)
@@ -823,7 +1047,7 @@ local function questPage(filter)
       local n=k
       local r=p.routes1912[n] or {}
       local letter=n:gsub("^The ",""):sub(1,1):upper()
-      if filter=="All" or filter==QuestGuide22[n] or filter=="Origins" and QuestIndex1912[n][5] or filter=="Mainland guides" and QuestWalk18[n] and QuestWalkArea19(n)=="Mainland" or filter=="Walkthroughs" and QuestWalk18[n] or filter=="Rookgaard" and QuestIndex1912[n][6] or
+      if filter=="All" or filter=="Diagrams" and QuestSketch23[n] or filter=="Landmarks" and QuestField23[n].pins or filter==QuestGuide22[n] or filter=="Origins" and QuestIndex1912[n][5] or filter=="Mainland guides" and QuestWalk18[n] and QuestWalkArea19(n)=="Mainland" or filter=="Walkthroughs" and QuestWalk18[n] or filter=="Rookgaard" and QuestIndex1912[n][6] or
         filter=="Active" and r.started and not r.finished or filter=="Complete" and r.finished or
         filter:find("-") and letter>=filter:sub(1,1) and letter<=filter:sub(3,3) then
         add((r.finished and "[x] " or r.started and "+ " or "")..n,function()detail(n)end,n)
@@ -958,7 +1182,7 @@ local function build()
     if c and c.library and not classic then
       local d=c.library()
       journalVersion=c.version()
-      journalTitle="Collections    /    1.9.22"
+      journalTitle="Collections    /    1.9.24"
       journalHint="Choose a section. Green checks indicate recorded completions."
       if not d then add("Waiting for login") return end
       local p=d.p
@@ -1044,6 +1268,24 @@ local function pageCount()
   local pin=tab==12 and sheet.pin or 0
   return math.max(1,math.ceil((#items-pin)/(columns*rows-pin)))
 end
+local function drawSketch(id)
+  local v=window.questSketch
+  if not v then return end
+  if not id then v:hide() return end
+  local w=math.min(640,window:getWidth()-260,math.floor((window:getHeight()- (window:getHeight()>=600 and 311 or 198)-110)*640/260))
+  v:setWidth(w) v:setHeight(math.floor(w*260/640))
+  if window.loadedQuestSketch~=id then
+    local folder="cavebot_1.4"
+    local ok,name=pcall(function()return modules.game_bot.contentsPanel.config:getCurrentOption().text end)
+    if ok and type(name)=="string" and name:match("^[%w_. %-]+$") then folder=name end
+    local path="/bot/"..folder.."/dashboard/quests/"..id..".png"
+    if g_resources and g_resources.fileExists and not g_resources.fileExists(path) then return end
+    if v:setImageSource(path)==false then return end
+    window.loadedQuestSketch=id
+  end
+  v:show()
+  return true
+end
 local function draw()
   local _,selected=DashboardSections191()
   if role~=selected or (tab==7 and Collections18 and Collections18.version and journalVersion~=Collections18.version()) then
@@ -1053,10 +1295,13 @@ local function draw()
   if tab==12 and sheet.owner~=(Collections18 and Collections18.stashOwner()) then
     items={} sheet={title="Character changed",hint="Reopen the section.",owner=Collections18.stashOwner()}
   end
+  local sketch=tab==12 and sheet.sketch
+  local okPicture,visible=pcall(drawSketch,sketch)
+  if window.questSketch and not (okPicture and visible) then window.questSketch:hide() end
   local pages=pageCount()
   page=math.max(1,math.min(page,pages))
   text(window.actionTitle,(tab==12 and sheet.title or tab==7 and journalTitle or titles[tab]).."    "..page.." / "..pages)
-  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.22") or titles[tab]))
+  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.24") or titles[tab]))
   pcall(meters)
   local ok,line,color=pcall(liveStatus)
   if not ok then line,color="Hunt status unavailable","#ff9999" end
@@ -1065,7 +1310,8 @@ local function draw()
   if window.live.setTooltip then window.live:setTooltip(line) end
   text(window.foot,message or (tab==12 and sheet.hint) or (tab==7 and journalHint) or hints[tab])
   for i,n in ipairs(nav) do
-    n:setColor(i==tab and "#f1cf82" or "#d6d3ce")
+    n:setColor(i==tab and "#ffe1a0" or "#dfebe9")
+    if n.setBorderColor then pcall(function()n:setBorderColor(i==tab and "#e6b969" or "#415b62")end) end
     text(n,(i==tab and ">  " or "")..titles[i])
   end
   for i,c in ipairs(cells) do
@@ -1079,7 +1325,7 @@ local function draw()
       text(c,title)
       c:setEnabled(item.run~=nil)
       local color=title:match(" ON$") and "#88ed9d" or title:match(" OFF$") and "#ff9999"
-        or (item.run and "#f4f5fa" or "#a9dafa")
+        or (item.run and "#f4f5fa" or "#b7dbde")
       if title:sub(1,3)=="[x]" then color="#82dea2"
       elseif tab==12 and title:find("%d+/%d+") then color="#f2cd88" end
       if tab==12 and title:find("^Level ") then color="#a4d6fe" end
@@ -1089,7 +1335,11 @@ local function draw()
       if tab==12 and sheet.focus==title then color="#8ee2bf" end
       if tab==12 and sheet.grid and title:match("^%u[%u ]+$") then color="#dbb980" end
       if c.setBorderColor then
-        pcall(function()c:setBorderColor(tab==12 and (title:sub(1,3)=="[x]" and "#508066" or item.run and "#656260" or "#414143") or "#555555")end)
+        pcall(function()c:setBorderColor(tab==12 and (title:sub(1,3)=="[x]" and "#469d81" or item.run and "#507277" or "#354c54") or "#40575e")end)
+      end
+      if tab==12 and (title=="Origins route" or title=="Detailed guide" or title=="Origins access" or title:match("^Resume section")) then
+        color="#ffe2a4"
+        if c.setBorderColor then pcall(function()c:setBorderColor("#c79e5d")end) end
       end
       c:setColor(color)
       local tip=item.tip or (title.." | "..(tab==12 and sheet.hint or hints[tab]))

@@ -1,0 +1,9 @@
+QuestBook24={id="c7911151bd7902",
+{"c9d9e31622984f","Preparation","Mini world change  /  Premium","Area  -  Svargrond"},
+{"a764749d463ab7","Messages","Judging by the unnerved mammoths in Svargrond, enough snow has melted away to reveal some very special flora.","Hear ye! Hear ye! Mammoths silently watch as the snow melts away. It reveals special flowers which are not meant to stay. Grow their seeds to brighten up your day!"},
+{"8939613e13c83f","Method","The glacier north of Svargrond will begin to melt uncovering grass and other plants.","There will be 15 Ice Flowers which have a small chance (~20%) of giving Ice Flower Seeds when used. It takes 4 hours for the ice flowers to regrow (counting from the last time they were harvested). They can be found:","north of the path that leads to Frost Manor (32256,31079,5)","south of the Sleeping Bear's cave (32254,31067,5)","west of Romir's hut (32204,31056,5)","farther northwest of Romir's hut (32192,31049,5)","east of the immovable Mammoth (32162,31032,5)","south of the immovable Mammoth (32152,31031,5)","southwest of the immovable Mammoth (32145,31037,5)","far southwest of the immovable Mammoth (32135,31050,5)","north of the path to the westernmost point (32122,31062,5)","on the path to the westernmost point (32112,31073,5)","north of A Starving Dog (32120,31083,5)","northwest of the entrance to Formorgar Glacier (32150,31061,5)","west of the entrance to Formorgar Glacier (32155,31086,5)","east of the entrance to Formorgar Glacier (32185,31093,5)","west of the path to Svargrond (32217,31093,5)","After successfully harvesting 10 of them you will get the achievement Ice Harvester."},
+{"6979708baa7732","Rewards","Ice Harvester","Ice Flower Seeds"},
+{"98836647035699","Encounters","Polar Bear  -  DANGER","Winter Wolf  -  DANGER","Mammoth  -  DANGER"},
+{"5331ba9c006bcf","NPCs","A Starving Dog  -  CONTACT","Romir  -  CONTACT"},
+{"52c17a3f78ff0f","Locations","Svargrond"},
+}

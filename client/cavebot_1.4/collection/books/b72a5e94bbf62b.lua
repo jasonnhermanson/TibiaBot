@@ -1,0 +1,10 @@
+QuestBook24={id="b72a5e94bbf62b",
+{"343e3b0c503734","Preparation","Mini world change  /  Premium","Area  -  Kha'labal or Drefia"},
+{"3e4459619c56cd","Nightmare River","A sandstorm travels through Darama, leading to isles full of deadly creatures inside a nightmare. Avoid the river near Drefia!","Near Drefia's mountains, a storm has revealed the entry to a nightmare that can't be sealed. Horrible creatures there spell instant death to all young adventurers who dare take a breath!"},
+{"7333c0586cf358","Nightmare Coast","A sandstorm travels through Darama, leading to isles full of deadly creatures inside a nightmare. Avoid the northernmost coast!","Near Darashia's coast, a storm has revealed the entry to a nightmare that can't be sealed. Horrible creatures there spell instant death to all young adventurers who dare take a breath!"},
+{"bc03a0e134515a","Nightmare in the Tar Pits","A sandstorm travels through Darama, leading to isles full of deadly creatures inside a nightmare. Avoid the Ankrahmun tar pits!","In Ankrahmun's desert, a storm has revealed the entry to a nightmare that can't be sealed. Horrible creatures there spell instant death to all young adventurers who dare take a breath!"},
+{"74eeced9f832a5","Method","This MWC is active every day and features a teleporter which leads to the dreaded Nightmare Isles. The teleporter can be located:","near the Plague Spike (river near Drefia/Drefia's mountains, 33037,32404,7)","in northern Devourer (northernmost coast/Darashia's coast, 33216,32273,7)","or in Kha'labal (Ankrahmun tar pits/Ankrahmun's desert, 33265,32653,7).","On these isles, fearsome creatures protecting a Nightmare Teddy lurk. Do not access them unprepared."},
+{"724663c1208e7c","Rewards","Nightmare Teddy"},
+{"1edb0e80b28916","Encounters","Silencer  -  DANGER","Choking Fear  -  DANGER","Terrorsleep  -  DANGER","Retching Horror  -  DANGER"},
+{"623b9ea785f5e8","Locations","Nightmare Isles"},
+}

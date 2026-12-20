@@ -1,0 +1,11 @@
+QuestBook24={id="d339ace0339a3e",
+{"d119872d4021e2","Preparation","Addon quest  /  Premium","Area  -  Hanna, Thais, Lubo, Mount Sternum","Pack or check  -  100 x Minotaur Leather, 100 x Chicken Feather, 50 x Honeycomb, Legion Helmet"},
+{"e1ee3b53c0a20e","Requirements","Requirement  /  Note","100 x Minotaur Leather  -  First addon (backpack)","100 x Chicken Feather  -  Second addon (feather hat)","50 x Honeycomb  -  Second addon (feather hat)","Legion Helmet  -  Second addon (feather hat)"},
+{"fdbff9dcfd99e6","Walkthrough","Every character starts with the base Citizen outfit; this quest unlocks its two addons (Premium account required; level 10+ is enough to farm the items). You can complete the two addons in either order.","Tip  -  Bring all materials for an addon in your backpack on your first visit so you can accept the task and hand everything in during the same conversation."},
+{"1e8273f6a8d99f","First addon: Backpack (Lubo)","Loot 100 Minotaur Leathers from Minotaurs (or buy them). Visit Lubo in his adventurer shop 32488,32119,7 (or Amber 32103,32182,8) and hand in the leather:","Talk to Lubo  -  hi  >  addon  >  minotaur leather  >  yes  >  backpack  >  yes","Wait two real-life hours, then return to Lubo (or Amber) to claim the backpack addon:","Talk to Lubo  -  hi  >  addon"},
+{"b5e86f0cf2092f","Second addon: Feather Hat (Hanna)","Collect 100 Chicken Feathers from Chickens, 50 Honeycombs from Wasps or Bears, and 1 Legion Helmet.","Visit Hanna in the jewelry shop 32407,32219,7 (or Norma 32098,32177,7) and turn everything in for the feather hat (instant, no wait timer):","Talk to Hanna  -  hi  >  addon  >  yes  >  hat  >  yes","Unlocking both addons awards the Exemplary Citizen achievement."},
+{"ab207f4fc49c8e","Rewards","Reward  /  Note","Citizen  -  First addon (backpack) and second addon (feather hat)","Exemplary Citizen  -  Achievement after unlocking both addons","Citizen","Exemplary Citizen"},
+{"f3609fb18f3c6e","Encounters","Bear  -  DANGER","Minotaur  -  DANGER","Wasp  -  DANGER","Chicken  -  DANGER"},
+{"9c2327f9b50244","NPCs","Amber (NPC)  -  CONTACT","Hanna  -  QUEST_GIVER","Lubo  -  QUEST_GIVER","Norma  -  CONTACT"},
+{"8c2c0c6fa781b5","Locations","Mount Sternum, Thais"},
+}

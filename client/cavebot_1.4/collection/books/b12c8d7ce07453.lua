@@ -1,0 +1,8 @@
+QuestBook24={id="b12c8d7ce07453",
+{"a1b0df98326c93","Preparation","World quest  /  Premium"},
+{"7f9a31c562a393","Route","At the north of Carlin, 32259,31642,7, Rascalio will bring players to Nimmersatt's Lair when prompted with hi, passage, yes.","The place only has Dragon Brides, which have the visual form of Dragons, Dragon Lords, and Frost Dragons, but have none of the lethality. Each of the brides have different abilities though, that they use in area around themselves and can afflict fear, drunkenness, and frozen state.","The goal of the raid is to pick up Snowballs at the north of the dungeon and throw them at the Lava Wall near the entrance. Each Snowball does some damage to the wall and the raid is finished once it is brought down."},
+{"ea8b90cb9ace35","Raid Messages","00:00:00 The dragon Nimmersatt is distracted! Help to breach its lair! Join the heist at the coast north of Carlin! Every 15 minutes until the wall has been destroyed The dragon Nimmersatt is distracted! Help to breach its lair! Join the heist at the coast north of Carlin! When the wall is destroyed Nimmersatts lair is opened! The heist has ended!","(The last time stamp time depends on how quickly players bring down the wall)"},
+{"37a827754e470e","Rewards","Bottled Dragon Breath","Dragon Slayer (Outfit)"},
+{"a473ccecfe2844","NPCs","A Sweaty Cyclops  -  CONTACT","Rascalio  -  CONTACT"},
+{"a4497f3bd7f027","Locations","Ice Islands, Carlin"},
+}

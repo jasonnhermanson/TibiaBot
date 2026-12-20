@@ -1,0 +1,10 @@
+QuestBook24={id="c1c6618092868b",
+{"0775ae691c1ad1","Preparation","Quest","Area  -  Elvenbane, Ab'Dendriel","Pack or check  -  Destroy Field (optional), Antidote (optional)"},
+{"0d883ad6f0b7e3","Route","There is another quest in Elvenbane, but you must talk to Eroth first about it."},
+{"034b1d568886b2","Useful Items","Destroy Field Runes Antidote Runes or Antidote Spell"},
+{"fa4b87ee98c8ce","Method","Start off at the gate of Ab'Dendriel. Go south, west and north to Elvenbane Castle.","Drop down the hole surrounded by four stones. You are now in the basement of Elvenbane.","Run north and west to the opening. Here you may meet an Orc Berserker and a Minotaur Guard. Also a few Minotaurs and an Orc Spearman which may break your shield.","Run around and enter the middle tower.","The first floor of the tower is entirely covered by poison fields. Walk over them or use Destroy Field runes to get rid of them. Prepare for the dragon upstairs.","On this floor you will face a Dragon. There are nothing to run around so 1 or 2 fast Energy Waves are recommended for sorcerers. Anyway, kill the dragon or run past it to the ladder.","On this floor there is an Orc Shaman and a Minotaur Mage. Kill them and continue climb the stairs.","The final floor contains 2 quest chests and 2 quest drawers.","There are also 2 Demon Skeletons and an Elf Arcanist, also known as the \"playerhunter team\".","Kill them and open the quest chests/drawers to receive your stuff."},
+{"2ee3a6b3d89e1a","Rewards","Morning Star","Dwarven Shield","Strong Mana Potion","Blank Rune","Spellbook","2 x Small Diamond","GOLD  -  100"},
+{"e629527f725b0c","Encounters","Orc  -  DANGER","Orc Shaman  -  DANGER","Orc Warrior  -  DANGER","Orc Berserker  -  DANGER","Minotaur Mage  -  DANGER","Minotaur  -  DANGER","Minotaur Guard  -  DANGER","Dragon  -  DANGER","Demon Skeleton  -  DANGER","Orc Spearman  -  DANGER","Elf Arcanist  -  DANGER"},
+{"efcb1908f3dff1","NPCs","Eroth  -  CONTACT"},
+{"0a32b28af4eeb6","Locations","Elvenbane, Ab'Dendriel"},
+}

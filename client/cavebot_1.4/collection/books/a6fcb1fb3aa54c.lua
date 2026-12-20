@@ -1,0 +1,12 @@
+QuestBook24={id="a6fcb1fb3aa54c",
+{"c476a9c7aeac44","Origins route","In Gnomebase ask Commander Stone for an available mission. Finish it and report back for Minor Crystal Tokens and a Gnomish Supply Package.","Use the base outfit voucher before either addon voucher. The server excerpt does not specify exchange quantities.","Quest areas, doors, travel and boss entrances are open to everyone. Level checks, cooldowns, fight mechanics, room limits and reward conditions still apply unless a specific exception is listed.","Earlier exchange notes - check in game","Exchange major tokens at Gnomally and use the base voucher","Trade minor tokens for addon one","Find the second voucher in Gnomish Supply Packages"},
+{"2dc14e0e793fd0","Preparation","Outfit quest  /  Premium","Area  -  Gnomegate","Pack or check  -  20 x Major Crystal Token, 70 x Minor Crystal Token, Second addon voucher"},
+{"5a682986094fdc","Requirements","Requirement  /  Note","Gnomish Voucher Type CB or 20 x Major Crystalline Token  -  Base outfit","Gnomish Voucher Type CA1 or 70 x Minor Crystalline Token  -  First addon (cape and mask)","Gnomish Voucher Type CA2 or Gnomish Supply Package  -  Second addon (shield and club); rare drop from packages"},
+{"d9460b72da5804","Walkthrough","Tip  -  You do not need to run Bigfoot's Burden yourself to wear this outfit. Buying the three vouchers on the Market or from other players and using them unlocks everything right away (Premium account required)."},
+{"93e0fd90d44309","Base outfit","Earn Major Crystalline Tokens through Bigfoot's Burden Warzones (level 120+ recommended) or buy them. Trade 20 tokens with Gnomally 32794,31746,10 for a Gnomish Voucher Type CB, then use the voucher to unlock the base Crystal Warlord outfit."},
+{"1401c5b9747df6","First addon: Cape and Mask","Trade 70 Minor Crystalline Tokens with Gnomally for a Gnomish Voucher Type CA1, then use it to unlock the first addon."},
+{"515362aa0c2082","Second addon: Shield and Club","Open Gnomish Supply Packages for a small chance to obtain a Gnomish Voucher Type CA2, though buying the voucher is usually much faster. Use the voucher to unlock the second addon and earn the Crystal Clear achievement (once you have both addons)."},
+{"6bf8b38cf28b4f","Rewards","Reward  /  Note","Crystal Warlord  -  Base outfit, first addon (cape & mask), and second addon (shield & club)","Crystal Clear  -  Achievement after unlocking both addons","Crystal Warlord","Crystal Clear"},
+{"819483c75aedc9","NPCs","Gnomally  -  CONTACT"},
+{"ef4d53e72528f0","Locations","Gnomegate"},
+}

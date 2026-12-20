@@ -1,4 +1,17 @@
-# Bot Journal and Origins journal • 1.9.22
+# 1.9.24
+See GUIDES_1.9.24.md for detailed guides and coverage. Earlier checklist reference follows.
+
+# Bot Journal and Origins journal • 1.9.23
+
+## 1.9.23 field guide
+
+Open **Main → Quests**. Choose **Diagrams** or **Landmarks** to show only titles with those features. Use Next for additional categories. Select a quest to see its tools. 32 titles gained 344 checkable steps. Many other titles remain condensed. The index includes events and groups, so its size is not a count of complete walkthroughs.
+
+- **Puzzle diagrams** includes 11 illustrations across seven quests. Use the numbered button to cycle through a set. Directions shows text if images fail.
+- **Landmarks** lists 282 standard map locations across 236 titles. The bearing is a straight offset from your character, ignoring walls and floor transitions. Select a coordinate for a TibiaMaps link. Nothing moves your character.
+- **Field notes** lists available NPC topics and encounters. Topics are conversation hints. Use the ordered steps for timing. **Guide link** offers an external reference for 362 titles. Opening the browser or copying a link requires client support.
+- **Auto log** starts off for each character. Enable it, open the native Quest Log and leave Show Completed checked for at least eight seconds. Only visible English labels can match. After two consistent scans, an explicit (completed) suffix marks the title complete once. Reopen overrides that import. A listed title alone does not start tracking. Close the native log before switching characters.
+- **Log missions** recognizes 143 numbered headings across 20 quests. Select the quest in the native log to expose its mission rows. A matching parent title and numbered mission with a completion suffix save a separate Seen complete flag. Conflicts and missing rows cannot certify completion. Manual checklist progress stays independent. Stored observations may outlast a reset or repeat. No NPC conversation, quest request or server credit is issued.
 
 ## Using the 366-entry catalog
 
@@ -9,7 +22,7 @@ Choose **Main → Quests**. Pick **Endgame** for the longer encounters, **Origin
 3. Use **Resume step** on the new summaries to open the first unchecked row. **Chapters** jumps to a section. With two columns, return via **Checklist → Chapters**. Opening pages leaves progress alone.
 4. Finish manually after checking the in-game log. Checking every box is optional. Earlier mission, material and completion flags stay intact. The journal denominator can increase because it also counts new steps.
 
-The update adds 303 summaries with 1,211 rows and 103 chapter links to the original 63 guides. The 2,095 total rows include short pointers, event objectives and group listings. **Reference** flags partial or uncertain content. Timed events and world changes depend on the server. Some puzzles, notably Banshee switch patterns and the Pits lever locations, require the linked map or diagram. This offline guide does not detect events or automatically verify kills, trades or quest credit. Standard sources can describe versions newer than Tibia 13.5. Live Origins behavior has not been tested.
+The catalog combines 303 summaries with 1,555 rows and 163 chapter links with the original 63 guides. The 2,439 total rows include short pointers, event objectives and group listings. **Reference** flags partial or uncertain content. Timed events and world changes depend on the server. Some puzzles, notably Banshee switch patterns and the Pits lever locations, require the linked map or diagram. This offline guide does not detect events or automatically verify kills, trades or quest credit. Standard sources can describe versions newer than Tibia 13.5. Live Origins behavior has not been tested.
 
 See [route sources](#route-sources) below for full references.
 
@@ -120,7 +133,7 @@ These 24 guides include the newly indexed Spike Sword Quest. They summarize stan
 
 ## Upgrade from 1.9.x
 
-Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.22_Rookstayer_02` under bot. Merge the matching folder from `1.9.22_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
+Close the client. Duplicate your current folder, for example copy `1.9.6_Rookstayer_02` to `1.9.23_Rookstayer_02` under bot. Merge the matching folder from `1.9.23_Dashboard_Update.zip` into that copy, replacing matching files while keeping storage and routes. Check that main.lua is directly inside the profile. Keep the old folder for rollback. For a new installation use the [full profile instructions](DASHBOARD.md#install-and-check).
 
 Select the new profile, leave hunting paused and open **Main → Bot Journal** or **Open Dashboard → Collections**. The enabled Origins Lua bot is required. If the card view fails to load, check that dashboard/journal.lua, dashboard/journal.otui and collection/index.lua were copied. The classic [Collections controls](COLLECTIONS.md) are the fallback.
 
@@ -151,7 +164,7 @@ Run `lua tests/journal.lua` and `lua tests/collections.lua` from the repository 
 
 ## Finding the menu and suggestions
 
-Check **Config version 1.9.22** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
+Check **Config version 1.9.23** on Main after switching profiles. A window titled 1.9.6 is running the old interface. Select **Main → Bot Journal** for cards or **Main → Suggest Hunts** for the location browser. A single Rookstayer ZIP is sufficient. Extract it into its own named folder with main.lua at the top. Keep your old profile. To retain settings, close the client and copy the old storage folder and personal routes and target presets into the new profile before opening it.
 
 With an empty character, browse locations immediately. Rookstayers see Rookgaard first. Select **Creatures**, choose a species and use **View goal** to open Bestiary. For a preset task use **Grizzly → select a task → Track**. Verify the target count against Origins. Tracking does not accept an NPC task. **Hunts → Refresh** recalculates the list. Session matches are observations from loot messages. Goal matches come from open Bestiary entries, Grizzly tasks, eligible bosses and missing materials with creature mappings. Browsing does not check access or character safety or start walking. The game quest log is not imported.
 
@@ -165,7 +178,7 @@ The reader checks visible English labels exposed to Lua under the Quest Log wind
 
 **Apply done** saves matched rows explicitly marked completed. **Save done** handles one entry. **Track** starts local tracking of an unmarked row. **Details** opens the checklist. Unmarked and missing rows never clear existing completions. This does not read mission text, claim rewards, accept quests or change the native tracker. Re-scan to check for changes.
 
-## 1.9.22 quick access
+## 1.9.23 quick access
 
 Main has four direct buttons for Quests, Grizzly Tasks, Bosses and Outfit Materials. The standard dashboard has a three-column Collections home with a compact fallback. Bot Journal opens the illustrated view. Use Classic controls only for older tools. The standard pages use existing dashboard widgets even if journal styles fail.
 
@@ -176,7 +189,7 @@ See [the complete task and boss list](TASKS.md) for levels, points, linked bosse
 
 ## Route sources
 
-The 1.9.22 data in collection/catalog.lua condenses and rearranges quest facts into original checklist wording. The following pages on TibiaGG credit the corresponding TibiaWiki quest and spoiler contributors. The adapted route data is shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The five local navigation summaries for Adventurers Guild, Friends and Traders, Outfit and Addon Quests, Lower Roshamuul and The Ultimate Challenges use the existing quest index. Origins adjustments follow the local server notes referenced above. When a longer guide has a map, follow its landmarks and confirm switches in the game.
+The 1.9.23 data in collection/catalog.lua condenses and rearranges quest facts into original checklist wording. The following pages on TibiaGG credit the corresponding TibiaWiki quest and spoiler contributors. The adapted route data is shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The five local navigation summaries for Adventurers Guild, Friends and Traders, Outfit and Addon Quests, Lower Roshamuul and The Ultimate Challenges use the existing quest index. Origins adjustments follow the local server notes referenced above. When a longer guide has a map, follow its landmarks and confirm switches in the game.
 
 - [20 Years a Cook](https://tibia.gg/en/wiki/20-years-a-cook)
 - [25 Years of Tibia](https://tibia.gg/en/wiki/25-years-of-tibia)
@@ -476,3 +489,254 @@ The 1.9.22 data in collection/catalog.lua condenses and rearranges quest facts i
 - [Wizard Outfits Quest](https://tibia.gg/en/wiki/wizard-outfits-quest)
 - [Wrath of the Emperor](https://tibia.gg/en/wiki/wrath-of-the-emperor)
 - [Yalaharian Outfits Quest](https://tibia.gg/en/wiki/yalaharian-outfits-quest)
+
+## Coordinate references
+
+Landmark coordinates were compiled from the following standard [Tibia Wiki BR](https://www.tibiawiki.com.br/) quest references. Labels and diagrams are condensed for this dashboard. Map links use [TibiaMaps](https://tibiamaps.io/). Verify positions on Origins. Field notes, mission headings and puzzle adaptations also use the per-title route sources above under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+- [The Ultimate Challenges](https://www.tibiawiki.com.br/index.php?stableid=324311&title=The_Ultimate_Challenges_Quest)
+- [20 Years a Cook](https://www.tibiawiki.com.br/index.php?stableid=408364&title=20_Years_a_Cook_Quest)
+- [25 Years of Tibia](https://tibiawiki.com.br/wiki/25_Years_of_Tibia_Quest)
+- [A Father's Burden](https://tibiawiki.com.br/wiki/A_Father%27s_Burden_Quest)
+- [A Piece of Cake](https://www.tibiawiki.com.br/index.php?stableid=131199&title=A_Piece_of_Cake)
+- [A Pirate's Death to Me](https://www.tibiawiki.com.br/A_Pirate%27s_Death_to_Me)
+- [A Pirate's Tail](https://tibiawiki.com.br/wiki/Pirates_Tail_Quest)
+- [Adventurers Guild](https://www.tibiawiki.com.br/index.php?stableid=103405&title=Adventurers%27_Guild)
+- [Adventures of Galthen](https://www.tibiawiki.com.br/wiki/Adventures_of_Galthen_Quest)
+- [Against the Spider Cult Quest](https://www.tibiawiki.com.br/wiki/Against_the_Spider_Cult_Quest)
+- [Alawar's Vault Quest](https://www.tibiawiki.com.br/wiki/Alawar%27s_Vault_Quest)
+- [An Interest In Botany Quest](https://www.tibiawiki.com.br/wiki/An_Interest_In_Botany_Quest)
+- [An Uneasy Alliance](https://tibiawiki.com.br/wiki/An_Uneasy_Alliance_Quest)
+- [Annual Autumn Vintage](https://tibiawiki.com.br/wiki/Annual_Autumn_Vintage)
+- [Arito's Task Quest](https://www.tibiawiki.com.br/wiki/Arito%27s_Task_Quest)
+- [Assassin Outfits Quest](https://www.tibiawiki.com.br/index.php?stableid=88793&title=Assassin_Outfits_Quest)
+- [Awash World Change](https://tibiawiki.com.br/wiki/Awash_World_Change)
+- [Barbarian Arena Quest](https://tibiawiki.com.br/wiki/Barbarian_Arena_Quest)
+- [Barbarian Axe Quest](https://www.tibiawiki.com.br/index.php?stableid=201561&title=Barbarian_Axe_Quest)
+- [Barbarian Outfits Quest](https://www.tibiawiki.com.br/Barbarian_Outfits_Quest)
+- [Barbarian Test Quest](https://www.tibiawiki.com.br/index.php?stableid=89048&title=Barbarian_Test_Quest)
+- [Battle Mage Outfits Quest](https://www.tibiawiki.com.br/wiki/Battle_Mage_Outfits_Quest)
+- [Bear Room Quest](https://www.tibiawiki.com.br/wiki/Bear_Room_Quest)
+- [Beggar Outfits Quest](https://tibiawiki.com.br/Beggar_Outfits_Quest)
+- [Behemoth Quest](https://www.tibiawiki.com.br/wiki/Behemoth_Quest)
+- [Berserk Potion Quest](https://www.tibiawiki.com.br/index.php?stableid=91103&title=Berserk_Potion_Quest)
+- [Bewitched](https://tibiawiki.com.br/wiki/Bewitched)
+- [Bigfoot's Burden](https://www.tibiawiki.com.br/index.php?stableid=113180&title=Bigfoot%27s_Burden_Quest)
+- [Black Knight Quest](https://www.tibiawiki.com.br/Black_Knight_Quest)
+- [Blood Brothers](https://tibiawiki.com.br/wiki/Blood_Brothers_Quest)
+- [Blood Brothers](https://www.tibiawiki.com.br/index.php?stableid=303432%2F1000&title=Blood_Brothers_Quest)
+- [Blood Brothers](https://www.tibiawiki.com.br/index.php?stableid=395081&title=Blood_Brothers_Quest)
+- [Blood Herb Quest](https://www.tibiawiki.com.br/wiki/Blood_Herb_Quest)
+- [Captain Iglues Treasure Quest](https://www.tibiawiki.com.br/wiki/Captain_Iglues_Treasure_Quest)
+- [Cartography 101 Quest](https://tibiawiki.com.br/wiki/Cartography_101_Quest)
+- [Cave Explorer Outfits Quest](https://www.tibiawiki.com.br/wiki/Cave_Explorer_Outfits_Quest)
+- [Children of the Revolution](https://www.tibiawiki.com.br/wiki/Children_of_the_Revolution_Quest)
+- [Children of the Revolution](https://www.tibiawiki.com.br/Children_of_the_Revolution_Quest)
+- [Circle Room Quest](https://www.tibiawiki.com.br/wiki/Circle_Room_Quest)
+- [Citizen Outfits Quest](https://www.tibiawiki.com.br/wiki/Citizen%20Outfits%20Quest)
+- [Citizen Outfits Quest on Rook](https://www.tibiawiki.com.br/wiki/Citizen_Outfits_Quest_on_Rook)
+- [Combat Knife Quest](https://www.tibiawiki.com.br/wiki/Combat_Knife_Quest)
+- [Crusader Helmet Quest](https://www.tibiawiki.com.br/index.php?stable=1&title=Crusader_Helmet_Quest)
+- [Crystal Wand Quest](https://www.tibiawiki.com.br/index.php?stableid=180481&title=Crystal_Wand_Quest)
+- [Cults of Tibia](https://www.tibiawiki.com.br/wiki/Cults_of_Tibia_Quest)
+- [Dangerous Depths](https://www.tibiawiki.com.br/index.php?stableid=325378&title=Dangerous_Depths_Quest)
+- [Darashia Dragon Quest](https://www.tibiawiki.com.br/wiki/Darashia_Dragon_Quest)
+- [Dark Armor Quest](https://www.tibiawiki.com.br/index.php?stableid=115663&title=Dark_Armor_Quest)
+- [Dark Trails](https://www.tibiawiki.com.br/wiki/Dark_Trails_Quest)
+- [Dead Archer Quest](https://www.tibiawiki.com.br/index.php?stableid=302248&title=Dead_Archer_Quest)
+- [Deeper Fibula Quest](https://tibiawiki.com.br/wiki/Deeper_Fibula_Quest)
+- [Deepling Outfits Quest](https://www.tibiawiki.com.br/wiki/Deepling_Outfits_Quest)
+- [Deeplings World Change](https://www.tibiawiki.com.br/index.php?stableid=201751&title=Deeplings_World_Change)
+- [Demon Helmet Quest](https://www.tibiawiki.com.br/wiki/The_Demon_Helmet_Quest)
+- [Demon Outfits Quest](https://www.tibiawiki.com.br/wiki/Demon_Outfits_Quest)
+- [Demon Wars World Change](https://www.tibiawiki.com.br/wiki/Demon_Wars_World_Change)
+- [Demon's Lullaby](https://www.tibiawiki.com.br/index.php?stableid=151031&title=Demon%27s_Lullaby)
+- [Devil Helmet Quest](https://tibiawiki.com.br/index.php?stableid=201574&title=Devil_Helmet_Quest)
+- [Doublet Quest](https://www.tibiawiki.com.br/wiki/Doublet_Quest)
+- [Draconia Quest](https://tibiawiki.com.br/wiki/Draconia_Quest)
+- [Dragon Corpse Quest](https://www.tibiawiki.com.br/wiki/Dragon_Corpse_Quest)
+- [Dream Warrior Outfits Quest](https://www.tibiawiki.com.br/wiki/Dream_Warrior_Outfits_Quest)
+- [Dreamer's Challenge Quest](https://tibiawiki.com.br/wiki/Dreamer%27s_Challenge_Quest)
+- [Druid Outfits Quest](https://www.tibiawiki.com.br/wiki/Druid_Outfits_Quest)
+- [Druid Outfits Quest on Rook](https://www.tibiawiki.com.br/wiki/Druid_Outfits_Quest_on_Rook)
+- [Edron Goblin Quest](https://www.tibiawiki.com.br/Edron_Goblin_Quest)
+- [Elemental Spheres](https://www.tibiawiki.com.br/wiki/Elemental_Spheres_Quest)
+- [Elementalist Outfits Quest](https://www.tibiawiki.com.br/wiki/Elementalist_Outfits_Quest)
+- [Elvenbane Quest](https://www.tibiawiki.com.br/index.php?stableid=130305&title=Elvenbane_Quest)
+- [Emperor's Cookies Quest](https://www.tibiawiki.com.br/wiki/Emperor%27s_Cookies_Quest)
+- [Fanfare Quest](https://www.tibiawiki.com.br/wiki/Fanfare_Quest)
+- [Feaster of Souls](https://www.tibiawiki.com.br/index.php?stableid=259064&title=Feaster_of_Souls_Quest)
+- [Festive Outfits Quest](https://www.tibiawiki.com.br/wiki/Festive_Outfits_Quest)
+- [Fire Axe Quest](https://tibiawiki.com.br/wiki/Fire_Axe_Quest)
+- [Fishing Box Quest](https://www.tibiawiki.com.br/wiki/Fishing_Box_Quest)
+- [Forgotten Knowledge](https://www.tibiawiki.com.br/index.php?stableid=177418&title=Forgotten_Knowledge_Quest)
+- [Frost Dragon Quest](https://www.tibiawiki.com.br/index.php?stableid=201677&title=Frost_Dragon_Quest)
+- [Ghoul Room Quest](https://www.tibiawiki.com.br/index.php?stableid=301818&title=Ghoul_Room_Quest)
+- [Glooth Engineer Outfits Quest](https://www.tibiawiki.com.br/wiki/Glooth_Engineer_Outfits_Quest)
+- [Glooth Glider Quest](https://www.tibiawiki.com.br/index.php?stableid=183933&title=Glooth_Glider_Quest)
+- [Goblin Temple Quest](https://www.tibiawiki.com.br/wiki/Goblin_Temple_Quest)
+- [Grave Danger](https://www.tibiawiki.com.br/wiki/Grave_Danger_Quest)
+- [Grimvale](https://www.tibiawiki.com.br/wiki/Grimvale_Quest)
+- [Grimvale Mini World Change](https://www.tibiawiki.com.br/index.php?stableid=303853&title=Grimvale_Quest)
+- [Heart of Destruction](https://www.tibiawiki.com.br/index.php?stableid=228238&title=Heart_of_Destruction_Quest)
+- [Heart of Destruction](https://www.tibiawiki.com.br/index.php?stableid=326988&title=Heart_of_Destruction_Quest)
+- [Heart of Destruction](https://www.tibiawiki.com.br/index.php?stableid=402011&title=Heart_of_Destruction_Quest)
+- [Hero of Rathleton](https://www.tibiawiki.com.br/wiki/Hero_of_Rathleton_Quest)
+- [Hidden Threats Quest](https://tibiawiki.com.br/wiki/Hidden_Threats_Quest)
+- [Hive Born World Change](https://www.tibiawiki.com.br/wiki/Hive_Born_World_Change)
+- [Horse Station World Change](https://tibiawiki.com.br/wiki/Horse_Station_World_Change)
+- [Hunter Outfits Quest](https://www.tibiawiki.com.br/wiki/Hunter_Outfits_Quest)
+- [Insectoid Outfits Quest](https://www.tibiawiki.com.br/wiki/Insectoid_Outfits_Quest)
+- [Into The Bone Pit Quest](https://www.tibiawiki.com.br/index.php?stableid=143051&title=Into_The_Bone_Pit_Quest)
+- [Inukaya Quest](https://www.tibiawiki.com.br/index.php?stableid=188077&title=Inukaya_Quest)
+- [Iron Hammer Quest](https://www.tibiawiki.com.br/wiki/Iron_Hammer_Quest)
+- [Iron Helmet Quest](https://www.tibiawiki.com.br/wiki/Iron_Helmet_Quest)
+- [Isle of the Mists Quest](https://www.tibiawiki.com.br/wiki/Isle_of_the_Mists_Quest)
+- [Jester Outfits Quest](https://www.tibiawiki.com.br/Jester_Outfits_Quest)
+- [Katana Quest](https://tibiawiki.com.br/Katana_Quest)
+- [Kilmaresh (Quest)](https://www.tibiawiki.com.br/index.php?stable=1&title=Kilmaresh_Quest)
+- [Kissing a Pig](https://www.tibiawiki.com.br/index.php?stableid=378640&title=Kissing_a_Pig_Quest)
+- [Knight Outfits Quest](https://www.tibiawiki.com.br/wiki/Knight_Outfits_Quest)
+- [Koshei the Deathless Quest](https://www.tibiawiki.com.br/index.php?stable=1&title=Koshei_The_Deathless_Quest)
+- [Krailos (Quest)](https://tibiawiki.com.br/wiki/Krailos_Quest)
+- [Last Creep Standing](https://tibiawiki.com.br/Last_Creep_Standing)
+- [Life Ring Quest](https://www.tibiawiki.com.br/index.php?stableid=113338&title=Life_Ring_Quest)
+- [Lion's Rock Quest](https://www.tibiawiki.com.br/wiki/Lion%27s_Rock_Quest)
+- [Liquid Black](https://www.tibiawiki.com.br/index.php?stableid=163246&title=Liquid_Black_Quest)
+- [Longsword Quest](https://www.tibiawiki.com.br/wiki/Longsword_Quest)
+- [Machinery of War Quest](https://www.tibiawiki.com.br/wiki/Machinery_of_War_Quest)
+- [Mad Mage Room Quest](https://www.tibiawiki.com.br/index.php?stableid=301815&title=Mad_Mage_Room_Quest)
+- [Mage Outfits Quest](https://www.tibiawiki.com.br/wiki/Mage_Outfits_Quest)
+- [Medusa Shield Quest](https://www.tibiawiki.com.br/wiki/Medusa_Shield_Quest)
+- [Minotaur Hell Quest](https://www.tibiawiki.com.br/wiki/Minotaur_Hell_Quest)
+- [Mintwallin Cyclops Quest](https://www.tibiawiki.com.br/index.php?stableid=301816&title=Mintwallin_Cyclops_Quest)
+- [Naginata Quest](https://tibiawiki.com.br/index.php?stableid=301828&title=Naginata_Quest)
+- [Nightmare Isles Mini World Change](https://www.tibiawiki.com.br/wiki/Nightmare_Isles)
+- [Noble Armor Quest](https://www.tibiawiki.com.br/index.php?stableid=113954&title=Noble_Armor_Quest)
+- [Nobleman Outfits Quest](https://www.tibiawiki.com.br/wiki/Nobleman_Outfits_Quest)
+- [Nomads Land Quest](https://www.tibiawiki.com.br/index.php?stableid=202646&title=Nomads_Land_Quest)
+- [Norseman Outfits Quest](https://www.tibiawiki.com.br/wiki/Norseman_Outfits_Quest)
+- [Opticording Sphere Quest](https://www.tibiawiki.com.br/wiki/The_Supreme_Cube_Quest)
+- [Orc Fortress Quest](https://www.tibiawiki.com.br/wiki/Orc_Fortress_Quest)
+- [Orc Shaman Quest](https://www.tibiawiki.com.br/wiki/Orc_Shaman_Quest)
+- [Orcsoberfest](https://tibiawiki.com.br/wiki/Orcsoberfest)
+- [Oriental Outfits Quest](https://www.tibiawiki.com.br/wiki/Oriental_Outfits_Quest)
+- [Ornamented Shield Quest](https://www.tibiawiki.com.br/wiki/Ornamented_Shield_Quest)
+- [Overhunting World Change](https://www.tibiawiki.com.br/wiki/Overhunting_World_Change)
+- [Panpipe Quest](https://www.tibiawiki.com.br/wiki/Panpipe_Quest)
+- [Parchment Room Quest](https://www.tibiawiki.com.br/index.php?stableid=201612&title=Parchment_Room_Quest)
+- [Pick Quest](https://www.tibiawiki.com.br/wiki/Pick_Quest)
+- [Pirate Outfits Quest](https://www.tibiawiki.com.br/wiki/Pirate_Outfits_Quest)
+- [Plate Armor Quest](https://www.tibiawiki.com.br/wiki/Plate_Armor_Quest)
+- [Poison Daggers Quest](https://www.tibiawiki.com.br/index.php?stableid=201920&title=Poison_Daggers_Quest)
+- [Power Bolts Quest](https://www.tibiawiki.com.br/wiki/Power_Bolts_Quest)
+- [Power Ring Quest](https://www.tibiawiki.com.br/wiki/Power_Ring_Quest)
+- [Present Quest](https://www.tibiawiki.com.br/wiki/Present_Quest)
+- [Primal Ordeal](https://tibiawiki.com.br/wiki/Primal_Ordeal_Quest)
+- [Rapier Quest](https://www.tibiawiki.com.br/wiki/Rapier_Quest)
+- [Rathleton (Quest)](https://www.tibiawiki.com.br/index.php?stableid=138117&title=Rathleton_Quest)
+- [Rest in Hallowed Ground Quest](https://www.tibiawiki.com.br/wiki/Rest_in_Hallowed_Ground_Quest)
+- [Rift Warrior Outfits Quest](https://www.tibiawiki.com.br/wiki/Rift_Warrior_Outfits_Quest)
+- [Rise of Devovorga](https://www.tibiawiki.com.br/wiki/Rise_of_Devovorga)
+- [Roshamuul (Quest)](https://www.tibiawiki.com.br/index.php?stableid=127505&title=Roshamuul)
+- [Rotten Blood](https://www.tibiawiki.com.br/index.php?stableid=396210&title=Rotten_Blood_Quest)
+- [Rottin Wood and the Married Men](https://www.tibiawiki.com.br/wiki/Rottin_Wood_and_the_Married_Men_Quest)
+- [Sea of Light](https://www.tibiawiki.com.br/wiki/Sea_of_Light_Quest)
+- [Secret Service](https://tibiawiki.com.br/wiki/Secret_Service_Quest)
+- [Serpentine Tower Quest](https://www.tibiawiki.com.br/wiki/Serpentine_Tower)
+- [Shadows of Yalahar](https://www.tibiawiki.com.br/index.php?stableid=93794&title=Shadows_of_Yalahar_Quest)
+- [Shaman Outfits Quest](https://www.tibiawiki.com.br/Shaman_Outfits_Quest)
+- [Shaman Treasure Quest](https://www.tibiawiki.com.br/index.php?stableid=182159&title=Shaman_Treasure_Quest)
+- [Short Sword Quest](https://tibiawiki.com.br/wiki/Short_Sword_Quest)
+- [Silver Brooch Quest](https://www.tibiawiki.com.br/wiki/Silver_Brooch_Quest)
+- [Small Health Potion Quest](https://www.tibiawiki.com.br/wiki/Small_Health_Potion_Quest)
+- [Soul War](https://www.tibiawiki.com.br/wiki/Soul_War_Quest)
+- [Soul War](https://tibiawiki.com.br/wiki/Soul_War_Quest)
+- [Soul War](https://tibiawiki.com.br/index.php?stableid=298750&title=Soul_War_Quest)
+- [Spike Sword Quest](https://tibiawiki.com.br/wiki/Spike_Sword_Quest)
+- [Spike Tasks](https://www.tibiawiki.com.br/wiki/Spike_Tasks_Quest)
+- [Steal From Thieves Quest](https://www.tibiawiki.com.br/index.php?stableid=201699&title=Steal_From_Thieves_Quest)
+- [Steel Helmet Quest](https://www.tibiawiki.com.br/wiki/Steel_Helmet_Quest)
+- [Strong Potions Quest](https://www.tibiawiki.com.br/index.php?stableid=173770&title=Strong_Potions_Quest)
+- [Studded Legs Quest](https://www.tibiawiki.com.br/wiki/Studded_Legs_Quest)
+- [Studded Shield Quest](https://tibiawiki.com.br/index.php?title=Studded_Shield_Quest)
+- [Thais Lighthouse Quest](https://www.tibiawiki.com.br/index.php?stableid=114009&title=Thais_Lighthouse_Quest)
+- [The Ancient Tombs](https://www.tibiawiki.com.br/wiki/The_Ancient_Tombs_Quest)
+- [The Annihilator Quest](https://www.tibiawiki.com.br/wiki/The_Annihilator_Quest)
+- [The Ape City](https://www.tibiawiki.com.br/wiki/The%20Ape%20City%20Quest)
+- [The Beginning](https://tibiawiki.com.br/wiki/The_Beginning_Quest)
+- [The Blessed Stake Quest](https://www.tibiawiki.com.br/index.php?stableid=189672&title=The_Blessed_Stake_Quest)
+- [The Cradle Of Monsters](https://tibiawiki.com.br/wiki/The_Cradle_of_Monsters_Quest)
+- [The Demon Oak Quest](https://www.tibiawiki.com.br/index.php?stableid=331132&title=The_Demon_Oak_Quest)
+- [The Desert Dungeon](https://www.tibiawiki.com.br/wiki/Desert_Dungeon_Quest)
+- [The Djinn War - Efreet Faction](https://www.tibiawiki.com.br/index.php?stableid=148805&title=The_Djinn_War_-_Efreet_Faction)
+- [The Djinn War - Marid Faction](https://www.tibiawiki.com.br/index.php?stableid=87363&title=The_Djinn_War_-_Marid_Faction)
+- [The Dream Courts](https://tibiawiki.com.br/wiki/The_Dream_Courts_Quest)
+- [The Explorer Society](https://www.tibiawiki.com.br/wiki/The_Explorer_Society_Quest)
+- [The Exterminator Quest](https://www.tibiawiki.com.br/wiki/The_Exterminator_Quest)
+- [The Fire-Feathered Serpent World Change](https://www.tibiawiki.com.br/wiki/The_Fire-Feathered_Serpent_World_Change)
+- [The First Dragon (Quest)](https://www.tibiawiki.com.br/index.php?stableid=181463&title=The_First_Dragon_Quest)
+- [The Gravedigger of Drefia](https://www.tibiawiki.com.br/wiki/Drefia_Quest)
+- [The Great Dragon Hunt Quest](https://www.tibiawiki.com.br/index.php?stableid=219500&title=The_Great_Dragon_Hunt_Quest)
+- [The Hidden City of Beregar](https://www.tibiawiki.com.br/wiki/Beregar_Quest)
+- [The Ice Islands](https://www.tibiawiki.com.br/wiki/The_Ice_Islands_Quest)
+- [The Inquisition](https://www.tibiawiki.com.br/The_Inquisition_Quest)
+- [The Isle Of Evil](https://www.tibiawiki.com.br/wiki/The_Isle_of_Evil_Quest)
+- [The Lament](https://tibiawiki.com.br/wiki/The_Lament_Quest)
+- [The Lightbearer](https://tibiawiki.com.br/wiki/Lightbearer)
+- [The Lost Brother Quest](https://www.tibiawiki.com.br/wiki/The_Lost_Brother_Quest)
+- [The Mage's Tower World Change](https://tibiawiki.com.br/index.php?title=The_Mage%27s_Tower_World_Change)
+- [The Mummy's Curse World Change](https://tibiawiki.com.br/index.php?title=The_Mummy%27s_Curse_World_Change)
+- [The New Frontier](https://www.tibiawiki.com.br/index.php?stableid=93814&title=The_New_Frontier_Quest)
+- [The Order of the Cobra](https://tibiawiki.com.br/wiki/The_Order_of_the_Cobra_Quest)
+- [The Order of the Falcon](https://www.tibiawiki.com.br/wiki/The_Order_of_the_Falcon_Quest)
+- [The Order of the Lion](https://www.tibiawiki.com.br/index.php?title=The_Order_of_the_Lion_Quest)
+- [The Outlaw Camp](https://www.tibiawiki.com.br/wiki/The_Outlaw_Camp_Quest)
+- [The Paradox Tower](https://www.tibiawiki.com.br/wiki/The_Paradox_Tower_Quest)
+- [The Pits of Inferno](https://www.tibiawiki.com.br/wiki/Pits_of_Inferno_Quest)
+- [The Pits of Inferno](https://tibiawiki.com.br/wiki/Pits_of_Inferno_Quest)
+- [The Postman Missions](https://tibiawiki.com.br/wiki/The_Postman_Missions_Quest)
+- [The Queen of the Banshees](https://tibiawiki.com.br/wiki/The_Queen_of_the_Banshees_Quest)
+- [The Repenters](https://tibiawiki.com.br/wiki/The_Repenters_Quest)
+- [The Rookie Guard](https://www.tibiawiki.com.br/index.php?stableid=203469&title=The_Rookie_Guard_Quest)
+- [The Scatterbrained Sorcerer](https://www.tibiawiki.com.br/wiki/The_Scatterbrained_Sorcerer_Quest)
+- [The Secret Library](https://www.tibiawiki.com.br/wiki/The_Secret_Library_Quest)
+- [The Secret Library](https://www.tibiawiki.com.br/wiki/Secret_Library_Quest)
+- [The Secret Library](https://tibiawiki.com.br/wiki/Secret_Library_Quest)
+- [The Shattered Isles](https://www.tibiawiki.com.br/index.php?stableid=144211&title=The_Shattered_Isles_Quest)
+- [The Spirit Will Get You Quest](https://www.tibiawiki.com.br/wiki/The_Spirit_Will_Get_You_Quest)
+- [The Tainted Souls Quest](https://www.tibiawiki.com.br/wiki/The_Tainted_Souls_Quest)
+- [The Thieves Guild](https://tibiawiki.com.br/wiki/Steal_From_Thieves_Quest)
+- [The Travelling Trader Quest](https://tibiawiki.com.br/wiki/The_Travelling_Trader_Quest)
+- [The Ultimate Booze Quest](https://www.tibiawiki.com.br/index.php?title=The_Ultimate_Booze_Quest)
+- [The White Raven Monastery](https://www.tibiawiki.com.br/index.php?stableid=201707&title=The_White_Raven_Monastery_Quest)
+- [Their Master's Voice World Change](https://tibiawiki.com.br/wiki/Their_Master%27s_Voice_World_Change)
+- [Thornfire World Change](https://www.tibiawiki.com.br/wiki/Thornfire_World_Change)
+- [Threatened Dreams](https://www.tibiawiki.com.br/index.php?stableid=203791&title=Threatened_Dreams_Quest)
+- [To Appease the Mighty Quest](https://www.tibiawiki.com.br/wiki/To_Appease_the_Mighty_Quest)
+- [To Blind the Enemy Quest](https://www.tibiawiki.com.br/wiki/To_Blind_the_Enemy_Quest)
+- [To Outfox a Fox Quest](https://www.tibiawiki.com.br/index.php?stableid=184032&title=To_Outfox_a_Fox_Quest)
+- [Tomes of Knowledge Quest](https://www.tibiawiki.com.br/Tomes_of_Knowledge_Quest)
+- [Too Hot To Handle](https://www.tibiawiki.com.br/wiki/Too_Hot_To_Handle_Quest)
+- [Tower Defence Quest](https://www.tibiawiki.com.br/wiki/Tower_Defence_Quest)
+- [Triangle Tower Quest](https://www.tibiawiki.com.br/wiki/Triangle_Tower_Quest)
+- [Troll Cave Quest](https://www.tibiawiki.com.br/wiki/Troll_Cave_Quest)
+- [Troll Sabotage Quest](https://www.tibiawiki.com.br/index.php?stableid=201715&title=Troll_Sabotage_Quest)
+- [Twenty Miles Beneath The Sea](https://www.tibiawiki.com.br/index.php?stableid=145607&title=Twenty_Miles_Beneath_the_Sea_Quest)
+- [Twisted Waters World Change](https://www.tibiawiki.com.br/wiki/Twisted_Waters_World_Change)
+- [Unnatural Selection](https://tibiawiki.com.br/wiki/Unnatural_Selection_Quest)
+- [Vampire Hunter Quest](https://www.tibiawiki.com.br/wiki/Vampire_Hunter_Quest)
+- [Vampire Shield Quest](https://www.tibiawiki.com.br/index.php?stableid=203917&title=Vampire_Shield_Quest)
+- [Venore Daily Tasks](https://www.tibiawiki.com.br/wiki/Venore_Daily_Tasks)
+- [Voodoo Doll Quest](https://tibiawiki.com.br/wiki/Voodoo_Doll_Quest)
+- [Warmaster Outfits Quest](https://www.tibiawiki.com.br/wiki/Warmaster_Outfits_Quest)
+- [Warrior Outfits Quest](https://www.tibiawiki.com.br/wiki/Warrior_Outfits_Quest)
+- [Waterfall Quest](https://www.tibiawiki.com.br/wiki/Waterfall_Quest)
+- [Wayfarer Outfits Quest](https://www.tibiawiki.com.br/wiki/Wayfarer_Outfits_Quest)
+- [Wedding Ring Quest](https://www.tibiawiki.com.br/index.php?stableid=201720&title=Wedding_Ring_Quest)
+- [What a foolish Quest](https://www.tibiawiki.com.br/index.php?stableid=201734&title=What_a_Foolish_Quest)
+- [Winterlight Solstice](https://www.tibiawiki.com.br/wiki/Winterlight_Solstice)
+- [Within the Tides](https://tibiawiki.com.br/wiki/Within_the_Tides_Quest)
+- [Wizard Outfits Quest](https://www.tibiawiki.com.br/Wizard_Outfits_Quest)
+- [Wrath of the Emperor](https://www.tibiawiki.com.br/index.php?stableid=421154&title=Wrath_of_the_Emperor_Quest)
+- [Yalaharian Outfits Quest](https://www.tibiawiki.com.br/wiki/Yalaharian_Outfits_Quest)

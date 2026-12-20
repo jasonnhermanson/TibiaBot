@@ -1,0 +1,12 @@
+QuestBook24={id="317e7a37730cf0",
+{"a302a6997c6eec","Unverified on Origins","Additional standard Tibia entry. Check the server version and Quest Log before committing supplies."},
+{"3dd6e856c46a6c","Preparation","Quest","Complete the Protect the Village mission from NPC Gustavo, The Guard.","Complete the Lost Wisdom mission from NPC Viola.","Rope"},
+{"d5855f0dd0841d","Prerequisites","Complete the Protect the Village mission from NPC Gustavo, The Guard.","Complete the Lost Wisdom mission from NPC Viola."},
+{"0d52bb5c09c92b","Required Equipment","Rope or the Magic Rope spell (requires level 9)."},
+{"0dd5e78a8710f4","Optional Equipment","21 Gold Coins to mark the path.","Food."},
+{"5f0844a5f41f26","Method","Travel to the northeastern edge of Newhaven and take the stairs 32598,32418,7 to the second floor of the Corrupted Mines.","From there, head southwest and climb through the hole 32580,32445,6. The Rope Spot is somewhat difficult to see, so take care when locating it.","After climbing up, head east until you reach and pass through the Poison Gas wall. The image below shows the route through the cave; the Gold Coins mark the path to the eastern end of the cave.","At the end of the cave, Use the Dead Human to obtain the reward.","After claiming the reward, step into the nearby Magic Forcefield. It will teleport you back to the western end of the cave."},
+{"05dce27516ae7d","Rewards","Legion Helmet"},
+{"e105b13d991521","Encounters","Muglex Clan Footman  -  DANGER","Muglex Clan Assassin  -  DANGER","Corrupted Ghost  -  DANGER","Corrupted Skeleton  -  DANGER","The Corruptor  -  BOSS"},
+{"014135d7d3da6c","NPCs","Gustavo, the Guard  -  CONTACT","Viola  -  CONTACT"},
+{"1d2eb38e9ccb29","Locations","Newhaven (Location)"},
+}

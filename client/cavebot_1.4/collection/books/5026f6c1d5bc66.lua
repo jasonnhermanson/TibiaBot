@@ -1,0 +1,7 @@
+QuestBook24={id="5026f6c1d5bc66",
+{"374f7130df7ce2","Preparation","World change","Area  -  Thais and Venore"},
+{"8840edcacdf119","Route","This world change exists at any one point in either of two main states:","The horses are confined to their stable.","The horses are on the loose.","State (1) occurs if enough players have rented horses at either one of the horse stables, and state (2) occurs otherwise.","While state (1) is active horses do not spawn outside of their stable; thus to tame a Wild Horse renting horses must be prevented.","During state (2), Horses will spawn in the wild around the Thaian Horse Station, located east of Thais. Wild Horses can be spotted each three hours starting from server save. Raids occur in groups of 0-3 horses: they may not spawn at all.","To tame a wild horse, bring plenty of Sugar Oat and use them on the wild horses. Note that regular horses cannot be tamed.","The state will revert back to (1) when enough domestic horses have been lured back into their pen. It can automatically revert back if no horses have been returned, but this would only happen after four or more days."},
+{"b076a73678f1a0","Rewards","Rented Horse","War Horse"},
+{"9a240e21e83eb5","Encounters","Troll  -  DANGER","Wolf  -  DANGER","Snake  -  DANGER","Poison Spider  -  DANGER"},
+{"7f3e8963ed4855","Locations","Thais, Venore"},
+}

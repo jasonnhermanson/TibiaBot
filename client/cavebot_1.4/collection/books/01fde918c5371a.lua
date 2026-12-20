@@ -1,0 +1,9 @@
+QuestBook24={id="01fde918c5371a",
+{"d2fe11ce519a83","Preparation","Mini world change  /  Premium","Area  -  Ghostlands, Darama or Vengoth"},
+{"f90330e4b4f144","Spirit Gate Darama","Adventurers have told of a Spirit Gate in the Daramian mountains. Fight the restless undead!","Hear ye! Hear ye! In Darashia, a gate has opened to the spirit ground, where nightmares, banshees and ghouls abound!"},
+{"539e2483d40869","Spirit Gate Ghostlands","Adventurers have told of a Spirit Gate in the Ghostlands. Fight the restless undead!","Hear ye! Hear ye! In the Ghostlands, a gate has opened to the spirit ground, where nightmares, banshees and ghouls abound!"},
+{"f551de1eb30c2e","Spirit Gate Vengoth","Adventurers have told of a Spirit Gate in Vengoth. Fight the restless undead!","Hear ye! Hear ye! In Vengoth, a gate has opened to the spirit ground, where nightmares, banshees and ghouls abound!"},
+{"4c5c53d4cfeb9a","Method","Every day, one of the portals to the Spirit Grounds will be open. These portals are located near Darashia (33161,32561,5), at the Ghostlands (32176,31788,7) and at Vengoth (32909,31540,7). No objectives for this Mini World Change are known, and neither are any associated achievements. It is simply a place to hunt. The monsters inside the Spirit Grounds vary independently of the portal's location, making it like two Mini World Changes in one."},
+{"a871cf822538e7","Encounters","Bonelord  -  DANGER","Ghoul  -  DANGER","Ghost  -  DANGER","Mummy  -  DANGER","Banshee  -  DANGER","Spectre  -  DANGER","Phantasm  -  DANGER","Nightmare  -  DANGER","Braindeath  -  DANGER","Nightmare Scion  -  DANGER","Nightstalker  -  DANGER","Souleater  -  DANGER"},
+{"454390ee42d557","Locations","Ghostlands, Vengoth, Darama, Spirit Grounds"},
+}

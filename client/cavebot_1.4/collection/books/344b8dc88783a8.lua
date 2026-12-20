@@ -1,0 +1,9 @@
+QuestBook24={id="344b8dc88783a8",
+{"af8d260f8dadcb","Preparation","Mini world change  /  Premium","Area  -  Vengoth"},
+{"63434abe166e82","Messages","In case you have some spare tentacle pieces, you can now use Devovorga's very essence to enter a boss lair!","Hear ye! Hear ye! Use Devovorga's Essence to fight an evil presence! Trade your every tentacle piece, to enter a boss' lair with ease!"},
+{"f08c5d11f6c0b9","Method","When this Mini World Change is active it's possible to enter the Energy Gate in Vengoth 32949,31520,7. In there you can get the chance to fight Devovorga's incarnations in exchange for Tentacle Pieces. Talk to the Dread Guardian and ask him about essence, then yes. Next, say the name of the boss you want to fight and enter the Energy Gate to the south.","Note  -  Note that unlike during the Devovorga event, only one person can enter the teleport at at time, so you can't kill the bosses with a team during this Mini World Change.","For those focusing on Bosstiary points, it's recommended to only kill the three weakest bosses Anmothra, Irahsae and Teneshpar, which will require 75 Tentacle Pieces in total. Chikhaton and Phrodomo require more pieces and are harder to kill, with a risk of wasting the tentacles depending on your level. Furthermore, they can be easily killed several times with teams when the Rise of Devovorga event is active.","Incarnation  /  Tentacle Pieces  /  Achievement","Anmothra  -  2  -  Slayer of Anmothra","Irahsae  -  5  -  Slayer of Irahsae","Teneshpar  -  8  -  Slayer of Teneshpar","Chikhaton  -  12  -  Slayer of Chikhaton","Phrodomo  -  16  -  Slayer of Phrodomo"},
+{"4b4ff94861588c","Rewards","Slayer of Anmothra","Slayer of Chikhaton","Slayer of Irahsae","Slayer of Phrodomo","Slayer of Teneshpar"},
+{"23a5b76d3293ef","Encounters","Haunted Treeling  -  DANGER"},
+{"6a16ee82b2ffee","NPCs","Dread Guardian  -  CONTACT"},
+{"5109c1ef8fff4d","Locations","Vengoth"},
+}

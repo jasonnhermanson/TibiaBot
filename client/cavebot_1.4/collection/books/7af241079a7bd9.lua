@@ -1,0 +1,10 @@
+QuestBook24={id="7af241079a7bd9",
+{"e94c321bc6f2f5","Preparation","Premium","Area  -  Edron, Hero Cave","Pack or check  -  Pick + Rope","Key 6010"},
+{"dfeb85745aef29","Required equipment","Pick","Rope"},
+{"939c8333808e4b","Getting there","First you have to enter the Edron Hero Cave (33164,31638,7).","Then follow the way described on the picture below.","Use a pick to open the hole.","Now go down and head to the west. Here you will find a single gravestone and a teleporter to a big room with one Demon inside, the Parchment Room. The text on the gravestone says:","De.th to those who disturb ..e slumber of .ath..","This reads as:","Death to those who disturb the slumber of Father","Get prepared to face the demon and enter the teleporter."},
+{"cb957bb7c0270e","The Quest Room","After you have killed the Demon, go to the coffin in the middle of the room.","When you push the Yellow Parchment (Buried Forever) 4 Demons will spawn around you.","Now you can decide to kill the demons or to grab the reward and run away. You have to open the coffin to get the reward."},
+{"b132d886e7e872","Rewards","Key 6010","Bone","Stealth Ring","2 x Talon","Skull"},
+{"3685536f627c5c","Encounters","Hunter  -  DANGER","Bonelord  -  DANGER","Dragon  -  DANGER","Demon  -  DANGER","Demon Skeleton  -  DANGER","Wild Warrior  -  DANGER","Monk  -  DANGER","Priestess  -  DANGER","Hero  -  DANGER","Dark Magician  -  DANGER","Dark Apprentice  -  DANGER"},
+{"9b4916c31a46c2","Locations","Edron, Hero Cave"},
+{"99f57bcc342616","Origins rewards / recheck","Title match - Parchment Room (5 AP in earlier records). Verify before claiming."},
+}

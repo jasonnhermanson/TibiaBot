@@ -1,0 +1,10 @@
+QuestBook24={id="d9db3e10500a63",
+{"861000f18ed7aa","Preparation","Addon quest  /  Premium","Area  -  Irmana, Venore","Pack or check  -  300,000 x Gold Coin"},
+{"e44330251b075b","Requirements","Requirement  /  Note","300,000 x Gold Coin  -  150,000 gp per addon (payable in full or in 15 instalments of 10,000 gp)"},
+{"cc342eae45d8ae","Walkthrough","Every Premium account already has the base Nobleman (or Noblewoman) outfit; this quest buys its two addons directly from Irmana in Venore for 150,000 gp each. Male characters receive a top hat and coat; female characters receive a hat and dress."},
+{"6e7784d0b6d21e","1. Place your order","Caution  -  If you choose the 15 x 10,000 gp instalment plan, instalments are never refunded, and you must finish paying all 15 instalments for the first addon before you can order the second.","Visit 32952,32110,5 at the house of fashion in Venore. Ask for addon, name the piece you want (top hat or coat for male; hat or dress for female), and choose your payment method:","Talk to Irmana  -  hi  >  addon  >  yes  >  dress  >  yes  >  yes  >  paying 150000 at once"},
+{"ed25426e10ac02","2. Pay and claim the addon","Irmana automatically ends the conversation after recording your order. Greet her again with the gold ready to pay and unlock the addon:","Talk to Irmana  -  hi  >  addon  >  yes","Repeat both steps for the second addon to unlock the Aristocrat achievement."},
+{"65e445b8861631","Rewards","Reward  /  Note","Nobleman  -  Both addons (top hat and coat for male; hat and dress for female)","Aristocrat  -  Achievement for unlocking both addons","Nobleman","Aristocrat"},
+{"4aa18e73e1ad9c","NPCs","Irmana  -  QUEST_GIVER"},
+{"fdf8b788706c87","Locations","Venore"},
+}

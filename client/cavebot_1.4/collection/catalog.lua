@@ -48,11 +48,19 @@ guide("A Pirate's Death to Me","Routes",{
 })
 
 guide("A Pirate's Tail","Routes",{
-  {"c01","Help Eustacio.","Gather raid tools."},
+  {"c01","Help Eustacio.","Gather raid tools.","Start"},
   {"c02","Earn 1500 points","repelling Pirat raids."},
+  {"c02x1","Pond west of island","square. Offer help."},
+  {"c02x2","Ask Spy Rat at west","teleport about advantage."},
   {"c03","Sail to Rascacoon. Build","trust at isle events."},
+  {"c03x1","Use north coast","grove teleport.","Ship"},
+  {"c03x2","Captain Jack Rat, SW","deck lever fits five."},
+  {"c03x3","Cross Wreckoning","north after Tentugly."},
   {"c04","Fight Tentugly then","Ratmiral Blackwhiskers."},
   {"c05","Optional treasure, Rita,","Sniff, Ra'Clette, Queso."},
+  {"c05x1","Ask Larry about Rita","in Singing Shanty."},
+  {"c05x2","Offer Ra'Clette help.","Search Eustacio drawers"},
+  {"c05x3","for lace-trimmed","handkerchief."},
 })
 
 guide("Adorned UH Rune Quest","Routes",{
@@ -68,8 +76,13 @@ guide("Adventurers Guild","Quest groups",{
 })
 
 guide("Adventures of Galthen","Routes",{
-  {"c01","Ask Kesar the Younger","by day in Bounac."},
+  {"c01","Ask Kesar the Younger","by day in Bounac.","Start"},
+  {"c01x1","Take north sulphur pool","to Forest of Life."},
+  {"c01x2","Prepare kettle with","fingers, bark and teeth."},
+  {"c01x3","Stand south of lever","to challenge Yselda."},
   {"c02","Follow Lost","Queen clues."},
+  {"c02x1","Find crate by Oramond","bollard. Build raft.","Iksupan"},
+  {"c02x2","Cross Iksupan. Stand","west of Ahau lever."},
   {"c03","City of Gold, defeat Ahau.","Save Living Idol."},
   {"c04","Part II, confront","Mitmah Vanguard."},
 })
@@ -177,11 +190,36 @@ guide("Bewitched","Events",{
 guide("Bigfoot's Burden","Routes",{
   {"c01","Level 80. Find Xelvar","N of Kazordoon temple.","Recruit"},
   {"c02","Keep teleport crystals","for entry and exit."},
+  {"c02x1","Gnomerik, recruitment","then test.","Exams"},
+  {"c02x2","Say test between answers.","First eight ACBD DDBD."},
+  {"c02x3","Next eight AACC DAAD.","Ask for result."},
+  {"c02x4","Gnomespector, recruit.","Walk south on green."},
+  {"c02x5","Stand on green tile","by Doctor Gnomedix."},
+  {"c02x6","Wait until Strange","Slime appears."},
+  {"c02x7","Gnomaticus, shooting.","Use west cannon."},
+  {"c02x8","Hit five black dummies in","a row. Spare innocents."},
+  {"c02x9","Gnomewart, endurance.","Run west then north."},
+  {"c02x10","Gnomelvis, musical. Learn","seven personal notes."},
+  {"c02x11","Blue N, red E, green S,","cyan W. Replay melody."},
   {"c03","Pass gnome","recruitment tests."},
+  {"c03x1","Stone, Crystal Keeper","and Lost Spark.","Reputation"},
+  {"c03x2","30 points, Exterminators","and Mushroom Digger."},
+  {"c03x3","120 points, use Alpha.","Bell and Matchmaker."},
+  {"c03x4","480 points, Spore","Gathering and Grindstone."},
+  {"c03x5","Repeat after 20 hours","or trade minor tokens."},
   {"c04","Repeat rank tasks","until 1440 reputation.","Ranks"},
   {"c05","Ask Gnomission in","Gnomebase Alpha."},
+  {"c05x1","East portal. Follow","west side south.","Deathstrike"},
+  {"c05x2","Bend east then push","NE up central tunnel."},
+  {"c05x3","Hold north choke. Portal","opens 3 tiles east."},
   {"c06","Warzone 1, kill","Deathstrike.","Warzones"},
+  {"c06x1","Circle NE then south","in west magma cavern.","Gnomevil"},
+  {"c06x2","Loop SE then north","up central lane."},
+  {"c06x3","Go SE into east hall then","south and east to bars."},
   {"c07","Warzone 2,","kill Gnomevil."},
+  {"c07x1","Turn SE then west to","SW crystal chamber.","Abyssador"},
+  {"c07x2","Cross south passage east.","North through choke."},
+  {"c07x3","Take NE passage. Stand","on mound for Versperoth."},
   {"c08","Warzone 3, kill","Abyssador."},
   {"c09","Check War Hero hand-ins","for repeat entry."},
 })
@@ -288,11 +326,23 @@ guide("Crystal Warlord Outfits Quest","Outfits",{
 
 guide("Cults of Tibia","Routes",{
   {"c01","Meet Gerimor. Report","each cult separately.","Investigate"},
+  {"c01x1","Meet Tigo. Complete tar","and sulphur trials.","Barkless"},
+  {"c01x2","Find ten cult marks.","Cross field for boss."},
   {"c02","Clear Barkless and","Misguided hideouts."},
   {"c03","Investigate museum","patron and Orc Idol."},
+  {"c03x1","Museum, read ransom","note by statues."},
+  {"c03x2","Check fake painting.","Return to Denominator."},
+  {"c03x3","Orc caves, reach","Unarmored Voidborn lever."},
   {"c04","Explore Sandy Cave","and minotaur cult."},
+  {"c04x1","Under Dark Pyramid","check east crossing."},
+  {"c04x2","Sandy cave east lever","leads to Sandking."},
+  {"c04x3","Mintwallin, take","False God portal."},
+  {"c04x4","East portal returns","to Jamesfrancis."},
   {"c05","Check human remnants","of Zathroth."},
+  {"c05x1","Carlin graveyard, descend","to Forbidden Temple."},
+  {"c05x2","Bring team past cultists","to Essence of Malice."},
   {"c06","Return to Gerimor.","Face Source of Corruption.","Final"},
+  {"c06x1","Return through final","gate with up to ten."},
 })
 
 guide("Dangerous Depths","Routes",{
@@ -477,18 +527,42 @@ guide("Fanfare Quest","Routes",{
 })
 
 guide("Feaster of Souls","Endgame",{
-  {"c01","Ask Para Norbert north","of Jakundaf for help."},
+  {"c01","Ask Para Norbert north","of Jakundaf for help.","Start"},
+  {"c01x1","Carlin graveyard, ring","just inside entrance."},
+  {"c01x2","Ghostlands, ring by","sacrificial site."},
+  {"c01x3","Dark Cathedral, ring","by skull altar."},
   {"c02","Ring Death Knell at","three requested sites."},
+  {"c02x1","Descend to floor","three for Brain Head.","Brain"},
+  {"c02x2","Use yarn on Ghostly Water","in NE wall on first."},
+  {"c02x3","Drop west. Go south","then west to loom."},
+  {"c02x4","Weave glittering","yarn into shroud."},
   {"c03","Finish Drain the Brain","and Netherworld route."},
+  {"c03x1","Ring by east Cemetery","Quarter graves.","Netherworld"},
+  {"c03x2","Ring in east","Shadow Tomb room."},
+  {"c03x3","Enter hidden portal.","Find death portals for"},
+  {"c03x4","Unaz the Mean, Irgix","the Flimsy and Vok."},
   {"c04","Complete The Thaian.","Enter Zarganash."},
+  {"c04x1","Find tavern in","north mountain.","Thaian"},
+  {"c04x2","Ring in NE Kilmaresh","Catacombs."},
+  {"c04x3","Ring by Dragon","Skeleton below Ramoa."},
+  {"c04x4","Ring in Lion's","Rock sanctum."},
+  {"c04x5","Use small sapphire","for Barren Drift."},
   {"c05","Beat Dread Maiden, Fear","Feaster and Unwelcome."},
   {"c06","Defeat Pale Worm for","Poltergeist outfit."},
 })
 
 guide("Ferumbras' Ascension Quest","Endgame",{
-  {"c01","Level 150. Use open","route on Origins."},
+  {"c01","Level 150. Use open","route on Origins.","Start"},
   {"c02","Ready team before","activating final lever."},
+  {"c02x1","Crystal phase, hold","summoned demons."},
+  {"c02x2","Kill a Rift Invader","by each blue crystal."},
+  {"c02x3","Keep SW for last.","Stack team in corner."},
+  {"c02x4","Break last crystal at","range. Focus splinters."},
+  {"c02x5","Kill eight one at a","time. Equip dive helmet."},
   {"c03","Check Essence vortex","during timed battle."},
+  {"c03x1","Move essences onto","dead invader vortexes."},
+  {"c03x2","Convince northern Rift","Fragments and heal them."},
+  {"c03x3","Focus Mortal Shell.","Stay off death beam."},
   {"c04","Defeat Ferumbras and","claim room reward."},
 })
 
@@ -516,27 +590,54 @@ guide("Fishing Box Quest","Routes",{
 guide("Forgotten Knowledge","Endgame",{
   {"c01","North of Thais bring","Albinius 5 old tomes.","Halls"},
   {"c02","Greet Ivalisse. Say","temple, father, yes, yes.","Fire"},
+  {"c02x1","Take east ladder. Go west","then north up slope."},
+  {"c02x2","Enter temple. West","through lizard halls."},
+  {"c02x3","SW and down last room.","Follow passage north."},
+  {"c02x4","Drop into cave.","Rope up to throne."},
   {"c03","Greet A Strange Chalice.","Say chalice, daughter,"},
   {"c04","story, disguised,","thirsty, learned."},
+  {"c04x1","Confirm password","zzubaran. Use throne pit."},
+  {"c04x2","Rope SE. Head west then","north into lava room."},
+  {"c04x3","Pass field to draken","floor. Follow SW corridor."},
   {"c05","Damage Soulcatchers","with ongoing spells."},
   {"c06","Kill three Corrupted","Souls on one tile."},
   {"c07","Take red vortex.","Use death on mortal form."},
   {"c08","Repeat 30s windows","until Zyrtarch dies."},
   {"c09","Bring 50 marsh stalker","feathers to Albinius.","Energy"},
+  {"c09x1","East to left lever. Go","S, E then N for right."},
+  {"c09x2","Within 10 min kill five","golden and five diamond"},
+  {"c09x3","servant replicas.","South to Lloyd lever."},
   {"c10","Kill Lloyd then one","exposed prism each cycle."},
   {"c11","Clear prisms A through D.","Verify final kill."},
-  {"c12","Bring 50 pelvis bones.","Clear tentacles.","Death"},
+  {"c12","Bring 50 pelvis","bones to Albinius.","Death"},
+  {"c12x1","In masonry descend","to third floor."},
+  {"c12x2","Climb to closed room.","Use NW web for lantern."},
+  {"c12x3","Return downstairs. NE","bars lead to old desk."},
+  {"c12x4","Read note. Search SE","rubbish for painting."},
+  {"c12x5","Use it on desk. Search","desk again for key."},
+  {"c12x6","Light lantern at NE","wall. Use hidden door."},
+  {"c12x7","Go west through","portal to team lever."},
   {"c13","Burn fiends with area","fire. Focus Tenebris."},
-  {"c14","Bring 50 fish. Block","Frozen Horror away.","Ice"},
+  {"c14","Bring 50 fish. Enter","the ice portal.","Ice"},
+  {"c14x1","Before fight ask Dragon","Mother assistance, egg."},
+  {"c14x2","Return to ice tunnels.","Pass ghost cell east."},
+  {"c14x3","Turn north into cave.","Descend four times."},
   {"c15","Wall off both towers.","Heal north egg with fire."},
   {"c16","Use death on Melting","Horror. Check hatchling."},
   {"c17","Return to Dragon Mother.","Take Mystic Flame."},
   {"c18","Use abandoned","shrine to NE."},
-  {"c19","Bring 50 acorns.","Free three parrots.","Earth"},
+  {"c19","Bring 50 acorns for","the earth portal.","Earth"},
+  {"c19x1","Take cage from Forest","Fury. Use Stony Pond"},
+  {"c19x2","for fresh water. Step","in. Cage three parrots."},
   {"c20","Loot Reinvigorating Seeds.","Plant in soil."},
+  {"c20x1","Water birch with phial.","Enter flame portal."},
   {"c21","Use fire. Death heals","knight. Kill steed first."},
   {"c22","Defeat Enraged Thorn","Knight after shield."},
   {"c23","Give Albinius 50","incantation notes.","Holy"},
+  {"c23x1","Follow SW passage.","Turn east then north."},
+  {"c23x2","Pass shapers east.","South stairs to past."},
+  {"c23x3","Use NW field. North","machine gives crystal."},
+  {"c23x4","West field leads","to boss lever."},
   {"c24","Fire vs Freezing.","Ice vs Blazing Guardian."},
   {"c25","Keep off beams.","Defeat Time Guardian."},
   {"c26","After six wins enter","Halls energy gate.","Final"},
@@ -634,8 +735,13 @@ guide("Griffin Shield Quest","Routes",{
 })
 
 guide("Grimvale","Routes",{
-  {"c01","Collect purple","nightshade blossoms."},
+  {"c01","Collect purple","nightshade blossoms.","Start"},
   {"c02","Hunt werebeasts.","Obtain liquid silver trap."},
+  {"c02x1","Complete all six","mosaics for fog portal.","Last Sanctum"},
+  {"c02x2","Start at flag symbol.","Activate SE, N, SW, N."},
+  {"c02x3","Use NE wall to","reach Niral."},
+  {"c02x4","At night start south","of Tonar's boat.","Oskayaat"},
+  {"c02x5","Touch runes in order,","S, NW, S, NE, SW, NE."},
   {"c03","Check separate Feroxa","and later story lines."},
 })
 
@@ -695,8 +801,12 @@ guide("Horse Station World Change","World changes",{
 })
 
 guide("Hot Cuisine","Events",{
-  {"c01","Ask Jean Pierre about","apprenticeship."},
+  {"c01","Ask Jean Pierre about","apprenticeship.","Start"},
   {"c02","Cook Rotworm Stew then","Hydra Tongue Salad."},
+  {"c02x1","Dish 3 roasted dragon","wings. 4 fried terrorbird."},
+  {"c02x2","5 banana chocolate shake.","6 veggie casserole."},
+  {"c02x3","7 jalapeno peppers.","8 blessed steak."},
+  {"c02x4","9 northern fishburger.","10 carrot cake."},
   {"c03","Follow his dish order.","Report after each."},
   {"c04","Confirm ten dishes","before ending session."},
 })
@@ -781,9 +891,11 @@ guide("Killing in the Name of...","Routes",{
 })
 
 guide("Kilmaresh (Quest)","Routes",{
-  {"c01","In Issavi investigate","Fafnar's Wrath."},
+  {"c01","In Issavi investigate","Fafnar's Wrath.","Start"},
   {"c02","Check Midnight Rituals","and board errands."},
   {"c03","Complete ogre revenge","and Wanted for outfit."},
+  {"c03x1","Ask about injured shark","and oracle errands."},
+  {"c03x2","Check Regalia of Suon and","shortcuts separately."},
 })
 
 guide("Kingsday Mini World Change","World changes",{
@@ -792,10 +904,12 @@ guide("Kingsday Mini World Change","World changes",{
 })
 
 guide("Kissing a Pig","Routes",{
-  {"c01","Visit pigs south of","Thais magic shop."},
+  {"c01","Visit pigs south of","Thais magic shop.","Start"},
   {"c02","Save Caramellia.","Take poem to Elvith."},
   {"c03","Bring ice cream to Lynda.","Play with Zebron."},
   {"c04","Finish favour","for dwarves."},
+  {"c04x1","Seek Toothless Tim and","Banshee Queen kisses."},
+  {"c04x2","Return for","Caramellia reward."},
 })
 
 guide("Knight Outfits Quest","Outfits",{
@@ -812,9 +926,11 @@ guide("Koshei the Deathless Quest","Routes",{
 })
 
 guide("Krailos (Quest)","Routes",{
-  {"c01","Start Hungry New World","and Quenching Thirst."},
+  {"c01","Start Hungry New World","and Quenching Thirst.","Start"},
   {"c02","Check Survival of the","Strongest on Krailos."},
   {"c03","Investigate goblin revolt","and local errands."},
+  {"c03x1","Ask about Chieftain's","Menu and Great Hunger."},
+  {"c03x2","Check Thunder Tusk Clan","after meal errands."},
 })
 
 guide("Last Creep Standing","Events",{
@@ -979,9 +1095,11 @@ guide("Obsidian Knife Quest","Routes",{
 })
 
 guide("Opticording Sphere Quest","Routes",{
-  {"c01","Search south of north","Ab'Dendriel fruit shop."},
+  {"c01","Search south of north","Ab'Dendriel fruit shop.","Start"},
   {"c02","Collect sphere visions.","Visit testimony walls."},
   {"c03","Find wrecked forge.","Follow Opticompass clues."},
+  {"c03x1","Continue Opticompass.","Find Observer Eye."},
+  {"c03x2","Consult Dolis on Supreme","Cube. Check reward room."},
 })
 
 guide("Oramond (Quest)","Routes",{
@@ -1083,9 +1201,15 @@ guide("Power Ring Quest","Routes",{
 })
 
 guide("Primal Ordeal","Endgame",{
-  {"c01","Level 250. Follow island","and fairy trails."},
+  {"c01","Level 250. Follow island","and fairy trails.","Start"},
+  {"c01x1","In hub take center wagon","for Crystal Enigma."},
+  {"c01x2","Right wagon reaches","Sparkling Pools."},
+  {"c01x3","Take east portal for Moss.","Curve W for Firefoot."},
+  {"c01x4","From landing head","NW for GT-M-01."},
   {"c02","Recover lost flame.","Finish fire trials."},
   {"c03","Complete snake and","resonating stone missions."},
+  {"c03x1","Take slope portal to","Magma Bubble lever.","Volcano"},
+  {"c03x2","Primal Menace uses a","separate north passage."},
   {"c04","Defeat Magma Bubble for","Fire-Fighter outfit."},
 })
 
@@ -1101,8 +1225,10 @@ guide("Rascoohan Outfits Quest","Outfits",{
 })
 
 guide("Rathleton (Quest)","Routes",{
-  {"c01","Earn voting points","from Oramond jobs."},
+  {"c01","Earn voting points","from Oramond jobs.","Start"},
   {"c02","Ask Marvin about votes","and current rank."},
+  {"c02x1","Spend 50 votes for","Commoner. Next 100 for"},
+  {"c02x2","Inhabitant. Next","150 for Citizen."},
   {"c03","Cast votes. Check shortcut","and dungeon results."},
 })
 
@@ -1216,9 +1342,13 @@ guide("Serpentine Tower Quest","Reference",{
 })
 
 guide("Shadows of Yalahar","Routes",{
-  {"c01","Ask Telas. Collect","researchers' notes."},
+  {"c01","Ask Telas. Collect","researchers' notes.","Start"},
   {"c02","Bring vital part and","requested ingredients."},
   {"c03","Gather golem parts.","Complete charging trials."},
+  {"c03x1","Get blueprint for Telas.","Recover power core.","Power"},
+  {"c03x2","Find stabilizer. Visit","Magician Quarter library."},
+  {"c03x3","Gather ritual reagents.","Complete shower.","Ritual"},
+  {"c03x4","Finish headless golem","and report to Telas."},
 })
 
 guide("Shaman Outfits Quest","Outfits",{
@@ -1278,10 +1408,15 @@ guide("Soil Guardian Outfits Quest","Outfits",{
 
 guide("Soul War","Endgame",{
   {"c01","Level 250 minimum.","Accept task. Check taints.","Taints"},
+  {"c01x1","Ask Flickering Soul task,","yes to unlock portals."},
+  {"c01x2","Use SE fog portal","for Malice."},
   {"c02","Claustrophobic Inferno,","defeat Malice."},
   {"c03","Mirrored Nightmare,","kill Greed."},
+  {"c03x1","Take fog portal on","east roof to Spite."},
   {"c04","Ebb and Flow,","defeat Spite."},
+  {"c04x1","Cross metal grates","north to Cruelty lever."},
   {"c05","Furious Crater,","kill Cruelty."},
+  {"c05x1","North portal leads","to Hatred lever."},
   {"c06","Rotten Wasteland,","defeat Hatred."},
   {"c07","Verify five wins.","Defeat Megalomania.","Final"},
   {"c08","Claim reward and check","Revenant outfit."},
@@ -1397,10 +1532,16 @@ guide("The Annihilator Quest","Endgame",{
 
 guide("The Ape City","Routes",{
   {"c01","Ask Hairycles in SE","temple. Find Whisper Moss.","Banuta"},
+  {"c01x1","Take cough syrup to","Hairycles before scroll."},
   {"c02","Bring cure. Obtain","lizard parchment."},
+  {"c02x1","Ankrahmun NE gate. Dig","SE for Shadow Tomb."},
+  {"c02x2","Stop on blue flame","level. Go S then E."},
+  {"c02x3","Approach obelisk beside","four red stones."},
   {"c03","Get translation.","Retrieve hydra egg."},
+  {"c03x1","Fibula Dungeon, search","Bonelord area for cap."},
   {"c04","Check Witches' Cap spot.","Destroy casks.","Sabotage"},
   {"c05","Bring evidence of Holy","Ape to Hairycles."},
+  {"c05x1","Carry Snake Destroyer","into catacombs."},
   {"c06","Enter deepest catacombs.","Report final mission."},
 })
 
@@ -1462,8 +1603,17 @@ guide("The Desert Dungeon","Routes",{
 })
 
 guide("The Dream Courts","Endgame",{
-  {"c01","Reach 250. Investigate","six ward stones."},
+  {"c01","Reach 250. Investigate","six ward stones.","Start"},
+  {"c01x1","Ask Vanys for task. Use","talisman at each stone."},
+  {"c01x2","Okolnir and Folda. Bring","diving gear to Calassa."},
+  {"c01x3","Cover Feyrist,","Meriana and Cormaya."},
   {"c02","Tiquanda, Unsafe Release.","Visit haunted house."},
+  {"c02x1","Enter green field","west of cellar rope.","Cathedral"},
+  {"c02x2","Floor two west, rummage","barrel for acid rod."},
+  {"c02x3","Down south to floor","three. Fish SW acid pool."},
+  {"c02x4","Read K'muuh. Return up","for NE water barrel."},
+  {"c02x5","Read O'kteth. Follow","north to statue, N'ogalu."},
+  {"c02x6","Open door. Search NW","straw bed for T'sough."},
   {"c03","Find seven keys in","Dream Labyrinth."},
   {"c04","Enter Dream Scar and","complete nightmare fights."},
   {"c05","Report to Vanys","or Undal."},
@@ -1487,8 +1637,14 @@ guide("The First Dragon (Quest)","Events",{
 })
 
 guide("The Gravedigger of Drefia","Routes",{
-  {"c01","Meet Omrabas in Drefia.","Ask for spare parts."},
+  {"c01","Meet Omrabas in Drefia.","Ask for spare parts.","Start"},
   {"c02","Finish elbows then hand","collection missions."},
+  {"c02x1","Retrieve heart and brain","before intestines.","Anatomy"},
+  {"c02x2","Work through dragon","and marrow jobs.","Second volume"},
+  {"c02x3","Follow blood, ash","and candle errands."},
+  {"c02x4","Complete blood rite","and shadow stage.","Rite"},
+  {"c02x5","Find three objects.","Complete piper stage."},
+  {"c02x6","Finish Friendship Is","Magic before last rite."},
   {"c03","Return each volume's","work to Omrabas."},
 })
 
@@ -1500,9 +1656,11 @@ guide("The Great Dragon Hunt Quest","Routes",{
 })
 
 guide("The Hidden City of Beregar","Routes",{
-  {"c01","Bring pick to Beregar","entrance route."},
+  {"c01","Bring pick to Beregar","entrance route.","Start"},
   {"c02","Finish Going Down","and Justice for All."},
   {"c03","Check cake mission","and mine transport."},
+  {"c03x1","Check Royal Rescue and","Good Guard separately."},
+  {"c03x2","Verify passage to","Pythius the Rotten."},
 })
 
 guide("The Hunt for the Sea Serpent Quest","Routes",{
@@ -1599,11 +1757,39 @@ guide("The Mummy's Curse World Change","World changes",{
 
 guide("The New Frontier","Routes",{
   {"c01","Ask Ongulf north of docks.","Ride right lift.","Farmine"},
+  {"c01x1","Go SE downstairs. Rope","up NE. Go south down."},
+  {"c01x2","Drop east edge. Circle","rocks S then NE for log."},
   {"c02","Explore new land.","Return via Kazordoon."},
-  {"c03","Meet strangers. Secure","mine. Report to Ongulf."},
+  {"c02x1","West beyond two","rivers find Melfar.","Melfar"},
+  {"c02x2","Bait north tree. Go","back, then west and NW."},
+  {"c02x3","Bait NW tree. Return and","round river to south."},
+  {"c02x4","Follow south bank","west. Bait last tree."},
+  {"c03","Ask Ongulf about","Strangers in the Night."},
+  {"c03x1","Use vines north of","ledge. Climb NW ramp.","Lazaran"},
+  {"c03x2","North then NW to Lazaran.","Return to Ongulf."},
+  {"c03x3","Left lift to A07. Kill","Shard of Corruption NE."},
+  {"c03x4","Say farmine, try one","argument per visit.","Backers"},
+  {"c03x5","Thais king, flatter.","Leeland, impress."},
+  {"c03x6","Angus, bluff.","Wyrdin, plea."},
+  {"c03x7","Telas, reason.","Humgolf, flatter."},
+  {"c03x8","Report then cycle","lift to update town."},
   {"c04","Finish supplies","and Days of Doom.","Diplomacy"},
-  {"c05","Act as peace messenger.","Accept arena offer."},
+  {"c04x1","NE orc camp, speak to","Curos. Return to arena."},
+  {"c04x2","Take west stairs and","portal to Mooh'Tah Master."},
+  {"c05","Ask Ongulf for","Messengers of Peace."},
+  {"c05x1","From camp go north to","Dragonblaze Peaks.","Fortress"},
+  {"c05x2","Rope up twice. Follow","mountain path down."},
+  {"c05x3","Shovel west then","north. Descend halls."},
+  {"c05x4","Loot west tome. Go","north into prison."},
+  {"c05x5","Check cell corner for","note. Use north dragon."},
+  {"c05x6","Meet Ztiss. Accept offer.","Exit via NW portal."},
   {"c06","Prepare team for","Mortal Combat.","Arena"},
+  {"c06x1","77 and partner who","has yet to win.","Isle of Strife"},
+  {"c06x2","Enter Muggy Plains.","Go NE along shore."},
+  {"c06x3","Ask Zurak trip. Climb","W, NW, E, W, NW, N."},
+  {"c06x4","Collect west tome.","Register with Chrak east."},
+  {"c06x5","North lever with partner.","Win arena rounds."},
+  {"c06x6","Loot three chests. Check","statue for Warmaster."},
   {"c07","Report victory.","Check Zao travel."},
 })
 
@@ -1642,10 +1828,34 @@ guide("The Paradox Tower","Routes",{
   {"c03","Take both knight pieces","under Edron castle."},
   {"c04","Ask Padreia in Carlin","about Crunor's Caress."},
   {"c05","Ask Lubo north of Thais,","Crunor's cottage."},
-  {"c06","Get key 3899. Climb","south of Kazordoon.","Riddler"},
+  {"c05x1","Ask flower guys,","accident, stable."},
+  {"c05x2","Pack eight skulls for","two trips plus machete."},
+  {"c05x3","Dig south of tower. Go","north and rope out."},
+  {"c05x4","Search dead tree","north of tower."},
+  {"c06","Take 3899. Climb","south of Kazordoon.","Riddler"},
+  {"c06x1","Use four skulls on","stones. Stand in middle.","Climb"},
+  {"c06x2","Cut path north. Avoid","carvings to SE."},
+  {"c06x3","Cut doorway grass.","Wait for it to regrow."},
+  {"c06x4","Step on plate","then run inside."},
+  {"c06x5","Levers west to east,","right right left left"},
+  {"c06x6","then right left.","Summon ghoul upstairs."},
+  {"c06x7","Climb when ghoul","reaches NW tile."},
+  {"c06x8","Use 3899. West to east,","melon banana cherry"},
+  {"c06x9","then red apple grapes","coconut. Pull lever."},
+  {"c06x10","Match both knight colors","to statues. Pull."},
   {"c07","Only answer demonbunny","after all four talks."},
+  {"c07x1","Say test. Goshnar,","demonbunny, tha'kull.","First test"},
+  {"c07x2","Next set, breath,","silence, old."},
+  {"c07x3","Remember color. Use none.","Fail final sum only."},
+  {"c07x4","Leave Hellgate. Mintwallin","barracks key 3620."},
   {"c08","Visit Mintwallin prisoner","for mathemagics."},
+  {"c08x1","Say math to prisoner","upstairs. Repeat color."},
+  {"c08x2","Note personal sum. Use","remaining four skulls."},
   {"c09","Return for second riddles.","Check reward choice."},
+  {"c09x1","Repeat quiz with","personal number at end.","Chests"},
+  {"c09x2","Each plate destroys one","reward. Choose losses."},
+  {"c09x3","K gold, W wand, T","talons, E phoenix egg."},
+  {"c09x4","Cross only two unwanted","plates. Loot survivors."},
 })
 
 guide("The Pits of Inferno","Endgame",{
@@ -1663,11 +1873,29 @@ guide("The Pits of Inferno","Endgame",{
   {"c12","Rope up each lane.","Clear and pull levers."},
   {"c13","Regroup east past fires.","Descend together."},
   {"c14","Use numbered lever map","across four floors.","Levers"},
+  {"c14x1","Down means hole.","Up means rope.","Levers 1 to 5"},
+  {"c14x2","1 pull E. For 2 down","S, down N, pull E."},
+  {"c14x3","3 down NW, up","N, pull SW."},
+  {"c14x4","4 up NE, up SW. Down","N, SE, E. Up SE."},
+  {"c14x5","Down S. Pull S. For 5","up NE then twice here."},
+  {"c14x6","Pull N. Keep","team together."},
   {"c15","Levers 1-5, end","E, E, SW, S, N."},
+  {"c15x1","6 down S, N and","here. Up N.","Levers 6 to 10"},
+  {"c15x2","Down N then up NW,","W and NW. Pull E."},
+  {"c15x3","7 down SE, pull E.","8 down NW then NE."},
+  {"c15x4","Up N. Pull SW. 9 up","N then SW, pull NE."},
+  {"c15x5","10 down N, down","SE, up S. Pull N."},
   {"c16","6-10, end E,","E, SW, NE, N."},
+  {"c16x1","11 down here, up N","then NW. Down SE.","Last levers"},
+  {"c16x2","Pull NE. 12 up SW,","down SW. Pull SE."},
+  {"c16x3","13 up NW, down","W, pull E."},
+  {"c16x4","14 up W, down E.","Pull nearby lever."},
+  {"c16x5","15 up here, down","NE then N. Pull S."},
   {"c17","11-15, NE, SE, E,","beside you, S."},
+  {"c17x1","16 up N then S.","Use NW lever."},
   {"c18","16 NW opens rock","gate for 15 minutes."},
   {"c19","Pass rocks at ladder","before they reset."},
+  {"c19x1","Ignore 15 decoys","beyond ladder."},
   {"c20","Leave a team to","hold the room.","Spa"},
   {"c21","Stand south of rock","with skeleton."},
   {"c22","Partner goes north.","Pull left then right."},
@@ -1676,9 +1904,16 @@ guide("The Pits of Inferno","Endgame",{
   {"c25","Spa team returns to ladder","tile. Rope them up."},
   {"c26","Ignore Demonguard.","Rope north into maze."},
   {"c27","Navigate teleport","maze to NE dead end.","Maze"},
+  {"c27x1","Open stone by lever.","Teleport W then NE."},
+  {"c27x2","Rope N, drop N. Portals","NW, W, N, E, SW."},
+  {"c27x3","Pick at NE dead end.","Keep team by ladder."},
+  {"c27x4","Runner E, N, W. Dispel","fire then pull lever."},
+  {"c27x5","Climb immediately.","Stay on tiles."},
   {"c28","Stock up before one-way","drop north then west."},
   {"c29","Rope up. Take SW hole.","Pass level 80 gate."},
+  {"c29x1","Loot skeleton for","Pirate Backpack."},
   {"c30","Descend ladder. Enter","north portal to hub."},
+  {"c30x1","Pull repeatedly to","admit every teammate."},
   {"c31","Step twice per throne.","Verify each in log.","Thrones"},
   {"c32","Verminor, clear plague","packs going south."},
   {"c33","Infernatil, split","hellhounds from demons."},
@@ -1710,10 +1945,38 @@ guide("The Pits of Inferno","Endgame",{
 guide("The Postman Missions","Routes",{
   {"c01","Join Kevin upstairs","between Thais and Kazo.","Join"},
   {"c02","Ask advancement","every two jobs."},
+  {"c02x1","Sail Thais to Carlin.","Walk to Femor Hills."},
+  {"c02x2","Take Uzon to Edron.","Sail to Venore."},
+  {"c02x3","Walk to Kazordoon.","Steamship to Cormaya."},
+  {"c02x4","Report to Kevin. Bring","crowbar to Folda."},
+  {"c02x5","Use crowbar on","summit mailbox."},
   {"c03","Check postal routes.","Repair mailbox."},
+  {"c03x1","Bring Kevin's bill","below Venore depot."},
+  {"c03x2","Ask A Strange Fellow","about hat four times."},
+  {"c03x3","Hand in 20 bones.","Get Postman rank."},
   {"c04","Deliver bill.","Resolve aggressive dogs.","Deliveries"},
+  {"c04x1","Kevin's lower right","room. Keep gift sealed."},
+  {"c04x2","Via tunnel SW of","Thais reach Fibula."},
+  {"c04x3","Deliver present to","Dermot. Report to Kevin."},
+  {"c04x4","Return to Kevin after","each pattern lead.","Uniforms"},
+  {"c04x5","Venore, Hugo upstairs","SE of depot."},
+  {"c04x6","Kazordoon, Talphion below","rats. Ask patterns."},
+  {"c04x7","See Queen Eloise.","Test smells in Thais."},
+  {"c04x8","Noodles, dirty fur, banana","skin, mouldy cheese."},
+  {"c04x9","Try away from guards.","Report growl to Kevin."},
+  {"c04x10","Give pattern news to","Hugo. Get promotion."},
   {"c05","Take present.","Arrange new uniforms."},
+  {"c05x1","Ask Benjamin in Thais.","Take arrows to Liane."},
+  {"c05x2","Ab'Dendriel, pay for","Olrik dice rolls."},
+  {"c05x3","Find Lokur then Kroox","one floor below."},
+  {"c05x4","Chrystal in Edron.","Bring grapes to Dove."},
+  {"c05x5","East Thais troll cave,","go E down, N then E."},
+  {"c05x6","Up ladder, west door.","Take Waldo's posthorn."},
   {"c06","Collect measurements.","Find missing courier.","Courier"},
+  {"c06x1","Free 500 oz. Kevin's","lower left room for bag."},
+  {"c06x2","Raft to Vega. Use bag","on Santa mailbox west."},
+  {"c06x3","Markwin letter. Ancient","Temple to Mintwallin."},
+  {"c06x4","Deliver to Markwin","in throne room."},
   {"c07","Handle Santa mail then","visit Mintwallin."},
   {"c08","Return to Kevin for","final advancement."},
 })
@@ -1836,9 +2099,24 @@ guide("The Tainted Souls Quest","Routes",{
 
 guide("The Thieves Guild","Routes",{
   {"c01","Below Thais docks","tell Dorian thieves.","Join"},
+  {"c01x1","Collect ten tusks. Give","to Dorian. Buy lockpicks."},
+  {"c01x2","Carlin, climb vines","at Sarina's shop."},
+  {"c01x3","Pick chest. Bring","vase to Dorian."},
   {"c02","Bring ten elephant tusks.","Complete burglary."},
+  {"c02x1","Oswald E of Thais temple,","invitation, 1000 gold."},
+  {"c02x2","Return to Dorian. Ask","Snake Eye documents."},
+  {"c02x3","See Ahmet north of","Ankrahmun depot."},
+  {"c02x4","Recover stolen documents","at oasis if needed."},
   {"c03","Handle invitation","and bridge robbery.","Jobs"},
+  {"c03x1","Smuggler cave NW of","Port Hope. NE ladder."},
+  {"c03x2","Go south then down.","Behind door take goblet."},
+  {"c03x3","Report to Dorian. Get","Liberty Bay jeweler key."},
+  {"c03x4","Search bowl upstairs","in Chantalle's shop."},
   {"c04","Enforce debts.","Finish fishnapping."},
+  {"c04x1","Venore barracks near SW","gate, climb two floors."},
+  {"c04x2","Open drawers. Return","compromising letter."},
+  {"c04x3","Dark Cathedral floor","two. Pull six switches"},
+  {"c04x4","within a minute and","use middle portal."},
   {"c05","Complete blackmail.","Deliver message to finish.","Finish"},
 })
 
@@ -1889,10 +2167,17 @@ guide("Thornfire World Change","World changes",{
 })
 
 guide("Threatened Dreams","Routes",{
-  {"c01","At 30 begin Troubled","Animals for Feyrist."},
+  {"c01","At 30 begin Troubled","Animals for Feyrist.","Start"},
+  {"c01x1","Poacher caves, place","altered book by candles."},
+  {"c01x2","Use south dimensional","portal for Kroazur."},
   {"c02","Check mainland Fairy","Treasure separately."},
+  {"c02x1","Break energy walls with","melee in NW and SW.","Fairies"},
+  {"c02x2","Third fairy behind","walls in large cave."},
+  {"c02x3","Black Market NW chest,","take intricate cage key."},
   {"c03","Finish Dream Come True","and Swan Feather Cloak."},
   {"c04","Check Sweet Dreams","for Candia access."},
+  {"c04x1","Gingerbread Castle, take","lipstick east. Use it."},
+  {"c04x2","Chocolate mines level two","south to Sugar Daddy."},
 })
 
 guide("Throwing Star Quest","Routes",{
@@ -1940,8 +2225,20 @@ guide("To Outfox a Fox Quest","Routes",{
 })
 
 guide("Tomes of Knowledge Quest","Routes",{
-  {"c01","Ask Cael in Farmine,","tome of knowledge."},
+  {"c01","Ask Cael in Farmine,","tome of knowledge.","Start"},
+  {"c01x1","1 underground","fortress NW orc camp.","Early tomes"},
+  {"c01x2","2 during Uneasy","Alliance mission two."},
+  {"c01x3","3 during New Frontier","mission seven."},
+  {"c01x4","4 report broken","crystal to Curos."},
+  {"c01x5","5 north Muggy","Plains lizard camp."},
+  {"c01x6","6 west of Chrak","during arena visit."},
   {"c02","Search Zao for volumes.","Turn in individually."},
+  {"c02x1","7 Unnatural Selection,","mission five.","Later tomes"},
+  {"c02x2","8 report Children","mission four to Zalamon."},
+  {"c02x3","9 upstairs south during","Children mission five."},
+  {"c02x4","10 use secret hole","after eight hand-ins."},
+  {"c02x5","11 Zzaion highest","tower, top floor."},
+  {"c02x6","12 Zao Palace chest","near Ghastly Dragons."},
   {"c03","Check which trades Cael","unlocks after each."},
 })
 
@@ -1995,9 +2292,10 @@ guide("Troll Sabotage Quest","Routes",{
 })
 
 guide("Twenty Miles Beneath The Sea","Routes",{
-  {"c01","Ask Mr Brandon NW of","Rathleton for mission."},
+  {"c01","Ask Mr Brandon NW of","Rathleton for mission.","Start"},
   {"c02","Investigate lost souls","and drowned altars."},
   {"c03","Locate Sunken City and","Fire-Feathered Serpent."},
+  {"c03x1","Check altar progress","before facing serpent."},
 })
 
 guide("Twisted Waters World Change","World changes",{
@@ -2006,8 +2304,9 @@ guide("Twisted Waters World Change","World changes",{
 })
 
 guide("Unnatural Selection","Routes",{
-  {"c01","Ask Lazaran about skull.","Complete world tour."},
+  {"c01","Ask Lazaran about skull.","Complete world tour.","Start"},
   {"c02","Follow dance instructions.","Gather bits and pieces."},
+  {"c02x1","Bits and Pieces, then","light task for tome."},
   {"c03","Finish light and firewater","tasks. Get Tribal Crest."},
 })
 
@@ -2093,9 +2392,10 @@ guide("Winterlight Solstice","Events",{
 })
 
 guide("Within the Tides","Routes",{
-  {"c01","NE Tiquanda, begin Of","Feathers and Flowers."},
+  {"c01","NE Tiquanda, begin Of","Feathers and Flowers.","Start"},
   {"c02","Handle Coastal Concerns","then Mountainous Matters."},
   {"c03","Follow Star-Crossed","Lovers to finish."},
+  {"c03x1","Prepare team to face","Timira the Many-Headed."},
 })
 
 guide("Wizard Outfits Quest","Outfits",{
@@ -2107,17 +2407,61 @@ guide("Wizard Outfits Quest","Outfits",{
 
 guide("Wrath of the Emperor","Endgame",{
   {"c01","Meet Zalamon downstairs","in east Zao Steppe.","First contact"},
+  {"c01x1","Dig on east coast. Enter","maintenance tunnel.","Lights"},
+  {"c01x2","Pass guards with slits","shut. Avoid lamp glow."},
+  {"c01x3","A goes downstairs west","to pull both switches."},
+  {"c01x4","B crosses dark tiles","west and pulls third."},
+  {"c01x5","A crosses open west","wall. Pull fourth."},
+  {"c01x6","Regroup upstairs. Exit","west toward lookout."},
+  {"c01x7","Road west. Enter south","cave. East to Chartan."},
   {"c02","Ask Chartan to reactivate","south teleport."},
+  {"c02x1","Take sacred wood","from east chest.","Temple"},
+  {"c02x2","Gather earth south. Use","clay on sacred bowl."},
+  {"c02x3","Purify muddy water","north. Take coal west."},
+  {"c02x4","Use lever by Jade Basin.","Report to Zalamon."},
   {"c03","Get plant poison from","Zalamon for Keeper."},
+  {"c03x1","Circle rebel mountain","west then north."},
+  {"c03x2","Head east. Dig stone pile.","Take north stairs twice."},
+  {"c03x3","Maze N, W, S, W then","SE. Find next stairs."},
+  {"c03x4","Poison Giant Dreadcoils.","Face Keeper to north."},
   {"c04","Bring 15000 gp to","Deeper Banuta entrance.","Sacrament"},
+  {"c04x1","Each piece costs 5000.","Floor -5 go NW then W."},
+  {"c04x2","Buy shaft. Backtrack","east to south stairs."},
+  {"c04x3","-6 buy emerald. SW","then east to descend."},
+  {"c04x4","-7 N, E, S to cusp. SW","past Ghastly Dragon."},
+  {"c04x5","-8 N, NE, E then S.","Assemble Snake Sceptre."},
   {"c05","Finish Zzuppliezz daily","before New in Town."},
+  {"c05x1","Follow road south from","rebels. Enter Razachai."},
+  {"c05x2","Find Zlak inside","green ministry."},
   {"c06","Ask Zlak for Office Job.","Check shared XP.","Ministry"},
+  {"c06x1","Slay four Magistratus","upstairs. Report to Zlak."},
   {"c07","Slay six nobles atop","houses by ministry."},
   {"c08","Ask Zlak mission twice","for Uninvited Guests."},
+  {"c08x1","Use basement tunnel","north. Go E then SE.","Palace"},
+  {"c08x2","Drop north then take","three holes west."},
+  {"c08x3","Go north and NE to","lift. Descend palace."},
+  {"c08x4","Below ground circle","west on -1 then -2."},
+  {"c08x5","On -3 follow south","wall east then north."},
+  {"c08x6","-4 start south then east.","Return west to stairs."},
+  {"c08x7","-5 go E then SE. Report","to Zizzle in safe zone."},
   {"c09","Get potion and","paper from Zizzle.","Dragon"},
+  {"c09x1","Take SE portal. North to","dragon. Drink potion."},
+  {"c09x2","Use word on paper. Follow","dream chat prompts."},
+  {"c09x3","Collect attachment, stand,","model and emeralds."},
+  {"c09x4","Use attachment for","mirror. Use model."},
+  {"c09x5","Find rubies and sapphire.","Use stand and gems."},
+  {"c09x6","Finish with mirror.","Report to Zizzle."},
   {"c10","Complete Sleeping Dragon.","Hotkey replica sceptre."},
+  {"c10x1","Through dragon gate","take central portal.","Sanctum"},
+  {"c10x2","One activates each","crystal using replica."},
+  {"c10x3","Everyone use replica on","dust before it fades."},
+  {"c10x4","NW Fury then","NE Wrath."},
+  {"c10x5","SE Scorn then","SW Spite."},
   {"c11","Finish Message of Freedom.","Prepare for boss."},
   {"c12","Tell Awareness of the","Emperor mission, yes.","Payback"},
+  {"c12x1","Group on central black","floor. Fight four forms."},
+  {"c12x2","Essence then Snake Thing.","Lizard Abomination"},
+  {"c12x3","then Mutated Zalamon.","Check last hit credit."},
   {"c13","Clear lever encounter.","Report to Awareness."},
   {"c14","Visit Izsh upstairs.","Use Wayfarer wardrobe."},
 })

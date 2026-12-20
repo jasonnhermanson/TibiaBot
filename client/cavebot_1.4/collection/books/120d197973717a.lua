@@ -1,0 +1,4 @@
+QuestBook24={id="120d197973717a",
+{"e1e196c3095adc","Preparation","Quest","Area  -  Rookgaard"},
+{"f13e8202069660","Historical tutorial skip","This route applies only if your starting island still offers Santiago's tutorial. Check for the ramp and Santiago before using this shortcut. If you have already begun the tutorial, follow Tutorial instead.","Greet Santiago at the ramp. Choose skip tutorial only if you want to leave the lessons behind. Read his confirmation before agreeing.","After the transfer, check your temple position and level. This route leaves you at level 1. Check your equipment before leaving the temple and use the Rookgaard guides from there."},
+}

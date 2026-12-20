@@ -1,0 +1,11 @@
+QuestBook24={id="84ba7a93bd9765",
+{"b3e6db2bca593b","Preparation","Outfit quest  /  Level 80  /  Premium","Area  -  The Spike","Pack or check  -  Spike Tasks"},
+{"8e2ba9420297dd","Requirements","100 fame points within The Spike construct. You can check your current amount of fame points by asking Gnommander about reward and then checking your questlog.","6,000 gp","Level 50+ for the First Addon (Headware)","Level 80+ for the Second Addon (Grappling Hook)"},
+{"6f00276ebab43d","Base Outfit","Go to Gnommander, say worthy and ask for the basic outfit to buy it for 1,000 gp.","Talk to Gnommander  -  hi  >  worthy  >  basic  >  yes"},
+{"13d5461de46eb0","Addon 1 (Headware)","Go to Gnommander, say worthy and ask for the first addon to buy it for 2,000 gp.","Talk to Gnommander  -  worthy  >  first  >  yes"},
+{"5222fd57bd5307","Addon 2 (Grappling Hook)","Go to Gnommander, say worthy and ask for the second addon to buy it for 3,000 gp.","Talk to Gnommander  -  worthy  >  second  >  yes  >  bye"},
+{"d974814b9be5b7","Achievement","Besides the Cave Explorer Outfits you will also achieve the Cave Completionist achievement after completing this quest."},
+{"6794a3de70e5e0","Rewards","Cave Explorer","Cave Completionist"},
+{"b2131a15e7674d","NPCs","Gnommander  -  CONTACT"},
+{"b764d1ffe7181f","Locations","The Spike"},
+}

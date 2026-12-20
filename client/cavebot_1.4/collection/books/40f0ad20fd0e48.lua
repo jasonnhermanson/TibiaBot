@@ -1,0 +1,11 @@
+QuestBook24={id="40f0ad20fd0e48",
+{"c4f561898dbc25","Preparation","Outfit quest  /  Premium","Area  -  Venore","Pack or check  -  Dubious Piece of Cloth, Ludicrous Piece of Cloth, Luminous Piece of Cloth, Obvious Piece of Cloth, Ominous Piece of Cloth, Voluminous Piece of Cloth, Plague Bell, Plague Mask"},
+{"f58c16a500d26a","Requirements","Requirement  /  Note","Dubious Piece of Cloth  -  Base outfit","Ludicrous Piece of Cloth  -  Base outfit","Luminous Piece of Cloth  -  Base outfit","Obvious Piece of Cloth  -  Base outfit","Ominous Piece of Cloth  -  Base outfit","Voluminous Piece of Cloth  -  Base outfit","Plague Bell  -  First addon","Plague Mask  -  Second addon"},
+{"f2236b2dce6bce","Walkthrough","Tip  -  You do not need to farm any of these items yourself. Buying the cloths, bell, or mask from the Market or other players and using them unlocks the outfit and addons immediately."},
+{"61a312ea33eee9","Base outfit","Collect all six pieces of cloth from Feverish Citizens, which roam the streets of Venore during the swamp fever outbreaks. Level 25 is enough to hunt them comfortably.","Place all six pieces of cloth directly in your inventory (not in your depot) and use any one of them. All six are consumed and you receive the base Afflicted outfit (\"You have restored an outfit.\")."},
+{"d6b08b0a8b0f4e","First and second addons","Farm Medicine Pouches from Swamp Trolls and trade them with Ottokar 32884,32113,6 for Belongings of a Deceased. Open each bag for a chance to loot a Plague Bell or a Plague Mask.","Use the Plague Bell to unlock the first addon (\"You gained a plague bell for your outfit.\").","Use the Plague Mask to unlock the second addon (\"You gained a plague mask for your outfit.\"). Unlocking both addons grants the Beak Doctor achievement."},
+{"5bab4ef96b3347","Rewards","Reward  /  Note","Afflicted  -  Base outfit, first addon (bell), and second addon (mask)","Beak Doctor  -  Achievement after unlocking both addons","Afflicted","Beak Doctor"},
+{"5ab0048388dd9f","Encounters","Slime  -  DANGER","Rotworm  -  DANGER","Snake  -  DANGER","Swamp Troll  -  DANGER","Larva  -  DANGER","Bat  -  DANGER","Centipede  -  DANGER","Feverish Citizen  -  DANGER"},
+{"ffb9810878868e","NPCs","Ottokar  -  CONTACT"},
+{"e8ce4afac9f95a","Locations","Venore"},
+}

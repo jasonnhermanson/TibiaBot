@@ -1,0 +1,8 @@
+QuestBook24={id="c26982b1425da2",
+{"44c84ba1787cc3","Preparation","Quest","Area  -  Dawnport"},
+{"1659ba6cc1fcde","Route","Only players who check the box \"Do you want to play the tutorial?\" when creating a new character will play this tutorial. There is little to no connection to the server during the tutorial, therefore actions are quite limited  -  you won't see other players or any chat messages.","Once the client has finished loading, you will appear inside a cave surrounded by crystals and lava. Click on the highlighted square to move there, then grab the Dagger from the ground and place it in your inventory.","Click the Wounded Cave Draptor that has appeared in order to attack it, then loot it once it is dead.","Talk to Menesto, he will take his Dagger back and give you a piece of Meat. Eat it, and then click the highlighted keyword in the NPC channel.","Once you have received a Rope, use the ladder to the west, go up the hole using your rope and walk into the Crystal Teleporter.","The client loading screen will appear again and your character is teleported to a little cave just below the Adventurer's Outpost on Dawnport, 32069,31901,6. You are now fully connected to the server and may interact with other players."},
+{"468a1f409e5a85","Rewards","Backpack","Rope","Torch","3 x Gold Coin"},
+{"dcc31804c236d2","Encounters","Wounded Cave Draptor  -  DANGER"},
+{"c710cb7d0adaa2","NPCs","Menesto  -  CONTACT"},
+{"3ce0779d3e8210","Locations","Dawnport"},
+}

@@ -1,0 +1,12 @@
+QuestBook24={id="3f7459b6b76263",
+{"c54b632630afac","Preparation","Quest","Area  -  Jakundaf Desert","Pack or check  -  Rope + Shovel","Key 4055"},
+{"289a6a07a060a5","Requirements","Requirement  /  Note","Rope, Shovel  -  Elvenhair Rope, Magic Rope, or Light Shovel also work"},
+{"cc59a8086ce6c6","Walkthrough","This is a Free account quest with no level door; level 35+ is recommended for the Fire Devil and possible lured creatures inside Desert Dungeon.","Important  -  One-way entrance: You cannot exit Desert Dungeon the way you enter. The only safe way out is the exit teleport of The Desert Dungeon. Make sure you know that route before dropping in."},
+{"b2b5fd62e42bcc","1. Get Key 4055 outside the dungeon","Go to the 32648,32094,7 in the Jakundaf Desert, but do not enter yet.","Walk a few steps south to the 32652,32108,7 and use it to obtain Key 4055."},
+{"bcc70e919ea0dd","2. Navigate to the locked treasure room","Return to the entrance, open it with your Shovel, and climb down five ladders to the bottom floor (Spiders).","Follow the corridor west and south past a possible Bonelord, then climb up one floor.","Head north-west past more Spiders and the dungeon library, then use your Rope to climb up the hole. Use your Rope once more on the adjacent spot to climb another floor, follow the path south, and go up one more level.","Warning  -  A Fire Devil waits right behind the locked door and deals heavy Fire bursts. Heal up before unlocking it.","Follow the corridor south-east to the locked door, unlock it with Key 4055, defeat the Fire Devil, and open the quest box to loot the Bag containing your rewards."},
+{"cac8f632ab6855","3. Leave via the Desert Dungeon exit","Backtrack to the main entrance area and follow the exit route of The Desert Dungeon to the teleport leading out to Adrenius's temple."},
+{"b2a9e077dd7269","Rewards","Reward  /  Note","Panpipes  -  Inside the reward bag","2 x Small Amethyst  -  Inside the reward bag","Power Ring  -  Inside the reward bag","Key 4055  -  Kept from the hollow stone","Panpipes","2 x Small Amethyst","Power Ring"},
+{"c3383c45604693","Encounters","Bonelord  -  DANGER","Spider  -  DANGER","Fire Devil  -  DANGER"},
+{"890c23c5f8c4fa","Locations","Jakundaf Desert"},
+{"0c1ad0e2e37d45","Origins rewards / recheck","Title match - Panpipe (4 AP in earlier records). Verify before claiming."},
+}

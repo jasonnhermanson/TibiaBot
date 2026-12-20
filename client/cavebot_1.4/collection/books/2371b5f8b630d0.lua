@@ -1,0 +1,9 @@
+QuestBook24={id="2371b5f8b630d0",
+{"9873356ace4beb","Preparation","Premium","Area  -  Tiquanda, Asura Palace"},
+{"e9522072bfd7de","Method","Go and find Tarun in the Tiquanda jungle. He is located near the Kha'zeel Pass, 32974,32715,7. Ask for a mission and he will tell you that he wants you to find his brother, who gave in to temptation when a beautiful woman tried to lure him into a luxurious palace. Accept the mission and walk north to reach the Asura Palace. Be careful when entering, though, as many Dawnfire Asuri, Midnight Asuri, Frost Flower Asuri and Hellspawns reside here.","Fight your way up to the fourth floor and walk on Some Cracks in the northeastern part of the room. You will fall down into a room containing two Massive Fire Elementals. Kill them or ignore them and walk south of the Skeleton (Object). The message You stumble over some old bones. Something is carved into the stone wall here: 'Tarun, my brother, you were right. She's evil.* will appear and your quest log will be updated. Go back to Tarun and say *mission' again. He will be sad to hear his brother has died but will recompense you for your efforts with a Red Gem and 3000 experience points. If you have previously completed the Asura Palace Quest you will also receive the achievement Lost Palace Raider."},
+{"a0e004fe1bad8d","Dialogue / Transcripts","Asking for the mission","Talk to Tarun  -  hi  >  mission  >  yes","When returning with the bad news","Talk to Tarun  -  hi  >  mission"},
+{"a14e64a96222cd","Rewards","Red Gem","Lost Palace Raider","EXPERIENCE  -  3,000"},
+{"acf20eb406d4f0","Encounters","Hellspawn  -  DANGER","Dawnfire Asura  -  DANGER","Midnight Asura  -  DANGER","Frost Flower Asura  -  DANGER","Greater Fire Elemental  -  DANGER"},
+{"9b1d68c5af7427","NPCs","Tarun  -  CONTACT"},
+{"aa9b16b9eac9d7","Locations","Tiquanda, Asura Palace"},
+}

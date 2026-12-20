@@ -1,0 +1,10 @@
+QuestBook24={id="629273d6c92070",
+{"75fe9411a7b1ed","Preparation","Exchange","Area  -  Rookgaard"},
+{"81d6c7de2960dc","Method","Head to the dock east of Rookgaard town (32172,32197,7). Be careful of Bugs, Spiders, and especially Poison Spiders near the dock.","\"Use\" the chest on the dock to receive a black book.","Take the book back to the Rookgaard Academy, and talk to Amber (32103,32183,8) in the Resting Room under the Academy.","Tell her you found her notebook, and she will trade you for a Short Sword. The book is only the book you get in the chest not one she gives you.","Say: Hi, Book, Yes.","Note  -  If you find black books that other people have thrown on the ground, you can trade them to Amber for more Short Swords. This is especially handy because Obi gives you some extra cash for it."},
+{"8e5be7b1881a7e","Dialogue / Amber","Talk to NPC  -  hi  >  book  >  yes  >  bye"},
+{"32c85816cc0d09","Rewards","Book, Short Sword"},
+{"4e24d5700934c5","Encounters","Wolf  -  DANGER","Spider  -  DANGER","Poison Spider  -  DANGER","Bug  -  DANGER"},
+{"1a6ea3bb841ccf","NPCs","Amber (NPC)  -  CONTACT","Obi  -  CONTACT"},
+{"922d19ec291a79","Locations","Rookgaard"},
+{"d03f4326085c24","Origins rewards / recheck","Title match - Short Sword (2 AP in earlier records). Verify before claiming."},
+}

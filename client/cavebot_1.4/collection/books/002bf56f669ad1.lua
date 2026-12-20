@@ -1,0 +1,7 @@
+QuestBook24={id="002bf56f669ad1",
+{"a302a6997c6eec","Unverified on Origins","Additional standard Tibia entry. Check the server version and Quest Log before committing supplies."},
+{"cf7ec0f1bc9872","Preparation","Exchange"},
+{"c863e1a9a371eb","Route","Ab'Dendriel","NPC: A Sweaty Cyclops:","Dragon Shield for Piece of Draconian Steel","Crown Armor for Piece of Royal Steel","Devil Helmet for Piece of Hell Steel","Giant Sword for Huge Chunk of Crude Iron","Ankrahmun","NPC: Haroun or Yaman","3 Fire Swords for Magic Sulphur","4 Warrior Helmets for Warrior Sweat","2 Royal Helmets for Fighting Spirit","Boots of Haste for Enchanted Chicken Wing","Thais","NPC: Chester Kahs","Life Crystal for Life Ring","Venore","NPC: Irmana","Mystic Turban for Blue Piece of Cloth","Red Robe for Red Piece of Cloth","150 Green Tunics for Green Piece of Cloth","NPC: Ottokar","Medicine Pouch for Belongings of a Deceased","Meriana","NPC: Marina","10 Spider Silk for Spider Silk Yarn"},
+{"c685bcb0dc5dc5","Encounters","Rotworm  -  DANGER","Scorpion  -  DANGER","Cobra  -  DANGER","Hyaena  -  DANGER","Centipede  -  DANGER","Tiger  -  DANGER","Nomad  -  DANGER"},
+{"12ed82a21a8ea1","NPCs","A Sweaty Cyclops  -  CONTACT","Chester Kahs  -  CONTACT","Haroun  -  CONTACT","Irmana  -  CONTACT","Marina  -  CONTACT","Ottokar  -  CONTACT","Yaman  -  CONTACT"},
+}

@@ -1,0 +1,11 @@
+QuestBook24={id="05a169f4169bee",
+{"75fe9411a7b1ed","Preparation","Exchange","Area  -  Rookgaard"},
+{"ea634164cd536b","Required equipment","None, a shield is recommended. / Note: To take the one on the premium side, 3 boxes are needed."},
+{"dd57b8832b1749","Method","Head to the Bananapalm located in 32172,32169,7 Rookgaard, or north-west premium Rookgaard.","Alternatively, go to the premium side and up the wolf hill, 31988,32199,7. Take the 3 boxes to the flat part and jump up to the Bananapalm there.","\"Use\" the Bananapalm to get the Banana.","Head to Willie in the town (32067,32205,7) and trade the 'Banana' for a Studded Shield."},
+{"2625742d0afc5f","Dialogue / Transcripts","Talk to Willie  -  hi  >  Banana  >  yes"},
+{"49674f399f1c45","Rewards","Banana","Studded Shield"},
+{"3cc3d885cf489d","Encounters","Wolf  -  DANGER","Snake  -  DANGER","Spider  -  DANGER","Poison Spider  -  DANGER"},
+{"b109ef39fbe4f3","NPCs","Willie  -  CONTACT"},
+{"46b58efefeb3a8","Locations","Rookgaard"},
+{"6a70842e4c2a17","Origins rewards / recheck","Title match - Studded Shield: free-area banana (2 AP in earlier records). Verify before claiming.","Title match - Studded Shield: premium-area banana (4 AP in earlier records). Verify before claiming."},
+}

@@ -1,0 +1,8 @@
+QuestBook24={id="c8efaf7669b203",
+{"82e7283a644432","Preparation","Quest","Area  -  Rookgaard","Pack or check  -  Rope, Key 4601 or pick","Key 4601"},
+{"316eaf7e33cf41","Required Equipment","Rope","Key 4601 to bear room, or a Pick to get it (for methods on how to obtain a Pick on Rookgaard, see the Pick Quest article)."},
+{"92e647df09226a","Method","Go to the abandoned building a little north of Rookgaard and down the hole.","Go east and down (Trolls here).","Go down again like it is shown on this map. There are a few Orcs here.","Go down again. There are 2-4 Orcs here. It's fairly easy to out run them.","Final level - There are 1-2 Minotaurs and Orcs in this room.","To retrieve the key, use a pick on the mud floor square directly south of the big table. A hole will appear for you to go down. Downstairs is a chest with Key 4601; take it and go back up the ladder.","North of the big table is a switch which controls the stone which can block the door to the bear room further north. If the stone is blocking the door, remove it by using the switch. Go through the door and kill the Bear, afterwards open all three boxes to get your reward. / Note: If someone has blocked the way back you can use the sewer grate to go down to a room with 4 Spiders, and then up the ladder to the south in order to get back into the central room with the Minotaurs and Orcs.","Note  -  Next to the stone switch is the chest for the Present Box Quest."},
+{"1637a1107e9738","Rewards","Chain Armor","Brass Helmet","12 x Arrow","GOLD  -  40"},
+{"4a31e56b05ea58","Encounters","Orc  -  DANGER","Troll  -  DANGER","Bear  -  DANGER","Rat  -  DANGER","Minotaur  -  DANGER","Snake  -  DANGER","Spider  -  DANGER","Young Troll  -  DANGER"},
+{"bed8b5cb0ba7c8","Locations","Rookgaard"},
+}

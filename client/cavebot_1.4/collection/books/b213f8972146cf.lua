@@ -1,0 +1,11 @@
+QuestBook24={id="b213f8972146cf",
+{"d87c2fe532b74b","Preparation","Outfit quest  /  Premium","Area  -  Roshamuul","Pack or check  -  Dream Warden Mask, Unrealized Dream"},
+{"2fe10300e3591c","Requirements","Access to Eruaran (server must have killed Gaz'haragoth on the central mountain)","Dream Warden Mask (for addon 1 - mask)","Addon 1 - to obtain addon 2 - claw","Unrealized Dreams or Dream Warden Claw (for addon 2 - claw)"},
+{"c942f4e0af36bf","Base Outfit","The following missions of the Roshamuul Quest need to be completed in order to gain the base outfit:","A Cup of Tea (Morax)","Ancient Dreams (Morax)","Waters of Life (Morax)","Mend What's Broken (Dream Butterfly)","After completing those missions go to Eruaran to receive the outfit."},
+{"85a0dcf4ea77dd","Addon 1 (Mask)","Obtain a Dream Warden Mask, dropped by the Roshamuul Prison bosses Gaz'haragoth, Horadron, Prince Drazzak, Terofar, and Zavarash.","Bring the Dream Warden Mask to Eruaran to receive the addon."},
+{"c0279b97b3ce17","Addon 2 (Claw)","Obtain a Dream Warden Claw from Unrealized Dreams or from Gaz'haragoth and bring it to Eruaran to receive the addon."},
+{"aebf2e3d9a3860","Reward","Besides the Dream Warden Outfits you will also achieve the Dream Warden achievement after completing this quest."},
+{"6e4b1c271ce6ea","Rewards","Dream Warden (Outfit)","Dream Warden"},
+{"fc48793b8c7ffe","NPCs","Dream Butterfly  -  CONTACT","Morax  -  CONTACT","Eruaran  -  CONTACT"},
+{"5a30df1aa71e76","Locations","Roshamuul"},
+}
