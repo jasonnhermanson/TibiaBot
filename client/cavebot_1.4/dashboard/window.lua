@@ -59,15 +59,23 @@ end
 local function resize()
   local w,h=dimensions()
   local large=cfg.large
-  local width=math.min(w-16,large and 906 or 730)
-  local height=math.min(h-16,large and 592 or 504)
+  local width=math.min(w-16,large and 906 or 700)
+  local height=math.min(h-16,750)
   if width<540 or height<430 then stage="screen small" assert(false,stage) end
   window:setWidth(width)
   window:setHeight(height)
   assert(window:getWidth()>=540 and window:getHeight()>=430,"Window too small")
-  rows=math.min(8,math.floor((height-160)/38))
-  for _,n in ipairs(nav) do n:setHeight(math.min(34,math.floor((height-160)/#titles)-4)) end
-  for _,c in ipairs(cells) do c:setHeight(math.min(44,math.floor((height-160)/rows)-4)) end
+  local full=height>=600
+  window.menuTitle:setWidth(math.min(205,math.max(126,math.floor(width*0.27))))
+  window.healthFrame:setHeight(full and 113 or 0)
+  for _,key in ipairs({"healthFrame","healthTitle","hpCaption","hpTrack","hpFill","hpValue","mpCaption","mpTrack","mpFill","mpValue",
+    "sessionFrame","sessionTitle","sessionTime","sessionXp","sessionGold"}) do
+    if full then window[key]:show() else window[key]:hide() end
+  end
+  local space=height-198-(full and 113 or 0)
+  rows=math.min(8,math.floor(space/29))
+  for _,n in ipairs(nav) do n:setHeight(math.floor((height-164-(full and 116 or 0))/#titles)-2) end
+  for _,c in ipairs(cells) do c:setHeight(math.min(42,math.floor(space/rows)-3)) end
   if window.setPosition then
     local x=math.max(0,math.min(tonumber(cfg.x) or math.floor((w-width)/2),w-width))
     local y=math.max(0,math.min(tonumber(cfg.y) or math.floor((h-height)/2),h-height))
@@ -291,6 +299,7 @@ local function gameControls()
   hints[11]=linked.." of "..count.." linked | Left to right by row. Select Game Interface to refresh."
   message=hints[11]
 end
+local journalVersion,journalTitle,journalHint
 local function build()
   items={}
   local sections,selected=DashboardSections191()
@@ -383,7 +392,14 @@ local function build()
     section("Recorder")
   elseif tab==6 then
     for _,k in ipairs({"Inventory","Supplies","Backpacks","Stash","NPC trade"}) do section(k) end
-  elseif tab==7 then section("Collections")
+  elseif tab==7 then
+    local c=Collections18
+    if c and c.dashboard then
+      journalVersion=c.version()
+      local home
+      journalTitle,home,journalHint=c.dashboard(add)
+      if home then section("Collections") end
+    else section("Collections") end
   elseif tab==8 then section("Analytics")
   elseif tab==11 then gameControls()
   elseif tab==10 then
@@ -395,20 +411,42 @@ local function build()
     add("Sidebar controls",function()DashboardCompact191(false) hide()end)
   end
 end
+local function meters()
+  for _,key in ipairs({"hp","mp"}) do
+    local value=math.max(0,math.min(100,math.floor(key=="hp" and hppercent() or manapercent())))
+    local track,fill=window[key.."Track"],window[key.."Fill"]
+    if track:isVisible() then
+      local width=track:getWidth() or 0
+      if value==0 or width<=0 then fill:hide()
+      else fill:setWidth(math.max(1,math.floor(width*value/100))) fill:show() end
+    end
+    text(window[key.."Value"],value.."%")
+  end
+  local state,xp,gp="Analytics off","XP/h ?","gp/h ?"
+  if SessionReadout191 then state,xp,gp=SessionReadout191() end
+  text(window.sessionTime,state)
+  text(window.sessionXp,xp)
+  text(window.sessionGold,gp)
+end
 local function draw()
   local _,selected=DashboardSections191()
-  if role~=selected then page=1 build() end
+  if role~=selected or (tab==7 and Collections18 and Collections18.version and journalVersion~=Collections18.version()) then
+    page=1 build()
+  end
+  if tab==7 and Collections18 and Collections18.prepare then Collections18.prepare() end
   local pages=math.max(1,math.ceil(#items/(2*rows)))
   page=math.max(1,math.min(page,pages))
-  text(window.headline,(role or "Main").."    /    "..titles[tab].."    "..page.." of "..pages)
+  text(window.actionTitle,(tab==7 and journalTitle or titles[tab]).."    "..page.." / "..pages)
+  text(window.headline,(role or "Main").."   /   "..titles[tab])
+  pcall(meters)
   local ok,line,color=pcall(liveStatus)
   if not ok then line,color="Hunt status unavailable","#ff9999" end
   text(window.live,line)
   window.live:setColor(color)
   if window.live.setTooltip then window.live:setTooltip(line) end
-  text(window.foot,message or hints[tab])
+  text(window.foot,message or (tab==7 and journalHint) or hints[tab])
   for i,n in ipairs(nav) do
-    n:setColor(i==tab and "#7cf2d1" or "#e0e4eb")
+    n:setColor(i==tab and "#f1cf82" or "#d6d3ce")
     text(n,(i==tab and ">  " or "")..titles[i])
   end
   for i,c in ipairs(cells) do
@@ -452,6 +490,7 @@ local function bind()
     nav[i]=n
     local index=i
     n.onClick=function()
+      if index==7 and Collections18 and Collections18.resetView then Collections18.resetView() end
       page,tab,message=1,index,nil
       stage="section"
       if pcall(build) then safeDraw() else fallback() end

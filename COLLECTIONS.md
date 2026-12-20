@@ -1,10 +1,34 @@
-# Collections • 1.8.6 preview
+# Collections • 1.9.10
 
-## Install
+Use the [dashboard update instructions](DASHBOARD.md#install-and-check). Keep the collection folder when merging the update. Each character has its own journal in its profile. Use separate folders for identical names on different worlds.
 
-- **Existing 1.7.7**. Close the client and back up the profile. Copy your profile folder, rename the copy to the matching 1.8.6 name and merge the contents of that folder from the Collections Update ZIP into the copy. Replace matching files and keep the new collection subfolder. For the unversioned cavebot_1.4 install use its corresponding patch folder. The patch alone is incomplete.
-- **Earlier versions or fresh install**. Extract an individual ZIP into its own versioned folder under bot. Alternatively copy the desired versioned folders from the full bundle directly into bot. Each selectable folder must contain main.lua. Keep 1.3 separate.
-- Select the new profile, confirm the class and check HP, route and targeting settings. Use a separate folder per simultaneous client. Each character name has its own journal within that folder. Use separate profiles for identical names on different worlds.
+## Dashboard → Collections
+
+**My progress** shows active and finished tasks, next quest steps, tracked material shortages and boss timers. Use **Back** and **Next** for more controls. Clicking Collections in the left menu returns to the journal home.
+
+### Outfit guide
+
+Search by outfit, item or NPC. Choose an outfit and open its guide or **Missing items**. The guide is a standard Tibia reference for 14 outfits. It covers selected access notes and materials. It cannot verify your unlocks. The **Mark outfit done** flag is personal and leaves material locks untouched.
+
+Click any material to edit its counts. For instance, in Druid → demon dust, save `30|100` to record 30 of 100 set aside. To count open bags too, append a third field with the numeric item ID from your client. In this mode the first value is the amount stored elsewhere. Each linked ID shares bag inventory with existing Material report goals in label order. An asterisk means open bag stock was unavailable. Record manual quantities only once per assignment. The shopping list distinguishes uncounted requirements from measured shortages.
+
+Linking an ID creates a goal in Outfit materials and enables its stash and sale protections until the stored amount meets the goal. Some common materials also have starter source creatures for hunt suggestions. Check the source list in Outfit materials. Saving only two fields again removes that link and its protection for this entry. Use the existing Outfit materials editor for additional server items and outfits.
+
+### Grizzly Adams
+
+Open **Task library**. Search a creature or boss and choose a preset. Review the confirmed count, target and qualifying creature names before saving. These 40 examples use standard Tibia values. Saving tracks the task locally. Accept and turn in tasks with the NPC. The existing Grizzly tasks editor supports other server tasks.
+
+A tilde means the estimate includes local loot messages. **Verify** means the estimate reached the goal. Use **Task details** to compare observations with confirmed progress. Changing a confirmed count clears the pending observations for that task. Changing only the goal keeps them. Use **Confirm progress** to reconcile even if the confirmed count did not change.
+
+### Quest log
+
+Choose **New quest**, type a title on the first line and one step per following line. Click individual steps to check or reopen them. **Edit steps** preserves lines marked `[x]`. This is a manual checklist. It does not read the server's quest flags.
+
+### Reference data
+
+The guide uses factual material counts and task targets from [TibiaGG's Killing in the Name of…](https://tibia.gg/en/wiki/killing-in-the-name-of) and its outfit quest pages. Confirm requirements with Origins NPCs. No server-specific catalog was available.
+
+[Assassin](https://tibia.gg/en/wiki/assassin-outfits-quest) · [Barbarian](https://tibia.gg/en/wiki/barbarian-outfits-quest) · [Beggar](https://tibia.gg/en/wiki/beggar-outfits-quest) · [Citizen](https://tibia.gg/en/wiki/citizen-outfits-quest) · [Druid](https://tibia.gg/en/wiki/druid-outfits-quest) · [Hunter](https://tibia.gg/en/wiki/hunter-outfits-quest) · [Knight](https://tibia.gg/en/wiki/knight-outfits-quest) · [Nobleman](https://tibia.gg/en/wiki/nobleman-outfits-quest) · [Norseman](https://tibia.gg/en/wiki/norseman-outfits-quest) · [Oriental](https://tibia.gg/en/wiki/oriental-outfits-quest) · [Pirate](https://tibia.gg/en/wiki/pirate-outfits-quest) · [Shaman](https://tibia.gg/en/wiki/shaman-outfits-quest) · [Warrior](https://tibia.gg/en/wiki/warrior-outfits-quest) · [Wizard](https://tibia.gg/en/wiki/wizard-outfits-quest)
 
 ## First hunt
 

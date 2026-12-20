@@ -1,56 +1,209 @@
 HuntNav191 < Button
-  height: 30
-  margin-bottom: 4
+  height: 25
+  margin-bottom: 2
 
 HuntCell191 < Button
-  height: 34
-  margin-bottom: 4
+  height: 28
+  margin-bottom: 3
+
+HuntFrame < Panel
+  background-color: #15151527
+  border-width: 1
+  border-color: #686663
+
+HuntHeading < Label
+  background-color: #151515a0
+  color: #dad7d1
+  height: 19
+  text-align: center
 
 HuntDashboard191 < MainWindow
-  text: TibiaBot 1.9.9
-  width: 730
-  height: 504
+  text: TibiaBot 1.9.10
+  width: 700
+  height: 750
 
-  Label
+  HuntHeading
+    id: menuTitle
+    anchors.left: parent.left
+    anchors.top: parent.top
+    width: 190
+    text: Sections
+
+  HuntHeading
     id: headline
     anchors.top: parent.top
-    anchors.left: parent.left
+    anchors.left: menuTitle.right
+    margin-left: 8
     anchors.right: parent.right
-    height: 22
-    color: #87e7d9
-    text-align: left
 
-  Label
-    id: live
-    anchors.top: headline.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    height: 18
-    text-align: left
+  HuntFrame
+    id: railFrame
+    anchors.top: menuTitle.bottom
+    anchors.left: menuTitle.left
+    anchors.right: menuTitle.right
+    anchors.bottom: foot.top
+    margin-bottom: 5
 
   Panel
     id: rail
-    anchors.left: parent.left
-    anchors.top: live.bottom
-    margin-top: 4
-    width: 132
-    anchors.bottom: foot.top
+    anchors.left: railFrame.left
+    anchors.top: railFrame.top
+    anchors.right: railFrame.right
+    anchors.bottom: railFrame.bottom
+    margin: 5
     layout:
       type: verticalBox
 
+  HuntFrame
+    id: sessionFrame
+    anchors.left: rail.left
+    anchors.right: rail.right
+    anchors.bottom: rail.bottom
+    height: 102
+
+  Label
+    id: sessionTitle
+    anchors.top: sessionFrame.top
+    anchors.left: sessionFrame.left
+    margin: 7
+    color: #e2c181
+    text: Hunt session
+
+  HuntHeading
+    id: sessionTime
+    anchors.top: sessionTitle.bottom
+    anchors.left: sessionFrame.left
+    anchors.right: sessionFrame.right
+    margin: 5
+    color: #dbdbdb
+
+  HuntHeading
+    id: sessionXp
+    anchors.top: sessionTime.bottom
+    anchors.left: sessionTime.left
+    anchors.right: sessionTime.right
+    margin-top: 3
+    color: #c9a5de
+
+  HuntHeading
+    id: sessionGold
+    anchors.top: sessionXp.bottom
+    anchors.left: sessionTime.left
+    anchors.right: sessionTime.right
+    margin-top: 3
+    color: #e5c477
+
+  HuntFrame
+    id: healthFrame
+    anchors.top: headline.bottom
+    anchors.left: headline.left
+    anchors.right: headline.right
+    height: 113
+
+  Label
+    id: healthTitle
+    anchors.top: healthFrame.top
+    anchors.left: healthFrame.left
+    margin: 7
+    text: Character
+    color: #e2c181
+
+  Label
+    id: hpCaption
+    anchors.left: healthFrame.left
+    anchors.top: healthFrame.top
+    margin-left: 8
+    margin-top: 28
+    color: #efa89a
+    text: Health
+
+  Panel
+    id: hpTrack
+    anchors.left: healthFrame.left
+    anchors.right: healthFrame.right
+    anchors.top: hpCaption.bottom
+    margin-left: 8
+    margin-right: 8
+    margin-top: 3
+    height: 14
+    background-color: #202020
+
+  Panel
+    id: hpFill
+    anchors.left: hpTrack.left
+    anchors.top: hpTrack.top
+    anchors.bottom: hpTrack.bottom
+    width: 1
+    background-color: #9d534d
+
+  Label
+    id: hpValue
+    anchors.fill: hpTrack
+    text-align: center
+    color: #ffffff
+
+  Label
+    id: mpCaption
+    anchors.left: healthFrame.left
+    anchors.top: healthFrame.top
+    margin-left: 8
+    margin-top: 68
+    color: #b5cdec
+    text: Mana
+
+  Panel
+    id: mpTrack
+    anchors.left: healthFrame.left
+    anchors.right: healthFrame.right
+    anchors.top: mpCaption.bottom
+    margin-left: 8
+    margin-right: 8
+    margin-top: 3
+    height: 14
+    background-color: #202020
+
+  Panel
+    id: mpFill
+    anchors.left: mpTrack.left
+    anchors.top: mpTrack.top
+    anchors.bottom: mpTrack.bottom
+    width: 1
+    background-color: #526c9c
+
+  Label
+    id: mpValue
+    anchors.fill: mpTrack
+    text-align: center
+    color: #ffffff
+
+  HuntFrame
+    id: actionFrame
+    anchors.top: healthFrame.bottom
+    margin-top: 6
+    anchors.left: headline.left
+    anchors.right: headline.right
+    anchors.bottom: railFrame.bottom
+
+  Label
+    id: actionTitle
+    anchors.top: actionFrame.top
+    anchors.left: actionFrame.left
+    margin: 6
+    color: #e2c181
+
   Panel
     id: body
-    anchors.left: rail.right
-    margin-left: 12
-    anchors.right: parent.right
-    anchors.top: rail.top
-    anchors.bottom: foot.top
+    anchors.left: actionFrame.left
+    anchors.right: actionFrame.right
+    anchors.top: actionTitle.bottom
+    anchors.bottom: actionFrame.bottom
+    margin: 5
 
     Panel
       id: colA
       anchors.left: parent.left
       anchors.right: parent.horizontalCenter
-      margin-right: 4
+      margin-right: 2
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       layout:
@@ -59,21 +212,29 @@ HuntDashboard191 < MainWindow
     Panel
       id: colB
       anchors.left: parent.horizontalCenter
-      margin-left: 4
+      margin-left: 2
       anchors.right: parent.right
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       layout:
         type: verticalBox
 
+  HuntHeading
+    id: live
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: prevPage.top
+    margin-bottom: 5
+    height: 20
+
   Label
     id: foot
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.bottom: prevPage.top
-    margin-bottom: 6
+    anchors.bottom: live.top
+    margin-bottom: 1
     height: 22
-    color: #ffdc95
+    color: #d0cbc2
     text-align: left
 
   Button

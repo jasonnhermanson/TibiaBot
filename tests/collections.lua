@@ -78,3 +78,61 @@ char="Pally"
 tick()
 assert(not c.skip("orc") and p.book.orc)
 print("PASS: observations, tracker drafts, tasks, filters, shared stock, cooldowns, recommendations and character switch")
+local function controls()
+  local group={}
+  c.prepare()
+  c.dashboard(function(title,fn)
+    if type(title)=="function" then title=title() end
+    group[title]=fn or true
+  end)
+  return group
+end
+local function use(key,value)
+  local f=controls()[key]
+  assert(type(f)=="function",key)
+  f()
+  if value then save(value) end
+end
+local nt,no=0,0
+for _ in pairs(HuntGuide1910.tasks) do nt=nt+1 end
+for _ in pairs(HuntGuide1910.outfits) do no=no+1 end
+print("Catalog",nt,no)
+use("Quest log") use("New quest","Forgotten Knowledge\nFind portal\nKill Lloyd")
+use("[ ] Find portal")
+assert(controls()["[x] Find portal"])
+use("All quests") assert(controls()["Forgotten Knowledge 1/2"])
+use("Collections home") use("Grizzly Adams") use("Task library")
+use("Search","the many")
+assert(not controls()["mammoth 300"])
+use("hydra  650","hydra|5|12|hydra")
+receive(1,"Loot of a hydra: nothing")
+assert(controls()["hydra ~6/12"] and p.tasks.snow)
+use("hydra ~6/12","hydra|5|15|hydra")
+assert(controls()["hydra ~6/15"])
+use("hydra ~6/15","hydra|10|15|hydra")
+assert(controls()["hydra 10/15"] and p.tasks.hydra.seen==0)
+use("Collections home") use("Outfit guide") use("Search","demon dust")
+assert(controls().Druid and controls().Assassin and not controls().Wizard)
+use("Druid") use("100 x demon dust","10|100|1234")
+assert(controls()["demon dust 30 left"] and c.protect(1234))
+use("Missing items") assert(report:find("short 30"))
+use("demon dust 30 left","10|0")
+assert(controls()["demon dust 30 left"])
+use("demon dust 30 left","90|100")
+assert(controls()["demon dust 10 left"] and not c.protect(1234))
+use("Mark outfit done") use("All outfits") assert(controls()["[x] Druid"])
+use("Oriental") use("100 x fish fin")
+char="Knight" save("40|100")
+assert(controls()["Quest log"] and not next(storage.collections18.knight.manual))
+use("Quest log") assert(not controls()["Forgotten Knowledge 1/2"])
+print("PASS: editable tasks, quest steps, outfit search, bag links and profile isolation")
+char="Pally" tick()
+use("My progress")
+assert(report:find("Kill Lloyd") and report:find("hydra") and report:find("demon dust") and report:find("lloyd"))
+assert(nt==40 and no==14)
+for outfit,info in pairs(HuntGuide1910.outfits) do
+  use("Outfit guide") use(p.finished[outfit] and ("[x] "..outfit) or outfit) use("Missing items")
+  assert(#report>0)
+  use("Collections home")
+end
+print("PASS: catalog, missing items and combined progress report")

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.10
+
+- Added a taller framed dashboard, compact screen layout and health, mana and session readouts.
+- Added 14 outfit guides, shopping lists, 40 editable Grizzly Adams presets, quest checklists and a combined report. Counts are per character. Reference values require Origins verification.
+
 ## 1.9.9
 
 - Added Game Interface to Main and the dashboard. It lists native controls by position, checks identity before activation and leaves unavailable entries disabled.

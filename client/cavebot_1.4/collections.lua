@@ -446,3 +446,277 @@ end)
 macro(1000,refresh)
 refresh()
 finish()
+-- The dashboard only keeps the selected view. Journal data follows the logged-in character.
+dofile("/collection/guide.lua")
+local guide=HuntGuide1910
+local view,focus,query,journalOwner,revision="home",nil,"",nil,0
+local feedback=""
+local function navigate(v,n)
+  view,focus,query=v,n,""
+  revision=revision+1
+end
+function C.resetView() navigate("home") feedback="" end
+function C.version()
+  current()
+  if owner~=journalOwner then journalOwner=owner C.resetView() end
+  return revision
+end
+local function journalEdit(title,desc,initial,save)
+  editor(title,desc,initial,function(raw)
+    local ok,msg=save(raw)
+    feedback=msg or (ok and "Saved" or "Check input")
+    revision=revision+1
+    return ok,msg
+  end)
+end
+local function filterList(add)
+  add(query=="" and "Search" or "Find: "..query,function()
+    journalEdit("Search","Type part of a name or item. Clear for all.",query,function(raw)
+      query=clean(raw):sub(1,48)
+      return true
+    end)
+  end)
+end
+local function matches(s)return s:lower():find(query,1,true)~=nil end
+local function editTask(name,spec)
+  local r=profile.tasks[name]
+  local init=r and encode("tasks",name,r) or table.concat({name,0,spec[1],spec[3] or name},"|")
+  journalEdit("Grizzly Adams"..(spec and spec[2] and (" / "..spec[2]) or ""),
+    "Name | confirmed | goal | species. Verify with NPC. Changing confirmed resets observations.",init,function(raw)
+    local k,nextRow=row("tasks",split(raw,"|"))
+    if k~=name or not nextRow then return false,"Check name and counts" end
+    if r and r.done==nextRow.done then nextRow.seen=r.seen end
+    profile.tasks[k]=nextRow
+    return true,"Tracking "..name
+  end)
+end
+local function taskList(add)
+  add("Task library",function()navigate("library")end)
+  add("My tasks",function()navigate("tasks")end)
+  filterList(add)
+  local library=view=="library"
+  for _,key in ipairs(keys(library and guide.tasks or profile.tasks)) do
+    local n=key
+    local spec=guide.tasks[n]
+    if matches(n.." "..(spec and ((spec[2] or "").." "..(spec[3] or "")) or "")) then
+      add(function()
+        local r=profile.tasks[n]
+        if not r then return n.."  "..spec[1] end
+        local est=r.done+r.seen
+        return n.." "..(r.done>=r.goal and "done" or est>=r.goal and "verify" or
+          ((r.seen>0 and "~" or "")..est.."/"..r.goal))
+      end,function()editTask(n,spec)end,"Click to edit. "..(spec and spec[2] and ("Boss: "..spec[2]) or "Check Origins task details."))
+    end
+  end
+  add("Task details",function()
+    local lines={}
+    for _,n in ipairs(keys(profile.tasks)) do
+      local r,spec=profile.tasks[n],guide.tasks[n]
+      lines[#lines+1]=n.." | "..progress(r).." | "..table.concat(r.names,", ")..(spec and spec[2] and (" | "..spec[2]) or "")
+    end
+    show("Grizzly Adams",lines)
+  end)
+end
+local function editQuest(name)
+  local old=name and profile.quests[name]
+  local lines={name or ""}
+  for _,step in ipairs(old or {}) do lines[#lines+1]=(step.done and "[x] " or "[ ] ")..step.label end
+  journalEdit("Quest checklist","Title on line one, then one step per line. [x] marks finished steps.",table.concat(lines,"\n"),function(raw)
+    local title,steps=nil,{}
+    for line in raw:gmatch("[^\r\n]+") do
+      line=line:match("^%s*(.-)%s*$")
+      if line~="" then
+        if not title then title=line
+        else
+          local label=line:gsub("^%[[xX ]%]%s*","")
+          if #label==0 or #label>150 or #steps>=80 then return false,"Check steps" end
+          steps[#steps+1]={label=label,done=line:match("^%[[xX]%]")~=nil}
+        end
+      end
+    end
+    if not title or #title>64 or #steps==0 or (name~=title and profile.quests[title]) then return false,"Check title and steps" end
+    if name then profile.quests[name]=nil end
+    profile.quests[title]=steps
+    navigate("quest",title)
+    return true,title
+  end)
+end
+local function questList(add)
+  if view=="quest" then
+    local n=focus
+    add("All quests",function()navigate("quests")end)
+    add("Edit steps",function()editQuest(n)end)
+    for _,entry in ipairs(profile.quests[n]) do
+      local step=entry
+      add(function()return (step.done and "[x] " or "[ ] ")..step.label end,
+        function()step.done=not step.done end,step.label)
+    end
+  else
+    add("New quest",function()editQuest()end)
+    for _,key in ipairs(keys(profile.quests)) do
+      local n,done=key,0
+      for _,step in ipairs(profile.quests[n]) do if step.done then done=done+1 end end
+      add(n.." "..done.."/"..#profile.quests[n],function()navigate("quest",n)end)
+    end
+  end
+end
+local function allocated()
+  local totals,left={},{}
+  local snap=Inventory17 and Inventory17.snapshot()
+  for _,k in ipairs(keys(profile.items)) do
+    local r=profile.items[k]
+    local spare=left[r.id]
+    if spare==nil and snap and snap.bags>0 then spare=Inventory17.count(r.id,"bags") end
+    local take=math.min(spare or 0,math.max(0,r.goal-r.banked))
+    if spare then left[r.id]=spare-take end
+    totals[r.label]={have=r.banked+take,goal=r.goal,unknown=not spare}
+  end
+  return totals
+end
+local inventory={}
+function C.prepare()
+  if view=="outfit" and current() then
+    local ok,result=pcall(allocated)
+    inventory=ok and result or {}
+  end
+end
+local function outfitList(add)
+  if view=="outfits" then
+    filterList(add)
+    for _,key in ipairs(keys(guide.outfits)) do
+      local n=key
+      if matches(n.." "..table.concat(guide.outfits[n]," ")) then
+        add((profile.finished[n] and "[x] " or "")..n,function()navigate("outfit",n)end)
+      end
+    end
+    return
+  end
+  local n=focus
+  local info=guide.outfits[n]
+  add("All outfits",function()navigate("outfits")end)
+  add(function()return profile.finished[n] and "Mark unfinished" or "Mark outfit done" end,
+    function()profile.finished[n]=not profile.finished[n] end,"Personal marker only. Existing material locks are unchanged.")
+  add(n.." guide",function()
+    local lines={info[1],"Standard Tibia reference. Verify Origins requirements."}
+    for i=2,#info do lines[#lines+1]=info[i]:gsub("|","\n  ") end
+    show(n,lines)
+  end)
+  add("Missing items",function()
+    C.prepare()
+    local lines={}
+    for i=2,#info do
+      local group=split(info[i],"|")
+      for j=2,#group do
+        local amount,item=group[j]:match("^(%d+) (.+)$")
+        local key=clean(n.." "..group[1].." "..item)
+        local r=inventory[key] or profile.manual[key]
+        if not r then lines[#lines+1]=group[1].." | "..item.." | need "..amount..", uncounted"
+        elseif r.have<r.goal then
+          lines[#lines+1]=group[1].." | "..item.." | "..r.have.."/"..r.goal.." | short "..(r.goal-r.have)..(r.unknown and " (bags unknown)" or "")
+        end
+      end
+    end
+    if #lines==0 then lines[1]="All recorded material targets met. Check the NPC requirements." end
+    show(n.." shopping list",lines)
+  end)
+  for i=2,#info do
+    local group=split(info[i],"|")
+    add(group[1])
+    for j=2,#group do
+      local amount,item=group[j]:match("^(%d+) (.+)$")
+      local label=clean(n.." "..group[1].." "..item)
+      add(function()
+        local r=inventory[label] or profile.manual[label]
+        if not r then return amount.." x "..item end
+        local missing=math.max(0,r.goal-r.have)
+        return item.." "..(missing==0 and "ready" or missing..(r.unknown and " left*" or " left"))
+      end,function()
+        local old=profile.manual[label] or {have=0,goal=tonumber(amount)}
+        local prev
+        for key,r in pairs(profile.items) do
+          if r.label==label then
+            if prev then return note:setText("Duplicate labels") end
+            prev=key
+            old={have=r.banked,goal=r.goal,id=r.id}
+          end
+        end
+        journalEdit(item,"Owned | need | optional item ID. With ID, owned excludes open bags.",
+          old.have.."|"..old.goal..(old.id and ("|"..old.id) or ""),function(raw)
+          local f=split(raw,"|")
+          local have,goal,id=number(f[1]),number(f[2]),number(f[3])
+          if (#f~=2 and #f~=3) or not have or not goal or goal==0 or (#f==3 and (not id or id<1 or id>65535)) then return false end
+          local defaults={["demon dust"]={"demon"},["vampire dust"]={"vampire","vampire bride","vampire viscount"},
+            ["bear paw"]={"bear"},["wolf paw"]={"wolf"},["turtle shell"]={"tortoise","thornback tortoise"},
+            ["hardened bone"]={"bonebeast"},["perfect behemoth fang"]={"behemoth"},["holy orchid"]={"elf arcanist"},
+            ["ape fur"]={"kongra","merlkin","sibang"},["banana staff"]={"merlkin"},["chicken feather"]={"chicken"}}
+          local sources=prev and profile.items[prev] and profile.items[prev].names or defaults[item] or {}
+          if prev then profile.items[prev]=nil end
+          if id then
+            profile.items[label.."|"..id]={label=label,id=id,banked=have,goal=goal,names=sources}
+            profile.manual[label]=nil
+          else profile.manual[label]={have=have,goal=goal} end
+          return true,"Saved "..item
+        end)
+      end,label.." | Default "..amount..". Edit counts or link an item ID. * Open bags unavailable.")
+    end
+  end
+end
+local function overview()
+  local lines={"GRIZZLY ADAMS"}
+  for _,n in ipairs(keys(profile.tasks)) do
+    lines[#lines+1]=n.." | "..progress(profile.tasks[n])
+  end
+  lines[#lines+1]=""
+  lines[#lines+1]="QUESTS / NEXT STEP"
+  for _,n in ipairs(keys(profile.quests)) do
+    local steps,done,nextStep=profile.quests[n],0,nil
+    for _,step in ipairs(steps) do
+      if step.done then done=done+1 elseif not nextStep then nextStep=step.label end
+    end
+    lines[#lines+1]=n.." "..done.."/"..#steps.." | "..(nextStep or "complete")
+  end
+  lines[#lines+1]=""
+  lines[#lines+1]="MATERIALS / TRACKED ONLY"
+  local function list(t)
+    for _,k in ipairs(keys(t)) do
+      local r=t[k]
+      lines[#lines+1]=k.." | "..r.have.."/"..r.goal.." | short "..math.max(0,r.goal-r.have)..(r.unknown and " (bags unknown)" or "")
+    end
+  end
+  list(profile.manual)
+  list(allocated())
+  lines[#lines+1]=""
+  lines[#lines+1]="BOSSES"
+  for _,n in ipairs(keys(profile.bosses)) do
+    lines[#lines+1]=n.." | "..progress(profile.bosses[n]).." | "..timer(n)
+  end
+  show("My progress",lines)
+end
+function C.dashboard(add)
+  C.version()
+  if not owner then add("Offline") return "Waiting for character" end
+  local p=profile
+  p.quests,p.manual,p.finished=p.quests or {},p.manual or {},p.finished or {}
+  local function control(label,fn,tip)
+    if not fn then return add(label) end
+    add(label,function()
+      if current()~=p then C.resetView() return end
+      feedback=""
+      fn()
+    end,tip)
+  end
+  if view=="home" then
+    control("My progress",overview)
+    control("Outfit guide",function()navigate("outfits")end)
+    control("Grizzly Adams",function()navigate("tasks")end)
+    control("Quest log",function()navigate("quests")end)
+    return "Collections",true
+  end
+  control("Collections home",C.resetView)
+  if view=="tasks" or view=="library" then taskList(control)
+  elseif view=="quest" or view=="quests" then questList(control)
+  else outfitList(control) end
+  local titles={tasks="My tasks",library="Grizzly Adams",quests="Quest log",outfits="Outfit guide"}
+  return focus or titles[view],false,feedback~="" and feedback or
+    ((view=="quest" or view=="quests") and "Click a step to mark it complete or reopen it." or "Reference goals may differ on Origins. Click an entry to edit.")
+end
