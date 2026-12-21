@@ -112,6 +112,7 @@ assert(w.cells[17].label=="Metric 17")
 w.sizing:onClick() assert(w.width==700 and w.height==704)
 w.pos={x=200,y=99} w.dismiss:onClick() assert(not w.visible)
 button("Open Dashboard")assert(w.pos.x==200 and w.pos.y==16)
+assert(w.headline.label:find("Analytics")) w.nav[1]:onClick()
 cell("Compact sidebar")
 w.width=180 timers[1]() assert(w.dead and header.visible)
 rootWidth=620 rootHeight=480 button("Open Dashboard")
@@ -551,3 +552,96 @@ seek("Blood Brothers"):onClick() press("Origins route")
 assert(w.actionTitle.label:find("Origins route"))
 press("Contents") press("Back to quest")
 print("PASS: Origins route")
+
+-- Native reader wiring after the classic fallback exercises above.
+local atlas={}
+local origWidget=UI.createWidget
+function UI.createWidget(kind,parent)
+  if not kind:match("^Atlas") then return origWidget(kind,parent) end
+  local v=widget()
+  v.kind=kind
+  v.width,v.height=0,0
+  v.setBackgroundColor=function(self,x) self.bg=x end
+  v.setMarginLeft=function(self,x) self.x=x end
+  v.setMarginTop=function(self,y) self.y=y end
+  v.setImageSource=function(self,x) self.img=x end
+  v.raise=function()end
+  atlas[#atlas+1]=v
+  return v
+end
+local function atlasButton(title)
+  for _,v in ipairs(atlas) do
+    if v.visible and v.label==title and v.onClick then return v end
+  end
+  error("Missing "..title.." "..w.foot.label)
+end
+rootWidget.getWidth=function()return 1300 end
+rootWidget.getHeight=function()return 850 end
+HuntClassView("Knight")
+button("Open Dashboard")
+if w.width<790 then w.sizing:onClick() end
+w.nav[1]:onClick()
+cell("Quest journal")
+atlasButton("Focus"):onClick()
+atlasButton("Browse"):onClick()
+w.sizing:onClick()
+atlasButton("Classic"):onClick()
+seek("Origins"):onClick()
+button("Quests")
+atlasButton("Dashboard"):onClick()
+assert(w.headline.label:find("Overview"))
+print("PASS: overview to reader, focus, resize, classic quest tools and dashboard return")
+if w.width<790 then w.sizing:onClick() end
+w.menuTitle:onClick()
+assert(w.menuTitle.width==56 and not w.sessionFrame.visible and w.nav[1].label=="Ove")
+w.dismiss:onClick() button("Open Dashboard") assert(w.menuTitle.width==56)
+w.menuTitle:onClick() assert(w.menuTitle.width==205 and w.sessionFrame.visible)
+cell("Edit favorites") cell("[x] Bosses") cell("[ ] Inventory") cell("Done")
+w.dismiss:onClick() button("Open Dashboard")
+cell("Inventory") assert(w.headline.label:find("Inventory"))
+w.nav[1]:onClick()
+cell("Edit favorites") cell("Reset favorites") cell("Done")
+g_game.getLocalPlayer=function()return {getName=function()return "Scout" end,
+  getLevel=function()return 87 end,getLevelPercent=function()return 42 end} end
+g_game.getAttackingCreature=function()return {getName=function()return "Rat" end,
+  getHealthPercent=function()return 29 end} end
+w.xpTrack.width=300
+Combat15={reason=function()return "Cooldown" end}
+Combat15.lockRemaining=function()return 1200 end
+for _,class in ipairs({"Knight","Rookstayer","Paladin","Druid","Sorcerer"}) do
+  HuntClassView(class) button("Open Dashboard") timers[1]()
+  assert(w.headline.label:find(class) and w.healthTitle.label:find("Level 87"))
+  assert(w.xpFill.width==126 and w.xpValue.label=="42%")
+  assert(find(w.cells,"Rat   29%").visible and find(w.cells,"Attack lock   1.2 s").visible)
+end
+print("PASS: favorites, navigation, five vocations, target percentage, attack lock and level progress")
+Inventory17={snapshot=function()return {items={[268]={name="Mana potion",total=2}}}end}
+Supply17={low=function()return 3 end,dashboardStatus=function()return "Mana low" end}
+button("Resupply dashboard")
+assert(w.actionTitle.label:find("Resupply and depot") and find(w.cells,"Restock OFF").visible)
+assert(find(w.cells,"2 / 10  LOW").visible)
+w.sizing:onClick()
+assert(find(w.cells,"Depot stop").visible)
+w.sizing:onClick()
+press("Orders and prices")
+assert(w.actionTitle.label:find("NPC orders"))
+press("Resupply and depot")
+assert(w.actionTitle.label:find("Resupply and depot"))
+print("PASS: resupply controls, thresholds, compact layout and merchant navigation")
+-- Exercise the production module loader against the existing dashboard harness.
+local originalMacro=macro
+macro=function()return {} end
+loadFile(path.."fieldkit.lua")
+macro=originalMacro
+assert(FieldKit and #FieldKit.list==11)
+button("Field Kit")
+assert(w.actionTitle.label:find("Field Kit"))
+press("Loot values")
+assert(w.actionTitle.label:find("Loot values"))
+press("Field Kit")
+assert(w.actionTitle.label:find("Field Kit"))
+print("PASS: complete Field Kit installed and navigable")
+press("Origins checks")
+assert(w.actionTitle.label:find("Origins checks"))
+press("Refresh")
+press("Field Kit")

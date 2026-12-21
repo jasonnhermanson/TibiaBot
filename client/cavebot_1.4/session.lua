@@ -148,6 +148,7 @@ end
 local function value(name)
   local p=j.prices[name]
   if p==nil and name:sub(-1)=="s" then p=j.prices[name:sub(1,-2)] end
+  if p==nil and FieldKit and FieldKit.price then p=FieldKit.price(name) end
   return p
 end
 local function totals(s)
@@ -413,3 +414,9 @@ end)
 current()
 paint()
 finish()
+
+-- Read-only view for the Field Kit. Keep the active session out of saved totals.
+function SessionStats38()
+  if not current() then return end
+  return j.history,j.active and totals(j.active),running
+end

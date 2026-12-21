@@ -9,8 +9,9 @@ local function flags()
   return CaveBot.isOn() and 1 or 0, TargetBot.isOn() and 1 or 0
 end
 local function pause()
-  if not ready() then return end
   HuntPaused = true
+  if FieldKit and FieldKit.disarm then FieldKit.disarm("Paused") end
+  if not ready() then return end
   if Rookstayer and Rookstayer.active() then Rookstayer.stopChase() end
   CaveBot.setOff()
   TargetBot.setOff()
@@ -70,6 +71,7 @@ UI.Separator()
 local closeSection=HuntSection and HuntSection("Monitor") or function()end
 UI.Label("Monitor slot 1-99")
 local slot, exporting, seq = tonumber(storage.monitorSlot) or 1, false, 0
+function HuntCommands191.slot() return slot end
 UI.Label("Profile slot "..slot)
 local note = UI.Label("Export off")
 UI.TextEdit(tostring(slot), function(_,value)

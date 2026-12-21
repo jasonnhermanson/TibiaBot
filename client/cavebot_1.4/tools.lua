@@ -46,7 +46,7 @@ macro(1000, "Exchange money", function()
   for index, container in pairs(containers) do
     if not container.lootContainer then -- ignore monster containers
       for i, item in ipairs(container:getItems()) do
-        if item:getCount() == 100 then
+        if item:getCount() == 100 and not (Bags172 and Bags172.toolLocked(item)) then
           for m, moneyId in ipairs(moneyIds) do
             if item:getId() == moneyId then
               return g_game.use(item)
@@ -64,7 +64,7 @@ macro(1000, "Stack items", function()
   for index, container in pairs(containers) do
     if not container.lootContainer then -- ignore monster containers
       for i, item in ipairs(container:getItems()) do
-        if item:isStackable() and item:getCount() < 100 then
+        if item:isStackable() and item:getCount() < 100 and not (Bags172 and (Bags172.toolLocked(item) or Bags172.routed(item))) then
           local stackWith = toStack[item:getId()]
           if stackWith then
             g_game.move(item, stackWith[1], math.min(stackWith[2], item:getCount()))
@@ -101,7 +101,7 @@ macro(5000, "drop items", function()
   for _, container in pairs(g_game.getContainers()) do
     for __, item in ipairs(container:getItems()) do
       for i, dropItem in ipairs(storage.dropItems) do
-        if item:getId() == dropItem.id then
+        if item:getId() == dropItem.id and not (Bags172 and (Bags172.toolLocked(item) or Bags172.protected(item:getId()))) then
           if item:isStackable() then
             return g_game.move(item, player:getPosition(), item:getCount())
           else

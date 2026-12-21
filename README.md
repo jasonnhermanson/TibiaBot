@@ -1,20 +1,26 @@
-![TibiaBot 1.9.24 · Origins field guide](docs/banner.svg)
+![TibiaBot 1.9.39 · Origins field guide](docs/banner.svg)
 
 # TibiaBot for OTClient
 
-[**Install profiles**](MULTICLIENT.md)  ·  [**Origins shortcuts**](Origins_Routes.md)  ·  [**Download the offline atlas**](https://raw.githubusercontent.com/jasonnhermanson/TibiaBot/main/Quest_Atlas_1.9.24.html)  ·  [**Changes**](CHANGELOG.md)
+See the [live testing checklist](LIVE_TEST.md) before starting a hunt.
 
-Use **Main → Quests** to browse 366 catalog entries, resume a guide or review unmatched Quest Log labels. Open **Other Tibia guides** for 24 additional references. For the offline atlas, save the HTML file and open it in a browser.
+[**Install profiles**](MULTICLIENT.md)  ·  [**Origins shortcuts**](Origins_Routes.md)  ·  [**Download the offline atlas**](Quest_Atlas_1.9.39.html)  ·  [**Changes**](CHANGELOG.md)
+
+Use **Main → Quests** for 390 guides across [35 regional filters](Quest-Regions.csv). Search by title or place. Choose **Classic** for Auto log, completion, puzzle diagrams and the original checklist. The offline atlas supports full-text search.
 
 > [!IMPORTANT]
 > The 13 [Origins routes](Origins_Routes.md) describe server-specific exceptions. Check these first. Live Origins compatibility and full server coverage remain unverified.
+
+Open **Main → Field Kit** for [new tools and setup](FIELDKIT.md). Use the [offline route map](Route_Map.html) to inspect local routes.
 
 ## Choose a starting point
 
 | Task | In the client | Reference |
 | --- | --- | --- |
-| Find a walkthrough | Main → Quests → All → Detailed guide | [Guide sources](GUIDES_1.9.24.md) · [Journal](JOURNAL.md) |
-| Skip optional access steps | Main → Quests → Origins → Origins route | [Server rules](Origins_Routes.md) · [Reward matches](Origins_Rewards_1.9.24.csv) |
+| Find a walkthrough | Main → Quests → All regions | [Guide sources](GUIDES_1.9.39.md) · [Journal](JOURNAL.md) |
+| Skip optional access steps | Main → Quests → Origins | [Server rules](Origins_Routes.md) · [Reward matches](Origins_Rewards_1.9.39.csv) |
+| Resupply | Dashboard → Inventory → Resupply and depot | [Town route](RESUPPLY.md) |
+| Sort inventory | Dashboard → Backpacks → View items | [Smart inventory](BACKPACKS.md) |
 | Keep listed items and rare gear | Target → Loot → List + Rare+ | [Backpack and rarity setup](RARE_LOOT.md) |
 | Set up a character | Main → Classes | [Knight](KNIGHT.md) · [Paladin](PALADIN.md) · [Rookstayer](DASHBOARD.md#rookstayer-chase-and-rest) |
 

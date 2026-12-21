@@ -22,6 +22,9 @@ player={getFreeCapacity=function()return 150 end}
 g_game={getContainers=function()return {src,bag}end,look=function(i)look=i end,
 move=function(i,pos,n)assert(pos=='dest' and n==1) move=i end,close=function()closed=true end}
 dofile('client/cavebot_1.4/targetbot/looting.lua')
+assert(TargetBot.Looting.visibleTier(item(5,'[Epic]'))==3)
+assert(TargetBot.Looting.visibleTier(item(5,'Uncommon'))==1)
+assert(TargetBot.Looting.visibleTier(item(5,999))==nil)
 local L=TargetBot.Looting
 L.setup()
 local function setup(list)

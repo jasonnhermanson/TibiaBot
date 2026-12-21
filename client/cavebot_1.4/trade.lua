@@ -11,9 +11,14 @@ local preview,job,route
 local log={"No trades yet"}
 local arm
 local lastFailure
-local function note(s) status:setText(s) end
+local lastNote="Ready to configure"
+local function note(s) lastNote=s status:setText(s) end
+local function owner()
+  local me=g_game.getLocalPlayer()
+  return me and me.getName and me:getName()
+end
 function T.armed() return route~=nil end
-function T.busy() return job~=nil or (route and route.wait~=nil) end
+function T.busy() return job~=nil or (route and (route.wait~=nil or route.visit~=nil)) end
 local function paint()
   limit:setText("Budget "..(route and route.left or cfg.budget))
   if arm then
@@ -24,7 +29,10 @@ end
 local function stop(reason)
   if job and job.pending then log[#log+1]="Unconfirmed request for "..job.pending.id end
   if job or route then log[#log+1]=reason end
-  if route then lastFailure=reason end
+  if route then
+    lastFailure=reason
+    if route.visit then Depot28.cancel() end
+  end
   preview,job,route=nil,nil,nil
   paint()
   note(reason)
@@ -70,7 +78,7 @@ function T.cards(card,fields)
     local value=table.concat(lines,"\n")
     local valid=parse(value)
     if not valid then return "Check ID, quantity and price. Only one order per ID." end
-    preview=nil cfg.orders=value note(#valid.." orders saved")
+    preview=nil cfg.orders=value note(#valid..(#valid==1 and " order saved" or " orders saved"))
   end
   card("limits","Shop settings","Budget "..cfg.budget,"Edit limits",0,
     "Pause hunting and open carried bags. Zero budget disables buys. Use Inventory to preview and confirm orders.",
@@ -198,6 +206,7 @@ local function tick()
   local j=job
   if not j then return end
   if j.auto and (not route or not T.near()) then return stop("Check merchant") end
+  if j.auto and owner()~=route.owner then return stop("Character changed") end
   if j.auto and layout()~=route.path then return stop("Route changed") end
   local s,err=snapshot(j.auto)
   if not s or s.revision~=j.revision then return stop(err or "Bags changed") end
@@ -254,7 +263,7 @@ UI.Button("Shop orders",function()
     local rows,err=parse(text)
     if not rows then return note(err) end
     cfg.orders=text
-    note(#rows.." orders saved")
+    note(#rows..(#rows==1 and " order saved" or " orders saved"))
   end)
 end)
 UI.Button("Spend limit",function()
@@ -296,7 +305,7 @@ layout=function()
     local key
     if a=="label" and (v=="tbhunt" or v=="tbshop") then key=v end
     if a=="restock" then
-      if v~="check" and v~="buy" then return end
+      if v~="check" and v~="depot" and v~="buy" then return end
       key=v
     end
     if key then
@@ -307,7 +316,8 @@ layout=function()
   if not (idx.tbhunt and idx.check and idx.tbshop and idx.buy and idx.tbhunt<idx.check
     and idx.check<idx.tbshop and idx.tbshop<idx.buy and signature[idx.check+1]=="gotolabel:tbhunt"
     and signature[#signature]=="gotolabel:tbhunt") then return end
-  return table.concat(signature,"\n")
+  if idx.depot and (idx.depot<=idx.tbshop or idx.depot>=idx.buy) then return end
+  return table.concat(signature,"\n"),idx.depot~=nil
 end
 function T.near()
   local me=g_game.getLocalPlayer()
@@ -340,8 +350,12 @@ local function needed(s)
   return low
 end
 local function armRoute()
+  if route then
+    stop("Restock off")
+    if CaveBot.isOn() and CaveBot.setOff then CaveBot.setOff() end
+    return
+  end
   if job then return note("Stop trade first") end
-  if route then return stop("Restock off") end
   preview=nil
   if cfg.npc=="" or cfg.budget<=0 then return note("Set NPC & budget") end
   if Supply17.pauseArmed() then return note("Disable auto pause") end
@@ -353,10 +367,18 @@ local function armRoute()
   if not s then return note(err) end
   local low,why=needed(s)
   if low==nil then return note(why) end
-  local path=layout()
+  local path,withDepot=layout()
   if not path then return note("Check route") end
   lastFailure=nil
-  route={revision=s.revision,left=cfg.budget,path=path}
+  local depot
+  if withDepot then
+    if not owner() or owner()=="" then return note("Check character") end
+    if not Depot28 then return note("Update stash module") end
+    local msg
+    depot,msg=Depot28.prepare(parse(cfg.orders))
+    if not depot then return note(msg) end
+  elseif (cfg.cap28 or 0)>0 then return note("Add depot waypoint") end
+  route={revision=s.revision,left=cfg.budget,path=path,depot=depot,owner=owner()}
   paint()
   note("Ready for route")
 end
@@ -367,22 +389,60 @@ end
 local function action(kind)
   if not route then return fail(lastFailure or "Arm restock") end
   if layout()~=route.path then return fail("Route changed") end
+  if owner()~=route.owner then return fail("Character changed") end
+  if kind=="depot" then
+    if not route.depot or not route.trip or route.unloaded then return fail("Unexpected depot") end
+    if HuntPaused or not CaveBot.isOn() or g_game.getAttackingCreature() or Bags172.busy() or NPC.isTrading() then
+      return fail("Depot interrupted")
+    end
+    Inventory17.refresh()
+    local s=Inventory17.snapshot()
+    if not s or not s.equipment or route.revision~=s.revision then return fail("Bags changed") end
+    route.visit=route.visit or {}
+    local done,msg=Depot28.step(route.depot,route.visit,s)
+    if done==nil then return fail(msg) end
+    note(msg)
+    if not done then CaveBot.delay(200) return "retry" end
+    route.depotStatus=route.visit.batch.units.." out / "..route.visit.units.." in"
+    route.visit=nil route.unloaded=true
+    return true
+  end
   local s,why=snapshot(true)
   if not s or route.revision~=s.revision then return fail(why or "Bags changed") end
   if kind=="check" then
+    if route.trip then return fail("Incomplete town trip") end
     local low,msg=needed(s)
     if low==nil then return fail(msg) end
+    if (cfg.cap28 or 0)>0 then
+      if not s.freeCap then return fail("Capacity unavailable") end
+      if s.freeCap<=cfg.cap28 then low=true end
+    end
     if not low then note("Stock OK") return true end
-    if route.left<=0 then return fail("Budget used") end
+    if route.left<=0 and not route.depot then return fail("Budget used") end
     if not CaveBot.gotoLabel("TBShop") then return fail("Missing TBShop") end
     route.trip=true
-    note("Going to shop")
+    note(route.depot and "Going to depot" or "Going to shop")
     return true
   end
   if kind~="buy" or not route.trip then return fail("Check route first") end
+  if route.depot and not route.unloaded then return fail("Depot not visited") end
+  if (cfg.cap28 or 0)>0 and (not s.freeCap or s.freeCap<=cfg.cap28) and not job and not route.wait then
+    return fail("Still low capacity")
+  end
+  if route.depot and not job and not route.wait then
+    local stocked=true
+    for _,o in ipairs(route.depot.orders) do
+      if o.side=="buy" and (s.items[o.id] and s.items[o.id].total or 0)<o.n then stocked=false end
+    end
+    if stocked then route.done=true end
+  end
   if route.done then
     if NPC.isTrading() then NPC.closeTrade() end
-    route.done,route.wait,route.trip=nil,nil,nil
+    if (cfg.cap28 or 0)>0 and (not s.freeCap or s.freeCap<=cfg.cap28) then return fail("Still low capacity") end
+    for _,o in ipairs(parse(cfg.orders)) do
+      if o.side=="buy" and (s.items[o.id] and s.items[o.id].total or 0)<o.n then return fail("Stock below target") end
+    end
+    route.done,route.wait,route.trip,route.unloaded=nil,nil,nil,nil
     note("Return to hunt")
     return true
   end
@@ -438,6 +498,87 @@ UI.Button("Check route",function()safe(function()
   lines[#lines+1]="Walking paths and NPC access need a live check."
   show("Restock settings",lines)
 end)end)
+local function checkRoute()
+  local path,withDepot=layout()
+  if not path then return note("Check waypoint order") end
+  local orders,err=parse(cfg.orders)
+  if not orders then return note(err) end
+  if cfg.npc=="" or cfg.budget<=0 then return note("Set NPC & budget") end
+  local _,why=needed({items={}})
+  if why then return note(why) end
+  if not withDepot and (cfg.cap28 or 0)>0 then return note("Add depot waypoint") end
+  if withDepot then
+    local a,msg=Depot28.prepare(orders)
+    if not a then return note(msg) end
+  end
+  note(withDepot and "Depot route valid" or "Shop route valid")
+end
+local function limits()
+  edit("Return at low capacity",tostring(cfg.cap28 or 0),"Free capacity at hunt exit. 0 disables. Requires a depot waypoint.",function(t)
+    local n=tonumber(t:match("^%s*(%d+)%s*$"))
+    if not n or n>1000000 then return note("Check capacity") end
+    cfg.cap28=n note("Capacity saved")
+  end)
+end
+local function bank()
+    local me=g_game.getLocalPlayer()
+    local ok,value=pcall(function()return me and me.getBankBalance and me:getBankBalance()end)
+    return ok and type(value)=="number" and ("Bank  "..value) or "Bank unavailable"
+  end
+function T.summary()
+  return lastNote.."     |     "..(route and route.depotStatus or "Listed items only").."     |     "..bank()
+end
+function T.panel(add,wide)
+  local function unlocked(fn)
+    return function()
+      if route or job then return note("Disarm first") end
+      if not fn then return note("Module unavailable") end
+      fn()
+    end
+  end
+  add("  ROUTE") add("  DEPOT") add("  MERCHANT")
+  add(function()return route and "Restock ON" or "Restock OFF" end,function()safe(armRoute)end,
+      "Arm this session while paused. Click again to stop route automation.")
+  add("Depot stop",unlocked(Depot28 and Depot28.edit))
+  add("Orders and prices",function()OpenCards1914(9)end)
+  add("Check route",function()safe(checkRoute)end)
+  add("Deposit rules",unlocked(Depot28 and Depot28.editRules))
+  add(function()return cfg.npc~="" and cfg.npc or "Set merchant" end,function()OpenCards1914(9)end)
+  add("Supply limits",unlocked(Supply17 and Supply17.edit))
+  add(function()return "Return cap  "..((cfg.cap28 or 0)>0 and cfg.cap28 or "OFF") end,limits)
+  add(function()return "Budget  "..(route and route.left or cfg.budget).." gp" end,function()OpenCards1914(9)end)
+  if not wide then
+    add(function()return lastNote end)
+    add(function()return route and route.depotStatus or "Listed items only" end)
+    add(bank)
+  end
+  add("  SUPPLY") add("  HAVE  /  TARGET") add("  LOW  /  MAX PRICE")
+  local orders=parse(cfg.orders) or {}
+  local count=0
+  for _,o in ipairs(orders) do
+    if o.side=="buy" then
+      count=count+1
+      local id,goal,price=o.id,o.n,o.price
+      local function row()
+        local s=Inventory17 and Inventory17.snapshot()
+        return s and s.items[id],s
+      end
+      add(function()
+        local r=row()
+        return r and r.name and r.name~="" and r.name:sub(1,20) or "Item #"..id
+      end,nil,"Item #"..id)
+      add(function()
+        local r,s=row()
+        local n=r and r.total or 0
+        if not s then return "? / "..goal end
+        return n.." / "..goal..(n<=(Supply17 and Supply17.low and Supply17.low(id) or math.floor(goal/4)) and "  LOW" or "")
+      end)
+      add(function()return (Supply17 and Supply17.low and Supply17.low(id) or math.floor(goal/4)).." / "..price.." gp" end)
+    end
+  end
+  if count==0 then add("Add a buy order",function()OpenCards1914(9)end) end
+end
+UI.Button("Resupply dashboard",function()OpenCards1914(14)end)
 arm=UI.Button("Restock OFF",function()safe(armRoute)end)
 UI.Button("Shop guide",function()
   if OpenCards1914 and parse(cfg.orders) and OpenCards1914(9) then return end
@@ -456,6 +597,16 @@ paint()
 macro(250,function()
   safe(function()
     if preview and (now>=preview.expires or not NPC.isTrading()) then preview=nil note("Preview expired") end
+    if route and owner()~=route.owner then
+      stop("Character changed")
+      if CaveBot.setOff then CaveBot.setOff() end
+      return
+    end
+    if route and route.visit and (g_game.getAttackingCreature() or now>(route.visit.untilTime or now)) then
+      stop("Depot interrupted")
+      if CaveBot.setOff then CaveBot.setOff() end
+      return
+    end
     if route and CaveBot.isOn() then route.started=true end
     if route and (route.trip or route.started) and (HuntPaused or not CaveBot.isOn()) then return stop("Route stopped") end
     if job then tick() end

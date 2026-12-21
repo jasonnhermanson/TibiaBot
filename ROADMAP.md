@@ -58,6 +58,21 @@ The version numbers below are development milestones. A passing simulation is se
 | 1.9.22 | 366 catalog checklists, themed filters, endgame chapters and local resume | Simulated |
 | 1.9.23 | Quest Log recognition, map landmarks and puzzle diagrams | Simulated |
 | 1.9.24 | Chapter reader, Origins routes, offline atlas and Rare Loot | Simulated, live testing pending |
+| 1.9.25 | Dashboard refresh, regional search and per-character reading progress | Simulated, live testing pending |
+| 1.9.26 | Vocation crests, favorites, collapsible rail, XP and live combat | Simulated, live testing pending |
+| 1.9.27 | Smart inventory, Rare+ and coin bags, confirmed auto-sort sessions | Simulated, live testing pending |
+| 1.9.28 | Depot stop, withdrawal verification, capacity trigger and merchant top-up | Simulated, live testing pending |
+| 1.9.29 | Loot valuation | Live testing pending |
+| 1.9.30 | Spell builder | Live testing pending |
+| 1.9.31 | Druid support and ice | Live testing pending |
+| 1.9.32 | Sorcerer elemental rotation | Live testing pending |
+| 1.9.33 | Bestiary planner | Live testing pending |
+| 1.9.34 | Route map and inspector | Live testing pending |
+| 1.9.35 | Quest preparation | Live testing pending |
+| 1.9.36 | Boss and daily timers | Live testing pending |
+| 1.9.37 | Equipment planner | Live testing pending |
+| 1.9.38 | Hunt analytics | Live testing pending |
+| 1.9.39 | Origins live test preparation | Live testing pending |
 | 2.0 | Multi-client desktop application | Read-only prototype |
 
 ## 1.5 • Combat
@@ -72,7 +87,7 @@ The version numbers below are development milestones. A passing simulation is se
 
 ## Later milestones
 
-Dedicated Druid and Sorcerer modules are deferred until after inventory and supply management. Existing class presets remain available.
+Druid and Sorcerer now have optional dedicated controllers in Field Kit. Existing class presets remain available. Live Origins validation is pending.
 
 - **1.6** Implemented bounded retries, nearest-point selection and tool recording. Visual map editing and live transition testing remain open.
 - **1.7** Add resupply, depot and capacity management, protected gear, NPC sales and return routes. Preview any destructive exchange or forge operation first.

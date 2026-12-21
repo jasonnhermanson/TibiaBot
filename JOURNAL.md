@@ -1,5 +1,5 @@
-# 1.9.24
-See GUIDES_1.9.24.md for detailed guides and coverage. Earlier checklist reference follows.
+# 1.9.39
+See GUIDES_1.9.39.md for detailed guides and coverage. Earlier checklist reference follows.
 
 # Bot Journal and Origins journal • 1.9.23
 

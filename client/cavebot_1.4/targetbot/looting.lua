@@ -67,6 +67,12 @@ local function rarity(item)
   end
 end
 
+-- Read available metadata only. Never request a Look while sorting bags.
+function TargetBot.Looting.visibleTier(item)
+  local label=rarity(item)
+  return label and tiers[label],label
+end
+
 local function report(item, result)
   if readout then readout:setText(item:getId() .. " | " .. result) end
 end
@@ -412,6 +418,10 @@ TargetBot.Looting.lootContainer = function(lootContainers, source)
       local rank = tiers[label] or 0
       collect = (mode == 2 and rank == 2) or ((mode == 3 or mode == 4) and rank > 0)
              or ((mode == 1 or mode == 6) and rank >= 2)
+    end
+    if collect and FieldKit and FieldKit.allowLoot and not item:isContainer() then
+      local ok,allow=pcall(FieldKit.allowLoot,item,tiers[item.rareLabel or rarity(item)] or -1)
+      if ok and not allow then collect=false end
     end
     if item:isContainer() and not listed then
       nextContainer = item

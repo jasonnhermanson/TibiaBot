@@ -4,9 +4,16 @@ JournalPane < Panel
   anchors.left: parent.left
   anchors.right: parent.right
   anchors.bottom: foot.top
-  background-color: #292929
+  background-color: #0d1921
 
 JournalButton < Button
+  image-color: #ffffff00
+  background-color: #192f39
+  color: #dfebe9
+  $hover:
+    background-color: #265059
+  $pressed:
+    background-color: #32636a
   anchors.top: parent.top
   anchors.left: parent.left
 
@@ -15,7 +22,7 @@ JournalText < Label
   anchors.left: parent.left
   text-align: left
   phantom: true
-  color: #d9d9d9
+  color: #dce6e6
 
 JournalInput < TextEdit
   anchors.top: parent.top
@@ -25,8 +32,8 @@ JournalPanel < Panel
   anchors.top: parent.top
   anchors.left: parent.left
   border-width: 1
-  border-color: #696764
-  background-color: #3b3b3b
+  border-color: #304550
+  background-color: #132630
 
 JournalInk < Panel
   anchors.top: parent.top

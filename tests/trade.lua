@@ -103,3 +103,96 @@ click("Confirm / Stop") run(4)
 assert(#buys==8 and not Shop175.busy())
 click("Trade report") assert(report:find("Unconfirmed request"))
 print("PASS: live price limits, protected stack sales, reserves, manual confirmation, NPC batches, route budget and stop conditions")
+
+-- Round trip with a real stash planner, inventory scanner and merchant scheduler.
+rows[1].value="TBHunt"
+table.insert(rows,5,{action="restock",value="depot"})
+local owner="Alice"
+function me:getName()return owner end
+function getBack()end
+local lockerItem,boxItem,packItem=item(3100,1),item(3101,1),item(2854,1)
+local loot,keep,stock=item(889,15),item(890,8),item(268,80)
+local carried={pots,loot,keep}
+local stored={stock}
+function bag:getItems()return carried end
+function bag:getContainerItem()return packItem end
+function bag:getCapacity()return 20 end
+function bag:getItemsCount()return #carried end
+function bag:getSlotPosition(i)return {x=65535,y=65,z=i}end
+local locker={getName=function()return "Depot locker" end,getContainerItem=function()return lockerItem end,
+  getItems=function()return {boxItem} end}
+local box={getName=function()return "Depot box" end,getContainerItem=function()return boxItem end,
+  getItems=function()return stored end,getCapacity=function()return 20 end,getItemsCount=function()return #stored end,
+  getSlotPosition=function(_,i)return {x=65535,y=66,z=i}end}
+g_map={getTile=function(pos)
+  assert(pos.x==11 and pos.y==10 and pos.z==7)
+  return {getThings=function()return {lockerItem}end}
+end}
+function g_game.open(it)
+  assert(it==lockerItem or it==boxItem)
+  windows[#windows+1]=it==lockerItem and locker or box
+end
+function g_game.close(c)assert(table.remove(windows)==c)end
+local requests=0
+function g_game.move(it,pos,n)
+  requests=requests+1
+  if fail then return end
+  if pos.y==66 then
+    assert(it==loot and n==10)
+    loot.n=loot.n-n stored[#stored+1]=item(889,n)
+  else
+    assert(pos.y==65 and it==stock and n<=stock.n)
+    stock.n=stock.n-n pots.n=pots.n+n
+    if stock.n==0 then table.remove(stored,1) end
+  end
+end
+local function visit()
+  for i=1,50 do
+    local result=step("depot")
+    if result~="retry" then return result end
+    run(1)
+  end
+  error("depot never finished")
+end
+open=false walking=false pots.n=50
+input="11,10,7,3100/3101,2854" Depot28.edit()
+click("Deposit rules","889,5,3101")
+local function launch()
+  walking=false open=false windows={bag}
+  click("Restock OFF") assert(Shop175.armed(),status.text)
+  walking=true assert(step("check")==true,status.text)
+end
+launch()
+assert(visit()==true,status.text)
+assert(#windows==1 and pots.n==130 and loot.n==5 and keep.n==8 and requests==2)
+local count=#buys
+for i=1,20 do
+  local r=step("buy")
+  if r==true then break end
+  assert(r=="retry",status.text) run(2)
+end
+assert(pots.n==250 and #buys==count+2 and buys[#buys]==20 and not open and status.text=="Return to hunt")
+click("Restock OFF")
+-- An already stocked character with low free capacity takes the depot branch.
+storage.shop175.cap28=1000
+launch() assert(visit()==true)
+assert(step("buy")=="pause" and status.text=="Still low capacity" and #buys==count+2)
+storage.shop175.cap28=0
+pots.n=60 launch() assert(step("buy")=="pause" and not open)
+launch() owner="Bob" assert(step("depot")=="pause") owner="Alice"
+launch() p.x=55 assert(step("depot")=="pause" and #windows==1) p.x=10
+loot.n=15 fail=true launch()
+assert(visit()=="pause" and not StashBusy172() and requests==3,status.text)
+fail=false loot.n=5 stock.n=30 table.insert(stored,1,stock)
+launch() fail=true
+assert(visit()=="pause" and status.text=="Check withdrawal" and requests==4,status.text)
+fail=false launch() assert(step("depot")=="retry")
+combat=true run(1) combat=false assert(not Shop175.armed() and not StashBusy172())
+walking=false windows={bag}
+click("Deposit rules","268,0,3101") click("Restock OFF") assert(not Shop175.armed())
+click("Deposit rules","889,5,3101")
+click("Restock OFF") assert(Shop175.armed())
+walking=true assert(step("check")==true)
+stock.n=190 assert(visit()==true,status.text)
+assert(step("buy")==true and not open and pots.n==250 and #buys==count+2)
+print("PASS: locker, listed reserves, withdrawal, shortfall purchase, cap, full refill and fail-closed route")

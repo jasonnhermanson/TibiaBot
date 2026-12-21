@@ -280,6 +280,7 @@ function R.cast()
     end
     -- Between casts, use the shared heal cooldown instead of locking out offense.
   end
+  if FieldKit and FieldKit.running and FieldKit.running() then return report:setText("Field Kit active") end
   if ClassActions and ClassActions.active() then return report:setText("Actions in control") end
   local waving=WaveAim and (WaveAim.listOn() or (book.waveOn and spell(book.wave)))
   if not waving and (not book.attackOn or (#rotation==0 and not spell(book.attack))) then return report:setText("Heal ready") end

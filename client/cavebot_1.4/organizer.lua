@@ -1,14 +1,19 @@
--- Per-profile backpack rules. Only an explicitly previewed batch can move.
+-- Manual batches require preview. Automatic batches require a confirmed session.
 setDefaultTab("Main")
 local finish=HuntSection and HuntSection("Backpacks") or function()end
 local cfg=storage.bags172 or {routes={},locked=""}
 storage.bags172=cfg
-local categories={"Potions","Ammo","Equipment","Products","Valuables"}
+local categories={"Potions","Ammo","Equipment","Products","Valuables","Gold"}
 local routes,locked={},{}
-local preview,job
+local preview,job,watch
+local staged={}
+local function identity()
+  local me=g_game.getLocalPlayer()
+  return me and me.getName and me:getName()
+end
 local status=UI.Label("Preview first")
 local function stop(text)
-  job,preview=nil,nil
+  job,preview,watch=nil,nil,nil
   status:setText(text)
 end
 local function ids(text)
@@ -33,6 +38,7 @@ local function compile(settings)
     if not row or #row==1 then return nil,"Check "..name end
     if #row>0 then
       local dest=row[1]
+      if dest==storage.rareBag27 then return nil,"Rare+ bag reserved" end
       if dests[dest] then return nil,"Bag ID reused" end
       dests[dest]=true
       for i=2,#row do
@@ -54,9 +60,19 @@ local function apply(settings)
 end
 if not apply(cfg) then status:setText("Check saved IDs") end
 local B={}
-function B.busy()return job~=nil end
+function B.busy()return job~=nil or watch~=nil end
+local function tier(it)
+  local loot=TargetBot and TargetBot.Looting
+  if loot and loot.visibleTier then return loot.visibleTier(it) end
+end
+local function route(it)
+  if storage.rareBag27 and (tier(it) or 0)>=2 then
+    return {bag=storage.rareBag27,name="Rare+"}
+  end
+  return routes[it:getId()]
+end
 local function fixed(id)
-  if not valid or locked[id] then return true end
+  if not valid or locked[id] or (FieldKit and FieldKit.keep and FieldKit.keep(id)) then return true end
   for _,set in pairs(storage.rpSets or {}) do
     if type(set)=="table" and tonumber(set.weapon)==id then return true end
   end
@@ -78,7 +94,7 @@ function B.protected(id,stash)
   return false
 end
 local function edit(name,destination)
-  if job then return status:setText("Stop sorting first") end
+  if job or watch then return status:setText("Stop sorting first") end
   local text=name and cfg.routes[name] or ""
   if not name then text=cfg.locked end
   if destination then
@@ -89,7 +105,7 @@ local function edit(name,destination)
   UI.MultilineEditorWindow(text,{title=destination and (name.." to bag "..destination) or name or "Protected IDs",
     description=destination and "Item IDs only. Clear to remove this category." or name and "Destination bag ID first, then item IDs. Clear to remove." or
     "Item IDs to exclude from sorting and stash. Separate with commas or spaces."},function(value)
-    if job then return end
+    if job or watch then return end
     local nextCfg={routes={},locked=cfg.locked}
     for _,key in ipairs(categories) do nextCfg.routes[key]=cfg.routes[key] end
     if destination and value:find("%S") then value=destination..","..value end
@@ -116,6 +132,27 @@ local function windows()
     end
   end
   return list
+end
+function B.summary()
+  local me=g_game.getLocalPlayer()
+  if not me then return "Offline" end
+  local free,low,n=0,0,0
+  for _,b in ipairs(windows()) do
+    local slots=math.max(0,b.c:getCapacity()-b.c:getItemsCount())
+    n=n+1 free=free+slots
+    if slots<=2 then low=low+1 end
+  end
+  local cap=me.getFreeCapacity and tonumber(me:getFreeCapacity())
+  local text=n==0 and "No open bags" or free..(free==1 and " free slot" or " free slots")
+  if low>0 then text=text.." / "..low.." nearly full" end
+  if cap then text=text.." / "..(cap<100 and "LOW " or "")..math.floor(cap).." cap" end
+  return text
+end
+function B.rare(it) return (tier(it) or 0)>=2 end
+function B.immovable(it) return fixed(it:getId()) or B.rare(it) end
+function B.routed(it) return routes[it:getId()]~=nil end
+function B.toolLocked(it)
+  return job or watch or preview or (Shop175 and Shop175.busy()) or fixed(it:getId()) or B.rare(it)
 end
 local function describe(b)
   return b.c:getName().." ["..b.id.."]"
@@ -147,10 +184,13 @@ local function contentsReport()
   UI.MultilineEditorWindow(table.concat(lines,"\n"),{title="Open bag IDs and contents",
     description="Bag IDs in brackets. Locked blocks sorting and stash. Keep blocks stash."},function()end)
 end
-local function plan()
-  if job then return status:setText("Sorting active") end
-  stop("Preview first")
+local function plan(auto)
+  if job or (watch and not auto) then return status:setText("Sorting active") end
+  if not auto then stop("Preview first") end
   if not valid then return stop("Check rules") end
+  if storage.rareBag27 and not (TargetBot and TargetBot.Looting and TargetBot.Looting.visibleTier) then
+    return stop("Check Rare+ reader")
+  end
   local bags=windows()
   local lines,q,space={}, {},{}
   for _,b in ipairs(bags) do
@@ -161,7 +201,7 @@ local function plan()
   for _,b in ipairs(bags) do
     for _,it in ipairs(b.c:getItems()) do
       local id=it:getId()
-      local r=routes[id]
+      local r=route(it)
       if r and b.id~=r.bag then
         local to,reason
         for _,other in ipairs(bags) do
@@ -176,14 +216,20 @@ local function plan()
         local n=it:isStackable() and it:getCount() or 1
         if not reason then
           if #q>=100 then return stop("Over 100 stacks") end
-          q[#q+1]={src=b,dst=to,id=id,n=n,item=it}
+          q[#q+1]={src=b,dst=to,id=id,n=n,item=it,rule=r.name}
           space[to]=space[to]-1
         end
+        if auto and reason and reason~="protected" then return stop("Stopped: "..reason) end
         lines[#lines+1]=(reason and "Skip ("..reason..") " or "Move ")..n.." x "..id.."  "..describe(b).." -> "..r.name.." ["..r.bag.."]"
       end
     end
   end
-  if #q>0 then preview={q=q,index=1,expires=now+60000} end
+  if auto then
+    if #q>0 then job={q=q,index=1,owner=watch.owner}
+    else status:setText("Watching bags") end
+    return
+  end
+  if #q>0 then preview={q=q,index=1,expires=now+60000,owner=identity()} end
   status:setText(#q.." stacks ready")
   if OpenCards1914 and OpenCards1914(10,{title="Bag preview / "..#q.." moves",lines=lines}) then return end
   UI.MultilineEditorWindow(table.concat(lines,"\n"),{title="Preview • "..#q.." moves",
@@ -215,18 +261,24 @@ end
 local function tick()
   local why=allowed()
   if why then return stop(why) end
+  if job.owner~=identity() then return stop("Character changed") end
   local v=job.q[job.index]
   if not verify(v) or fixed(v.id) then return stop("Recheck bags") end
   local from,it=contents(v.src,v)
   local into=contents(v.dst,v)
   if v.deadline then
     if from==v.from-v.n and into==v.into+v.n then
-      if job.index==#job.q then return stop("Moved "..job.index) end
+      if job.index==#job.q then
+        if watch then status:setText("Sorted "..job.index) job=nil return end
+        return stop("Moved "..job.index)
+      end
       job.index=job.index+1
     elseif now>=v.deadline then return stop("Move unconfirmed") end
     return
   end
   if not it or it~=v.item then return stop("Stack changed") end
+  local rule=route(it)
+  if not rule or rule.name~=v.rule or rule.bag~=v.dst.id then return stop("Routing changed") end
   local dest=v.dst.c
   local slot=dest:getItemsCount()
   if slot>=dest:getCapacity() then return stop("Bag full") end
@@ -237,12 +289,62 @@ local function tick()
   g_game.move(it,pos,v.n)
 end
 local function start()
-  if job then return stop("Stopped") end
+  if job or watch then return stop("Stopped") end
   if not preview or now>=preview.expires then return stop("Preview first") end
   local why=allowed()
   if why then return stop(why) end
   job,preview=preview,nil
   status:setText("Sorting")
+end
+-- Session only. Never acquire newly opened bags or follow a changed page.
+local function unchanged(approved)
+  local current=windows()
+  if #approved~=#current then return false end
+  for _,a in ipairs(approved) do
+    local ok=false
+    for _,b in ipairs(current) do if same(a,b) then ok=true break end end
+    if not ok then return false end
+  end
+  return true
+end
+local function arm(bags,owner)
+  local why=allowed()
+  if why then return stop(why) end
+  if not owner or owner=="" or owner~=identity() or not unchanged(bags) then return stop("Recheck character and bags") end
+  if #bags<2 or not valid or not (next(routes) or storage.rareBag27) then return stop("Need bags and rules") end
+  local seen={}
+  for _,b in ipairs(bags) do
+    if seen[b.id] then return stop("Duplicate bag ID") end
+    seen[b.id]=true
+  end
+  if storage.rareBag27 and not seen[storage.rareBag27] then return stop("Open Rare+ bag") end
+  for _,r in pairs(routes) do if not seen[r.bag] then return stop("Open assigned bags") end end
+  preview=nil
+  watch={bags=bags,owner=owner,next=now}
+  status:setText("Watching bags")
+end
+local indicator=UI.Label("Bag space")
+local checkAt=0
+local function monitor()
+  if now>=checkAt then
+    checkAt=now+2000
+    local ok,line=pcall(B.summary)
+    indicator:setText(ok and line or "Bag space unavailable")
+    if indicator.setColor then
+      indicator:setColor(ok and (line:find("nearly full") or line:find("LOW")) and "#ffae88" or "#8edac8")
+    end
+  end
+  if watch then
+    local why=allowed()
+    if why then return stop(why) end
+    if watch.owner~=identity() or not unchanged(watch.bags) then return stop("Bags or character changed") end
+    if not job and now>=watch.next then
+      watch.next=now+2000
+      plan(true)
+    end
+  end
+  if job then tick()
+  elseif preview and now>=preview.expires then stop("Preview expired") end
 end
 local function run(f)
   if not pcall(f) then stop("Check bag API") end
@@ -255,10 +357,21 @@ for _,category in ipairs(categories) do
   local name=category
   UI.Button(name.." bag",function()edit(name)end)
 end
-macro(200,function()
-  if job then run(tick)
-  elseif preview and now>=preview.expires then stop("Preview expired") end
-end)
+UI.Button("Stop auto sort",function()stop("Stopped")end)
+if UI.Container then
+  pcall(function()
+    UI.Label("Stage item IDs for rules")
+    local tray=UI.Container(function(_,items)
+      staged={}
+      for _,it in ipairs(items or {}) do
+        local id=tonumber(it.id)
+        if id and id>=1 and id<=65535 then staged[id]=true end
+      end
+    end,true)
+    tray:setHeight(35)
+  end)
+end
+macro(200,function()run(monitor)end)
 -- Dashboard picker stores an explicit type ID. Never silently switch after a bag closes.
 local selected
 local function snapshot()
@@ -309,7 +422,7 @@ function B.controls(add)
   add("Bag IDs and contents",function()run(contentsReport)end)
   add("Protected IDs",B.editProtected)
   add("Preview bags",function()run(plan)end)
-  add(function()return job and "Stop sorting" or "Sort preview" end,function()run(start)end)
+  add(function()return (job or watch) and "Stop sorting" or "Sort preview" end,function()run(start)end)
   add(function()
     if job then return "Stack "..job.index.." of "..#job.q end
     if preview then return #preview.q.." stacks | "..math.max(0,math.ceil((preview.expires-now)/1000)).."s left" end
@@ -329,7 +442,7 @@ function B.browser(add,change,columns,keypad)
   end
   local function home()pick(nil)end
   local function commit(name,items,id)
-    if job then return change("Stop sorting first") end
+    if job or watch then return change("Stop sorting first") end
     if id then
       local bag=snapshot()[id]
       if not bag or bag.duplicate then return pick(nil,"Bag closed or duplicate. Select again.") end
@@ -353,9 +466,22 @@ function B.browser(add,change,columns,keypad)
         pick({id=id,category=category})
       end
       add(b.c:getName():sub(1,20).."  #"..id,selectBag,describe(b))
-      add(b.duplicate and "Duplicate ID" or (b.c:getCapacity()-b.c:getItemsCount()).." free slots")
+      local slots=b.c:getCapacity()-b.c:getItemsCount()
+      add(b.duplicate and "Duplicate ID" or slots..(slots==1 and " free slot" or " free slots"))
       if columns==3 then add(b.duplicate and "Resolve duplicate" or "Select this bag",selectBag) end
     end
+  end
+  local function rareDestination(id)
+    if job or watch then return change("Stop sorting first") end
+    if id then
+      local dest=snapshot()[id]
+      if not dest or dest.duplicate then return pick(nil,"Select a unique bag.") end
+      for _,r in pairs(routes) do if r.bag==id then return change("Bag ID reused") end end
+      if not (TargetBot and TargetBot.Looting and TargetBot.Looting.visibleTier) then return change("Update TargetBot looting first.") end
+    end
+    storage.rareBag27=id
+    stop("Saved")
+    pick(nil,id and "Rare+ bag saved. Preview moves first." or "Rare+ rule cleared.")
   end
   local function categoryRows(id)
     for _,key in ipairs(categories)do
@@ -363,25 +489,36 @@ function B.browser(add,change,columns,keypad)
       local data=ids(cfg.routes[cat] or "") or {}
       local function selectCat()pick({id=id,category=cat})end
       add(cat,selectCat)
-      add(data[1] and ("Bag #"..data[1].." / "..(#data-1).." items") or "Unassigned",selectCat)
+      add(data[1] and ("Bag #"..data[1].." / "..(#data-1)..(#data==2 and " item" or " items")) or "Unassigned",selectCat)
       if columns==3 then
         if data[1] then add("Remove rule",function()pick({remove=cat})end)
         else add(id and "Assign here" or "Choose bag",selectCat) end
       end
     end
+    add("Rare+",function()pick({category="Rare+",id=id})end)
+    add(storage.rareBag27 and ("Bag #"..storage.rareBag27) or "Unassigned")
+    if columns==3 then add(id and "Assign here" or "Choose bag",function()pick({category="Rare+",id=id})end) end
   end
   if not choice then
+    add(function()return watch and "Auto sort ON" or "Auto sort OFF" end,function()
+      if watch then stop("Stopped") return home() end
+      if job or watch then return change("Stop sorting first") end
+      pick({confirm=windows(),owner=identity(),rules=cfg,rare=storage.rareBag27})
+    end,"Review the open bags and rules. Paused hunting only.")
+    add("View items",function()pick({view=true})end)
+    if columns==3 then add("  INVENTORY") end
     add("  OPEN BAGS  ("..#order..")")
     add("Refresh bags",home)
     if columns==3 then add(function()return status:getText()end)end
     bagRows()
     add("  SORT RULES")
     add("Preview moves",function()run(plan)end)
-    if columns==3 then add(function()return job and "Stop sorting" or "Sort preview" end,function()run(start)end)end
+    if columns==3 then add(function()return (job or watch) and "Stop sorting" or "Sort preview" end,function()run(start)end)end
     categoryRows()
-    if columns==2 then add(function()return job and "Stop sorting" or "Sort preview" end,function()run(start)end) add(function()return status:getText()end)end
+    if columns==2 then add(function()return (job or watch) and "Stop sorting" or "Sort preview" end,function()run(start)end) add(function()return status:getText()end)end
     add("Protected IDs",B.editProtected)
     add("Bag contents",function()run(contentsReport)end)
+    if storage.rareBag27 then add("Remove Rare+",function()pick({category="Rare+",clear=true})end) end
     if columns==2 then
       for _,cat in ipairs(categories)do
         local name=cat
@@ -391,6 +528,55 @@ function B.browser(add,change,columns,keypad)
     return "Backpacks","Select an open bag, then a category. Open other bags separately and refresh."
   end
   local state=choice
+  if state.confirm then
+    add("Cancel",home)
+    add("Start auto sort",function()
+      if job or watch then return home() end
+      if state.rules~=cfg or state.rare~=storage.rareBag27 then return pick(nil,"Rules changed. Review again.") end
+      arm(state.confirm,state.owner)
+      pick(nil,status:getText())
+    end)
+    if columns==3 then add("  SESSION ONLY") end
+    for _,b in ipairs(state.confirm) do
+      add(describe(b))
+      add(b.c:getItemsCount().." / "..b.c:getCapacity().." slots")
+      if columns==3 then add("Open bag") end
+    end
+    for _,cat in ipairs(categories) do
+      local row=ids(cfg.routes[cat] or "") or {}
+      if row[1] then
+        add(cat) add("To #"..row[1],nil,cfg.routes[cat])
+        if columns==3 then add((#row-1).." IDs",nil,cfg.routes[cat]) end
+      end
+    end
+    if storage.rareBag27 then add("Rare+") add("To #"..storage.rareBag27) end
+    return "Confirm your bags","All listed bags can supply items. Close ground or depot bags. Combat stops sorting."
+  end
+  if state.view then
+    add("All bags",home) add("Refresh items",function()change(nil,true)end)
+    if columns==3 then add("  CONTENTS") end
+    for _,b in ipairs(windows()) do
+      add(describe(b),nil,describe(b),b.id)
+      add(b.c:getItemsCount().." / "..b.c:getCapacity().." slots")
+      if columns==3 then add((b.c:getCapacity()-b.c:getItemsCount()).." free") end
+      for _,it in ipairs(b.c:getItems()) do
+        local id=it:getId()
+        local count=it:isStackable() and it:getCount() or 1
+        local r=route(it)
+        local name=it.getName and it:getName() or ""
+        local mark=it:isContainer() and "Container" or fixed(id) and "Locked" or r and (r.name.." > "..r.bag) or "Unassigned"
+        add(count.." x #"..id,nil,name.." / "..mark,id)
+        if columns==3 then add(name~="" and name or "Item #"..id) end
+        add(mark)
+      end
+    end
+    return "Visible items","Snapshot of open bags. Refresh after moving items. Locked IDs stay in place."
+  end
+  if state.category=="Rare+" and (state.id or state.clear) then
+    add("Cancel",home)
+    add(state.clear and "Confirm removal" or "Save Rare+ bag",function()rareDestination(state.id)end)
+    return state.clear and "Remove Rare+?" or "Rare+ to #"..state.id,"Visible Rare or higher takes priority over ID rules. Locked items stay put."
+  end
   if state.remove then
     add("Cancel",home)
     add("Confirm removal",function()commit(state.remove,{})end)
@@ -444,13 +630,23 @@ function B.browser(add,change,columns,keypad)
     end)
   end
   add("Add by ID",manual)
+  if state.category=="Gold" then
+    add("Add coin IDs",function()
+      for _,id in ipairs({3031,3035,3043}) do state.ids[id]=true end
+      change()
+    end,"Gold, platinum and crystal coins. Check IDs before saving.")
+  end
+  if next(staged) then add("Add staged IDs",function()
+    for id in pairs(staged) do state.ids[id]=true end
+    change()
+  end) end
   for _,key in ipairs(options)do
     local id=key
     local name=names[id] or ""
     add((state.ids[id] and "[x] " or "")..(name~="" and name:sub(1,15).." " or "").."#"..id,function()
       state.ids[id]=not state.ids[id] or nil
       change(nil,true)
-    end,"Item "..id.." / "..(counts[id] or 0).." visible"..(fixed(id) and " / protected" or ""))
+    end,"Item "..id.." / "..(counts[id] or 0).." visible"..(fixed(id) and " / protected" or ""),id)
   end
   return state.category.."  >  "..describe(bag),"Check items from any open bag. Save rule keeps your choices. Preview before sorting."
 end

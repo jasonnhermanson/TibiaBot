@@ -1,5 +1,71 @@
 # Changelog
 
+## 1.9.39 • Origins live test preparation
+
+Open Main → Field Kit → Origins checks for a local startup report. CaveBot and TargetBot start off. Pause hunt immediately disarms Field Kit spells. Missing protection zone readings also disarm them. See [the test guide](LIVE_TEST.md).
+
+## 1.9.38 • Hunt analytics
+
+Open Hunt analytics to compare saved runs by name. Cycle XP, estimated net profit, kills and HP lost per hour. The time filter uses measured minutes. Click a row for a breakdown. Export CSV opens copyable text. Excluded incomplete measurements stay blank. The Field Kit overview now groups all ten tools and links to existing backpack and resupply screens.
+
+## 1.9.37 • Equipment planner
+
+Create up to three plans per vocation. Capture empty slots copies worn gear only into blank plan rows. Edit a slot to enter item ID, required level and price. Compare worn gear and open bag contents without equipping anything. Costs cover missing priced pieces. Check unknown prices and hidden bags separately.
+
+## 1.9.36 • Boss and daily timers
+
+Combine Collections boss cooldowns with custom rolling daily reminders. Log completion after claiming a reward. Reminders post once per due time per session in the Main Field Kit label. They require a client clock and do not claim rewards or infer server reset schedules.
+
+## 1.9.35 • Quest preparation
+
+Search all 390 guides by name or place. Pin a guide and open its walkthrough directly. Compare a saved packing list against visible inventory, one ID,quantity,label row per item. Reference notes are separate from your confirmed requirements. Landmark bearings are straight offsets. Selecting one opens TibiaMaps.
+
+## 1.9.34 • Route map and inspector
+
+Open Route_Map.html offline to inspect a local CaveBot file by floor, pan, zoom, append points and copy the edited text. Keep a backup. The in-client Route inspector flags missing labels, long gaps and invalid coordinates. Selecting a point opens TibiaMaps online. Neither tool executes or changes your active route.
+
+## 1.9.33 • Bestiary planner
+
+Search by creature, region or your hunt spots. Open goals sorts the smallest confirmed remaining counts first. Choose a creature, verify its count with the in-game tracker, then use Confirm kills. Selecting an area shows other creatures there. Skip done reuses the existing task and material exceptions. The regional lists are reference data, not verified Origins spawns.
+
+## 1.9.32 • Sorcerer elemental rotation
+
+Select Sorcerer and open its page. Configure monster,energy or monster,fire overrides and monster,hold exclusions. Unlisted targets follow Default. Cheap finisher uses the lowest mana single strike at the chosen target HP. The module uses your assignments and never assumes server resistances. The controller does not move the character.
+
+## 1.9.31 • Druid support and ice
+
+Select Druid, then open the Druid page. Configure exact ally names and thresholds, for example Alice,65. Enable Ally healing and arm Druid to prioritize the lowest eligible visible ally in range. The list is a whitelist, not automatic party detection. Turn Offense off for support only. Adjust ice rules and heal words to match Origins. Preview sends no spell.
+
+## 1.9.30 • Spell builder
+
+Use Spell builder to create up to 24 offensive rules in each of three presets per character and vocation. Select a row to change words, mana, cooldown, range, enemy count, target or HP floor. Move up changes priority. Imports copy the saved custom rotation into an empty preset. Enable the row, save, then arm Builder. Stop competing controllers first. Pausing stops this controller.
+
+## 1.9.29 • Loot valuation
+
+Use Loot values to enter item ID, price, weight in ounces, disposition and name. The opt-in gp/oz filter narrows existing loot choices. Unknown IDs, ungraded non-stackable gear and recognized Rare+ pass through. Keep protects the ID. Sell and stash label recommendations only. Analytics uses these prices when no session price exists. Rare sightings record observed candidates, not confirmed pickups.
+
+## 1.9.28
+
+- Added a resupply dashboard with live counts, low thresholds, unit price caps and remaining budget.
+- Added an optional depot waypoint, listed deposits, stackable supply withdrawals and a low capacity trigger. Merchant-only routes remain supported. See [Resupply](RESUPPLY.md).
+
+## 1.9.27
+
+- Added an item view, free space alerts and destination rules for coins and visible Rare+ items.
+- Added opt-in automatic sorting for a confirmed set of bags while hunting is paused. Manual preview and sorting remain available.
+- Protected recognized Rare+ items during stash, NPC sale eligibility checks and the Tools drop macro.
+
+## 1.9.26
+
+- Five illustrated vocation crests and navigation icons. The dashboard remembers the last section selected in the navigation rail.
+- Added five configurable shortcuts, level progress, current target health, spell status and the shared attack delay.
+
+## 1.9.25
+
+- Updated all eleven dashboard sections and the Bot Journal with a shared palette. Added quick links on wide screens.
+- Added regional filtering, location search, Focus and character-specific paragraph checks across 390 guides. Use Classic to access earlier quest tools.
+- Added a settings-preserving dashboard upgrade for the five standard profiles.
+
 ## 1.9.24
 
 - Read 366 catalog guides and 24 additional references. Resume a chapter without changing quest credit.

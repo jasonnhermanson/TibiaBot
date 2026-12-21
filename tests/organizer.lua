@@ -54,6 +54,8 @@ g_game={getLocalPlayer=function()return {}end,getContainers=function()return bag
   end
   error("missing")
  end}
+local stage
+UI.Container=function(cb)stage=cb return {setHeight=function()end}end
 dofile("client/cavebot_1.4/organizer.lua")
 dofile("client/cavebot_1.4/stash_fast.lua")
 local function set(key,text)buttons[key]() edit(text)end
@@ -98,7 +100,7 @@ assert(#src.items==2 and #dst.items==2 and moves==6)
 print("PASS: backpack preview, duplicate IDs, protected stash, changed stacks, combat, timeout and verified transfers")
 local controls={}
 Bags172.controls(function(label,click)controls[#controls+1]={label=label,click=click}end)
-assert(#controls==12)
+assert(#controls==13)
 controls[3].click() assert(status.text=="Pick bag first")
 controls[2].click() assert(controls[2].label():find("%[1%]"))
 controls[2].click() assert(controls[2].label():find("%[2%]"))
@@ -133,3 +135,53 @@ bags[7]=nil
 bags[2]=nil
 assert(view()["Refresh bags"] and moves==6)
 print("PASS: open bag selection, rules, keypad and duplicate/closed destinations")
+-- The same ID can have two distinct tiers. Only the rare instance gets
+-- redirected, and manual locks take precedence over both destinations.
+local owner="Alice"
+g_game.getLocalPlayer=function()return {getName=function()return owner end,getFreeCapacity=function()return 59 end} end
+TargetBot={isOn=function()return false end,Looting={visibleTier=function(it)return it.tier end}}
+bags[2]=dst
+local rare,gold=bag(7,{}),bag(8,{})
+bags[7],bags[8]=rare,gold
+Bags172.resetPicker()
+view()["Backpack  #7"]() view()["Rare+"]() view()["Save Rare+ bag"]()
+assert(storage.rareBag27==7)
+set("Equipment bag","7,100") assert(status.text=="Rare+ bag reserved")
+view()["Backpack  #8"]() view().Gold() view()["Add coin IDs"]() view()["Save rule (3)"]()
+assert(storage.bags172.routes.Gold=="8,3031,3035,3043")
+stage(nil,{{id=222},{id=222}})
+view()["Backpack  #2"]() view().Potions() view()["Add staged IDs"]() view()["Save rule (5)"]()
+assert(storage.bags172.routes.Potions:find("222"))
+local roll,plain,lock,coins=item(40),item(40),item(41),item(3031,97)
+roll.tier=2 lock.tier=4
+src.items={roll,plain,lock,coins}
+view()["View items"]()
+assert(view()["Rare+ > 7"] and view()["Locked"] and view()["Gold > 8"])
+view()["All bags"]()
+local before=moves
+local function arm()
+  view()["Auto sort OFF"]()
+  assert(not Bags172.busy())
+  view()["Start auto sort"]()
+end
+rare.cap=0
+assert(Bags172.summary():find("nearly full") and Bags172.summary():find("LOW"))
+arm() run(1)
+assert(moves==before and not Bags172.busy() and status.text:find("no free slot"))
+rare.cap=10
+arm() assert(Bags172.busy()) run(9)
+assert(moves==before+3 and rare.items[1]==roll and dst.items[#dst.items]==plain and gold.items[1]==coins)
+assert(src.items[1]==lock and Bags172.busy())
+src.items[2]=item(222)
+run(12) assert(moves==before+4 and #src.items==1)
+combat=true run(1) combat=false assert(not Bags172.busy())
+arm() owner="Bob" run(1) assert(not Bags172.busy())
+arm() bags[8]=nil run(1) assert(not Bags172.busy())
+bags[8]=gold
+arm() view()["Auto sort ON"]() assert(not Bags172.busy())
+src.items[2]=item(40)
+preview() sort() src.items[2].tier=3 run(1)
+assert(status.text=="Routing changed" and moves==before+4)
+view()["Remove Rare+"]() view()["Confirm removal"]()
+assert(not storage.rareBag27)
+print("PASS: automatic sorting, visible tiers, coins, staged IDs, locks, capacity, stop and owner guards")

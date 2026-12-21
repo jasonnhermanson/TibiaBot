@@ -101,6 +101,8 @@ dofile("/cavebot/depositer.lua")
 dofile("/cavebot/supply.lua")
 -- main cavebot file, must be last
 dofile("/cavebot/cavebot.lua")
+-- A restored configuration must not resume a hunt during test startup.
+if CaveBot.isOn and CaveBot.isOn() then CaveBot.setOff() end
 CaveBot.Recorder.panel()
 
 setDefaultTab(targetingTab)
@@ -116,6 +118,8 @@ dofile("/targetbot/looting.lua")
 dofile("/targetbot/walking.lua")
 -- main targetbot file, must be last
 dofile("/targetbot/target.lua")
+-- A restored configuration must not resume a hunt during test startup.
+if TargetBot.isOn and TargetBot.isOn() then TargetBot.setOff() end
 dofile("/classes/aim.lua")
 dofile("/classes/rookstayer.lua")
 

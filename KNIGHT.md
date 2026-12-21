@@ -1,8 +1,8 @@
-# Knight • 1.9.24
+# Knight • 1.9.39
 
 ## Install
 
-Follow the [profile setup](MULTICLIENT.md) for 1.9.24_Knight_03. Back up existing storage and routes before upgrading.
+Follow the [profile setup](MULTICLIENT.md) for 1.9.39_Knight_03. Back up existing storage and routes before upgrading.
 
 ## First hunt
 

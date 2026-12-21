@@ -1,5 +1,5 @@
 -- main tab
-VERSION = "1.9.24"
+VERSION = "1.9.39"
 setDefaultTab("Main")
 
 UI.Label("Config version: " .. VERSION)

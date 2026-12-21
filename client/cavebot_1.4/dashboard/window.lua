@@ -6,7 +6,7 @@ local window,style,nav,cells,items,tooltips
 local page,tab,rows=1,1,8
 local columns=2
 local role,message,stage,active
-local journal,launchJournal,journalError
+local journal,launchJournal,journalError,reader,legacy
 local titles={"Overview","Combat","Equipment","Targeting","Navigation","Inventory","Collections","Analytics","Settings","Backpacks","Game Interface"}
 local hints={
   "Start both uses the selected Cave and Target profiles. Pause leaves HP and Tools alone.",
@@ -21,6 +21,11 @@ local hints={
   "Pick an open bag, assign item IDs, then preview before sorting.",
   "Open the original game controls. Numbers follow the grid below Store."
 }
+local artRoot="/bot/cavebot_1.4/dashboard/art/"
+local editing=false
+local function railWidth(width)
+  return cfg.fold26 and 56 or math.min(205,math.max(126,math.floor(width*.27)))
+end
 local summary
 local status
 local function text(w,s)
@@ -50,7 +55,7 @@ local function hide()
   tell("Dashboard closed")
 end
 local function fallback()
-  journal=nil
+  journal,reader,legacy=nil,nil,nil
   active=false
   if window then
     pcall(function()window:hide()end)
@@ -70,15 +75,25 @@ local function resize()
   window:setHeight(height)
   assert(window:getWidth()>=540 and window:getHeight()>=430,"Window too small")
   columns=width>=790 and 3 or 2
-  local colWidth=math.floor((width-math.min(205,math.floor(width*.27))-70)/columns)
+  local colWidth=math.floor((width-railWidth(width)-70)/columns)
   window.body.colA:setWidth(colWidth)
   window.body.colC:setWidth(columns==3 and colWidth or 0)
   local full=height>=600
-  window.menuTitle:setWidth(math.min(205,math.max(126,math.floor(width*0.27))))
+  window.menuTitle:setWidth(railWidth(width))
+  text(window.menuTitle,cfg.fold26 and ">>" or "Sections     <<")
   window.healthFrame:setHeight(full and 113 or 0)
-  for _,key in ipairs({"healthFrame","healthTitle","hpCaption","hpTrack","hpFill","hpValue","mpCaption","mpTrack","mpFill","mpValue",
+  for _,key in ipairs({"healthFrame","crest","xpCaption","xpTrack","xpFill","xpValue","healthTitle","hpCaption","hpTrack","hpFill","hpValue","mpCaption","mpTrack","mpFill","mpValue",
     "sessionFrame","sessionTitle","sessionTime","sessionXp","sessionGold"}) do
-    if full then window[key]:show() else window[key]:hide() end
+    if full and not (cfg.fold26 and key:match("^session")) then window[key]:show() else window[key]:hide() end
+  end
+  if window.panorama and window.panorama.setImageSource then
+    pcall(function()
+      window.panorama:setImageSource("/bot/cavebot_1.4/dashboard/skyline.png")
+      window.panorama:setVisible(full)
+      for _,bar in ipairs({window.hpTrack,window.mpTrack,window.xpTrack}) do
+        bar:setMarginRight(math.floor(width*(width<690 and .17 or .26)))
+      end
+    end)
   end
   local space=height-198-(full and 113 or 0)
   rows=math.min(8,math.floor(space/29))
@@ -95,8 +110,8 @@ local function commands()
   assert(HuntCommands191,"Load control.lua")
   return HuntCommands191
 end
-local function add(caption,run,tip)
-  items[#items+1]={caption=caption,run=run,tip=tip}
+local function add(caption,run,tip,icon)
+  items[#items+1]={caption=caption,run=run,tip=tip,icon=icon}
 end
 local function mirror(w)
   local styleName=w.getStyleName and w:getStyleName() or ""
@@ -117,6 +132,21 @@ local function mirror(w)
   end,click,tip)
 end
 -- Dashboard reads engine state only. Never call cast, pathfinding or route actions here.
+local function spellState()
+  if FieldKit and FieldKit.running and FieldKit.running() then return FieldKit.status() end
+  local actions=ClassActions and ClassActions.active()
+  local rook=Rookstayer and Rookstayer.active()
+  local reason=actions and ClassActions.spellStatus() or (rook and Rookstayer.spellStatus())
+  if not reason and Combat15 then
+    reason=Combat15.reason()
+    if not reason then
+      if WaveAim and WaveAim.listOn() then reason=WaveAim.spellStatus()
+      elseif Knight and Knight.active() then reason=Knight.spellStatus()
+      elseif Combat15.spellStatus then reason=Combat15.spellStatus() end
+    end
+  end
+  return reason
+end
 local function liveStatus()
   local warn,ok,off="#ffcf78","#87e7d9","#ff9999"
   if not g_game.getLocalPlayer() then return "Offline",off end
@@ -142,16 +172,7 @@ local function liveStatus()
   if isInPz and isInPz() then return route.." | Targeting in protection zone",warn end
   local state=TargetBot.readStatus and TargetBot.readStatus() or "Targeting on"
   if state=="Check list" then return route.." | Check target profile",off end
-  local actions=ClassActions and ClassActions.active()
-  local reason=actions and ClassActions.spellStatus() or (rook and Rookstayer.spellStatus())
-  if not reason and Combat15 then
-    reason=Combat15.reason()
-    if not reason then
-      if WaveAim and WaveAim.listOn() then reason=WaveAim.spellStatus()
-      elseif Knight and Knight.active() then reason=Knight.spellStatus()
-      elseif Combat15.spellStatus then reason=Combat15.spellStatus() end
-    end
-  end
+  local reason=spellState()
   if reason=="Mana reserve" or reason=="No mana" then
     return route.." | Spells waiting for MP "..mp.."%"..(reason=="Mana reserve" and (" | Need above "..cfg.book.reserve.."%") or ""),warn
   end
@@ -382,6 +403,7 @@ local function shopList()
     return items[#items]
   end
   sheetPage("NPC orders","Select an order or create one. Inventory has Preview and Confirm.",function()
+    if Shop175.panel then add("Resupply and depot",function()OpenCards1914(14)end) end
     add("How to trade",function()
       sheetPage("Trading steps","Orders are local. Only Confirm / Stop or an armed route can trade.",function()
         add("All orders",shopList)
@@ -1072,6 +1094,35 @@ renderSheet=function()
       for _,w in ipairs(sections["Rarity / Forge"] or {})do mirror(w) end
       if #items==0 then add("Main > Rarity / Forge") end
     end)
+  elseif sheet.section==15 then
+    local report=sheet.report
+    sheetPage(report.title,report.hint,function()
+      report.draw(add,rowText,columns,rows)
+    end)
+  elseif sheet.section==14 then
+    sheetPage("Resupply and depot","Configure while paused. Check the route, arm Restock, then start at TBHunt.",function()
+      sheet.grid=true
+      if columns==3 then
+        Shop175.panel(add,true)
+        if rows>=7 then sheet.pin=15 end
+        return
+      end
+      local cells={}
+      Shop175.panel(function(title,cb,tip) cells[#cells+1]={title,cb,tip} end)
+      local function emit(i)
+        local v=cells[i]
+        if v then add(v[1],v[2],v[3]) end
+      end
+      for i=1,3 do
+        emit(i) emit(i+12)
+        emit(i+3) emit(i+6)
+        emit(i+9) add("")
+      end
+      for i=19,#cells,3 do
+        emit(i) emit(i+1)
+        if cells[i+2] then add("Low / max price") emit(i+2) end
+      end
+    end)
   elseif sheet.section==9 then shopList()
   else
     local report=sheet.report
@@ -1082,6 +1133,21 @@ renderSheet=function()
 end
 
 local journalVersion,journalTitle,journalHint
+local function targetLine()
+  local target=g_game.getAttackingCreature and g_game.getAttackingCreature()
+  if not target then return "No target" end
+  local hp=target.getHealthPercent and target:getHealthPercent()
+  return target:getName()..(hp and ("   "..hp.."%") or "")
+end
+local function spellLine()
+  local status=spellState()
+  return status or "No active rotation"
+end
+local function lockLine()
+  local lock=Combat15 and Combat15.lockRemaining and Combat15.lockRemaining()
+  if not lock then return "Attack timer unavailable" end
+  return lock>0 and string.format("Attack lock   %.1f s",lock/1000) or "Attack lock clear"
+end
 local function build()
   items={}
   local sections,selected=DashboardSections191()
@@ -1112,28 +1178,68 @@ local function build()
   end
   if tab==12 then renderSheet()
   elseif tab==1 then
+    local grouped=columns==3 and rows==8
+    local links={
+      {"Quest journal",function()OpenCards1914(1)end},
+      {"Grizzly Tasks",function()OpenCards1914(4)end},
+      {"Bosses",function()OpenCards1914(3)end},
+      {"Outfit Materials",function()OpenCards1914(5)end}
+    }
+    for _,i in ipairs({10,2,3,4,5,6,7,8,9,11}) do
+      local dest=i
+      links[#links+1]={titles[i],function()open(dest)end}
+    end
+    cfg.pins26=cfg.pins26 or {1,2,3,4,5}
+    if editing then
+      add("Done",function()editing=false page=1 build()end)
+      add("Reset favorites",function()cfg.pins26={1,2,3,4,5} build()end)
+      for i,v in ipairs(links) do
+        local id,pos=i,nil
+        for j,pin in ipairs(cfg.pins26) do if pin==id then pos=j end end
+        add((pos and "[x] " or "[ ] ")..v[1],function()
+          if pos then table.remove(cfg.pins26,pos)
+          elseif #cfg.pins26<5 then table.insert(cfg.pins26,id)
+          else message="Five favorites saved. Remove one before adding another." return end
+          build()
+        end)
+      end
+      return
+    end
+    local function windowControls()
+      add(function()return DashboardIsCompact191() and "Restore sidebar" or "Compact sidebar" end,function()
+        if not DashboardIsCompact191() and countLinks()==0 then
+          message="No sidebar links. Keep the original controls visible."
+          return
+        end
+        DashboardCompact191(not DashboardIsCompact191())
+      end,"Hide section headers in Main. Restore sidebar remains accessible.")
+      add("Check window",function()
+        local size=window:getWidth().." x "..window:getHeight()
+        tell("UI OK "..size)
+        local linked=countLinks()
+        message=size.." | "..linked.." sidebar callbacks | "..(window.setPosition and "Position API present" or "Default position")
+        if linked==0 then message=size.." | No sidebar callbacks found. Keep the sidebar open." end
+      end)
+      add("Center window",function()cfg.x,cfg.y=nil,nil resize()end)
+    end
+    if grouped then add("  HUNT") end
     add("Start both",function()commands().start()end,"Start the selected route and targeting profile.")
     add("Target only",function()commands().target()end,"Stop the route and enable targeting.")
     add(aim,toggle,"Toggle TargetBot without changing the route.")
     add(function()return "Cave"..flag(CaveBot.isOn())end)
-    add(function()return "HP "..math.floor(hppercent()).."%    MP "..math.floor(manapercent()).."%"end)
     add(function()return Supply17 and Supply17.dashboardStatus() or "No supplies" end)
-    stats()
-    add(function()return DashboardIsCompact191() and "Restore sidebar" or "Compact sidebar" end,function()
-      if not DashboardIsCompact191() and countLinks()==0 then
-        message="No sidebar links. Keep the original controls visible."
-        return
-      end
-      DashboardCompact191(not DashboardIsCompact191())
-    end,"Hide section headers in Main. Restore sidebar remains accessible.")
-    add("Check window",function()
-      local size=window:getWidth().." x "..window:getHeight()
-      tell("UI OK "..size)
-      local linked=countLinks()
-      message=size.." | "..linked.." sidebar callbacks | "..(window.setPosition and "Position API present" or "Default position")
-      if linked==0 then message=size.." | No sidebar callbacks found. Keep the sidebar open." end
-    end)
-    add("Center window",function()cfg.x,cfg.y=nil,nil resize()end)
+    if grouped then if FieldKit then add("Field Kit",FieldKit.home) else add("") end add("") add("  FAVORITES") else windowControls() end
+    for i=1,5 do
+      local v=links[cfg.pins26[i]]
+      if v then add(v[1],v[2]) elseif grouped then add("") end
+    end
+    add("Edit favorites",function()editing=true page=1 build()end)
+    if grouped then add("") add("  LIVE COMBAT") end
+    add(targetLine,nil,"Current target and remaining health")
+    add(spellLine,nil,"Active spell controller status")
+    add(lockLine,nil,"Shared attack delay. Individual cooldowns and healing still apply.")
+    if grouped then add("  WINDOW") elseif window:getHeight()<600 or cfg.fold26 then stats() end
+    if grouped then windowControls() end
   elseif tab==2 then
     if selected=="Rookstayer" then
       section(selected,1,12)
@@ -1174,6 +1280,7 @@ local function build()
     add(function()return "Waypoints "..CaveBot.actionList:getChildCount()end)
     section("Recorder")
   elseif tab==6 then
+    if Shop175 and Shop175.panel then add("Resupply and depot",function()OpenCards1914(14)end) end
     add("NPC shop cards",function()OpenCards1914(9)end)
 
     for _,k in ipairs({"Inventory","Supplies","Backpacks","Stash","NPC trade"}) do section(k) end
@@ -1182,7 +1289,7 @@ local function build()
     if c and c.library and not classic then
       local d=c.library()
       journalVersion=c.version()
-      journalTitle="Collections    /    1.9.24"
+      journalTitle="Collections    /    1.9.39"
       journalHint="Choose a section. Green checks indicate recorded completions."
       if not d then add("Waiting for login") return end
       local p=d.p
@@ -1239,6 +1346,17 @@ local function build()
   end
 end
 local function meters()
+  local me=g_game.getLocalPlayer()
+  local name=me and me.getName and me:getName() or role or "Character"
+  local level=me and me.getLevel and me:getLevel()
+  text(window.healthTitle,name..(level and ("     /     Level "..level) or ""))
+  local xp=me and me.getLevelPercent and tonumber(me:getLevelPercent())
+  if xp then xp=math.min(100,math.max(0,math.floor(xp))) end
+  text(window.xpValue,xp and xp.."%" or "Unavailable")
+  if xp and xp>0 and window.xpTrack:isVisible() then
+    window.xpFill:setWidth(math.max(1,math.floor((window.xpTrack:getWidth() or 0)*xp/100)))
+    window.xpFill:show()
+  else window.xpFill:hide() end
   for _,key in ipairs({"hp","mp"}) do
     local value=math.max(0,math.min(100,math.floor(key=="hp" and hppercent() or manapercent())))
     local track,fill=window[key.."Track"],window[key.."Fill"]
@@ -1301,7 +1419,23 @@ local function draw()
   local pages=pageCount()
   page=math.max(1,math.min(page,pages))
   text(window.actionTitle,(tab==12 and sheet.title or tab==7 and journalTitle or titles[tab]).."    "..page.." / "..pages)
-  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.24") or titles[tab]))
+  text(window.headline,(role or "Main").."   /   "..(tab==12 and (sheet.section==10 and not sheet.report and "Backpacks" or "TibiaBot 1.9.39") or titles[tab]))
+  if tab==12 and sheet.section==14 and columns==3 then
+    text(window.headline,Shop175.summary())
+    window.headline:setColor("#edcc8d")
+  elseif tab==12 and sheet.section==10 and Bags172 and Bags172.summary then
+    local ok,line=pcall(Bags172.summary)
+    if ok then
+      text(window.headline,line)
+      window.headline:setColor((line:find("LOW") or line:find("nearly full")) and "#ffae88" or "#90dfc6")
+    end
+  else window.headline:setColor("#edcc8d") end
+  if window.crest.setImageSource and window.crestRole~=role then
+    pcall(function()
+      window.crest:setImageSource(artRoot..role..".png")
+      window.crestRole=role
+    end)
+  end
   pcall(meters)
   local ok,line,color=pcall(liveStatus)
   if not ok then line,color="Hunt status unavailable","#ff9999" end
@@ -1312,7 +1446,12 @@ local function draw()
   for i,n in ipairs(nav) do
     n:setColor(i==tab and "#ffe1a0" or "#dfebe9")
     if n.setBorderColor then pcall(function()n:setBorderColor(i==tab and "#e6b969" or "#415b62")end) end
-    text(n,(i==tab and ">  " or "")..titles[i])
+    if n.setBackgroundColor then n:setBackgroundColor(i==tab and "#354036" or "#132630") end
+    local icon=n.badge26
+    if icon then
+      if cfg.fold26 or window.menuTitle:getWidth()>=165 then icon:show() else icon:hide() end
+    end
+    text(n,cfg.fold26 and (icon and "" or titles[i]:sub(1,3)) or titles[i])
   end
   for i,c in ipairs(cells) do
     local row=(i-1)%8+1
@@ -1322,6 +1461,18 @@ local function draw()
     else
       local title=type(item.caption)=="function" and item.caption() or item.caption
       title=tostring(title or "")
+      if c.icon27 then c.icon27:hide() end
+      if item.icon and c.getWidth and (c:getWidth() or 0)>=146 then
+        pcall(function()
+          if g_things and g_things.isValidDatId and not g_things.isValidDatId(item.icon,0) then return end
+          c.icon27=c.icon27 or UI.createWidget("BagIcon27",c)
+          if c.icon27:setItemId(item.icon)~=false then
+            c.icon27:show()
+            local n=math.floor((c:getWidth()-56)/7)
+            title="    "..(#title>n and (title:sub(1,n-2).."..") or title)
+          end
+        end)
+      end
       text(c,title)
       c:setEnabled(item.run~=nil)
       local color=title:match(" ON$") and "#88ed9d" or title:match(" OFF$") and "#ff9999"
@@ -1329,7 +1480,7 @@ local function draw()
       if title:sub(1,3)=="[x]" then color="#82dea2"
       elseif tab==12 and title:find("%d+/%d+") then color="#f2cd88" end
       if tab==12 and title:find("^Level ") then color="#a4d6fe" end
-      if (tab==7 or tab==12) and title:sub(1,2)=="  " then
+      if (tab==1 or tab==7 or tab==12) and title:sub(1,2)=="  " then
         color=title:find("02    ") and "#8fdbbd" or title:find("03    ") and "#c5a5ec" or "#e6c182"
       end
       if tab==12 and sheet.focus==title then color="#8ee2bf" end
@@ -1341,6 +1492,20 @@ local function draw()
         color="#ffe2a4"
         if c.setBorderColor then pcall(function()c:setBorderColor("#c79e5d")end) end
       end
+      if c.setBackgroundColor then
+        c:setBackgroundColor(not item.run and "#10232b" or title:match(" ON$") and "#163832"
+          or title:match(" OFF$") and "#36252c" or "#192f39")
+        if not item.run and c.setBorderColor then c:setBorderColor("#10232b") end
+      end
+      if tab==12 and sheet.section==14 and title:match(" LOW$") then color="#ffad83" end
+      if (tab==1 or tab==12 and (sheet.section==14 or sheet.section==15)) and title:match("^  ") then
+        color="#edcc8d"
+        if c.setBackgroundColor then c:setBackgroundColor("#1e3740") end
+      elseif tab==1 and title=="Start both" then
+        color="#b0ffe3"
+        if c.setBackgroundColor then c:setBackgroundColor("#195448") end
+      elseif tab==1 and item.caption==targetLine then color="#edcc8d"
+      elseif tab==1 and item.caption==spellLine then color="#8edac8" end
       c:setColor(color)
       local tip=item.tip or (title.." | "..(tab==12 and sheet.hint or hints[tab]))
       if c.setTooltip and tooltips[i]~=tip then
@@ -1369,15 +1534,21 @@ local function bind()
   for i,title in ipairs(titles) do
     local n=UI.createWidget("HuntNav191",window.rail)
     nav[i]=n
+    pcall(function()
+      local badge=UI.createWidget("HuntIcon26",n)
+      if badge:setImageSource(artRoot..i..".png")~=false then n.badge26=badge end
+    end)
     local index=i
     n.onClick=function()
+      editing=false
+      cfg.last26=index
       if index==7 then classic=false end
       if index==7 and Collections18 and Collections18.resetView then Collections18.resetView() end
       page,tab,message=1,index,nil
       stage="section"
       if pcall(build) then safeDraw() else fallback() end
     end
-    if n.setTooltip then n:setTooltip(hints[i]) end
+    if n.setTooltip then n:setTooltip(title.."  /  "..hints[i]) end
   end
   for i=1,24 do
     local c=UI.createWidget("HuntCell191",i<=8 and window.body.colA or i<=16 and window.body.colB or window.body.colC)
@@ -1395,6 +1566,11 @@ local function bind()
   end
   window.prevPage.onClick=function()turn(-1)end
   window.nextPage.onClick=function()turn(1)end
+  window.menuTitle.onClick=function()
+    cfg.fold26=not cfg.fold26
+    page=1
+    resize() build() safeDraw()
+  end
   window.dismiss.onClick=hide
   window.onEscape=hide
   window.stopHunt.onClick=function()
@@ -1413,10 +1589,12 @@ launchJournal=function(section,report)
   journalError="Check collections.lua"
   if not (Collections18 and Collections18.library) then return false end
   local ok,why=pcall(function()
+    journal=legacy
     if not journal then
       if not Journal1912 then dofile("/dashboard/journal.lua") end
       journal=Journal1912(window,function()page,message=1,nil build() safeDraw() end)
     end
+    legacy=journal
     journal.open(section,report)
   end)
   if not ok and journal then journal.close() end
@@ -1427,6 +1605,7 @@ launchJournal=function(section,report)
   return ok and journal and journal.visible
 end
 open=function(initial)
+  editing=false
   if journal then journal.close() end
   if not style then
     stage="style"
@@ -1453,15 +1632,30 @@ open=function(initial)
   if tab==11 then text(status,"Dashboard open") else tell("Dashboard open") end
 end
 UI.Button("Open Dashboard",function()
-  if not pcall(open) then fallback() end
+  if not pcall(open,titles[cfg.last26] and cfg.last26 or 1) then fallback() end
 end)
 function OpenCards1914(section,report)
   if not pcall(open,(section==9 or report and report.shop) and 6 or 1) then fallback() return false end
-  if section==13 or section==9 or section==10 or section==1 or section==3 or section==4 or section==5 then
+  if section==15 or section==14 or section==13 or section==9 or section==10 or section==1 or section==3 or section==4 or section==5 then
     sheet={section=section,report=report,owner=Collections18 and Collections18.stashOwner()}
     tab,page,message=12,1,nil
     local ok,err=pcall(build)
-    if ok then safeDraw() return true end
+    if ok then
+      safeDraw()
+      if section==1 and (not report or report.guide) and active then
+        local ready=pcall(function()
+          if not QuestReader25 then dofile("/dashboard/reader.lua") end
+          reader=reader or QuestReader25(window,function(home)
+            if home then tab,page,cfg.last26=1,1,1 end
+            message=nil build() safeDraw()
+          end)
+          reader.open(role,report and report.guide)
+          journal=reader
+        end)
+        if not ready and reader then reader.close() end
+      end
+      return true
+    end
     tab=1 build() message=tostring(err):sub(-65) safeDraw() return false
   end
   if launchJournal(section,report) then return true end

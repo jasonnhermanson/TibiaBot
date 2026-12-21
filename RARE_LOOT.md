@@ -1,5 +1,5 @@
-# TibiaBot 1.9.24 • Rare loot
-Close Origins and back up your profile. For an existing 1.9.24 profile, replace only targetbot/looting.lua. For a clean Knight install, extract the full Knight folder under bot. Keep your existing profile name when patching. Do not load a second copy of the script.
+# TibiaBot 1.9.39 • Rare loot
+Close Origins and back up your profile. For an existing 1.9.39 profile, replace only targetbot/looting.lua. For a clean Knight install, extract the full Knight folder under bot. Keep your existing profile name when patching. Do not load a second copy of the script.
 
 1. Select your Target profile and enable TargetBot. Allow looting on the monster rule.
 2. Under Target → Containers for loot, add your destination backpack type. Open a matching bag with free slots. Keep enough free capacity and check the maximum danger limit.

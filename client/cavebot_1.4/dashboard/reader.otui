@@ -1,0 +1,35 @@
+AtlasPane < Panel
+  phantom: false
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.bottom: foot.top
+  background-color: #0c1820
+
+AtlasText < Label
+  anchors.top: parent.top
+  anchors.left: parent.left
+  text-align: left
+  phantom: true
+
+AtlasAction < Button
+  anchors.top: parent.top
+  anchors.left: parent.left
+  image-color: #ffffff00
+  background-color: #192f39
+  border-width: 1
+  border-color: #304650
+  $hover:
+    border-color: #80d1bb
+  $pressed:
+    border-color: #edcc8d
+
+AtlasSearch < TextEdit
+  anchors.top: parent.top
+  anchors.left: parent.left
+  color: #dfebe9
+
+AtlasArt < UIWidget
+  anchors.top: parent.top
+  anchors.left: parent.left
+  phantom: true

@@ -1,3 +1,13 @@
+# 1.9.39 dashboard
+
+Click Sections to collapse navigation. Use >> to expand it. Hover over an icon for help. Open Dashboard returns to the last rail selection. On Overview choose Edit favorites, uncheck a shortcut, check another and select Done. Up to five shortcuts are saved per profile. Reset favorites restores the defaults. Changing a favorite never starts a hunt.
+
+The crest identifies the selected class. HP and MP show percentages. XP shows progress to the next level when exposed by the client. Live combat shows the current target, spell controller state and shared attack delay. Individual spell cooldowns can last longer. The overview reads these values without issuing combat commands.
+
+Overview groups hunt controls, favorites and combat information on wide displays. Resize switches widths. Smaller windows use Back and Next. Main → Quests opens the [regional guide](GUIDES_1.9.39.md). Use Dashboard to return home or Classic for the earlier quest tools.
+
+Close the client before upgrading. Duplicate your 1.9.28 profile, rename the copy to 1.9.39 keeping its class and slot, then merge the matching update folder. Keep your original as a backup. Test navigation, portrait, bars and session readouts in town before hunting.
+
 # Floating dashboard • 1.9.22 preview
 
 **Main → Quests** now covers 366 entries. Select a category and title, then use Steps or Walkthrough. See [route details and limitations](JOURNAL.md#using-the-366-entry-catalog).

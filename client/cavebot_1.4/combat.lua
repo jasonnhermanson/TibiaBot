@@ -82,11 +82,14 @@ function C.castRule(r)
   say(r.word)
 end
 function C.className() return key() end
-function C.isCustom() return (cfg.slot~=6 and WaveAim and WaveAim.listOn()) or (ClassActions and ClassActions.active()) or cfg.slot~=6 and custom and custom:isOn() end
+function C.otherController() return (cfg.slot~=6 and WaveAim and WaveAim.listOn()) or (ClassActions and ClassActions.active()) or cfg.slot~=6 and custom and custom:isOn() end
+function C.isCustom()return C.otherController() or (FieldKit and FieldKit.running and FieldKit.running()) or false end
 function C.paladin() return cfg.slot==1 end
 function C.heal() healUntil=now+650 end
 function C.reserve(t) ammoUntil=math.max(t,ammoUntil) end
 function C.sent(ms) deadline=math.max(deadline,now+ms) end
+-- Shared attack lock only. Individual spells may have longer cooldowns.
+function C.lockRemaining() return math.max(0,deadline-now) end
 function C.reason(ammo)
   if HuntPaused and not ammo then return "Hunt paused" end
   if limits().guard and now<shockUntil then return "HP spike" end
@@ -113,6 +116,7 @@ end)
 for i,name in ipairs(roles) do
   local slot=i
   UI.Button(name,function()
+    if FieldKit and FieldKit.disarm then FieldKit.disarm() end
     if ClassActions and ClassActions.active() then return selectedStatus:setText("Turn actions off") end
     if custom and custom:isOn() then return selectedStatus:setText("Turn rotation off") end
     if cfg.slot~=slot and Rookstayer and Rookstayer.active() then Rookstayer.stopChase() end
@@ -206,12 +210,14 @@ UI.Button("Load starter",function()
   status:setText(key().." ready")
 end)
 function C.stopOverrides()
+  if FieldKit and FieldKit.disarm then FieldKit.disarm() end
   if WaveAim then WaveAim.disarm() end
   if ClassActions and ClassActions.active() then ClassActions.disarm() end
   if custom and custom:isOn() and custom.setOff then custom.setOff() end
   return not C.isCustom()
 end
 custom=macro(200,"Custom rotation",function()
+  if FieldKit and FieldKit.running and FieldKit.running() then FieldKit.disarm() end
   if Knight and Knight.active() then
     if custom.setOff then custom.setOff() end
     return status:setText("Knight controls")

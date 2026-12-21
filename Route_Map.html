@@ -1,0 +1,92 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>TibiaBot • Route map</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09161d;color:#dfebe9;font:15px system-ui;color-scheme:dark}
+main{margin:auto;max-width:1220px;padding:3vw}h1{font:32px Georgia;color:#edcc8d;margin:10px 0}small,b{color:#81d7bf;letter-spacing:.12em}
+p{color:#adc6ce;line-height:1.5}section{display:grid;grid-template-columns:290px 1fr;gap:14px}
+aside,article{padding:16px;background:#10242e;border:1px solid #274652;border-radius:14px}
+textarea{width:100%;height:240px;background:#08171e;color:#addbcf;padding:10px;line-height:1.55;resize:vertical}input{width:100%;margin:12px 0}
+button,select,input::file-selector-button{background:#1b3a45;border:1px solid #37616a;color:white;border-radius:6px;padding:8px;margin:3px;cursor:pointer}
+button:hover{background:#216553}canvas{width:100%;height:440px;background:#091c26;margin-top:14px;cursor:crosshair;touch-action:none;border-radius:8px}
+#summary{color:#edcc8d}#issues{white-space:pre-wrap;color:#ffb69c;overflow-wrap:anywhere}
+@media(max-width:720px){section{grid-template-columns:1fr}textarea{height:116px}canvas{height:340px}}
+</style>
+<main><small>TIBIABOT &nbsp; / &nbsp; NAVIGATION</small><h1>Route map</h1>
+<p>Load a local CaveBot file or paste waypoint lines. This page works offline and never executes route commands.</p>
+<section><aside><b>WAYPOINTS</b><input type=file accept=".cfg,.txt" aria-label="Open route">
+<textarea spellcheck=false aria-label="Route text">label:Demo
+goto:32352,32214,7
+goto:32358,32216,7
+goto:32361,32220,7
+goto:32364,32220,7
+goto:32368,32217,7
+goto:32368,32217,8
+goto:32370,32223,8
+gotolabel:Demo</textarea>
+<button id=clear>Clear</button><button id=undo>Undo edit</button><button id=copy>Copy text</button>
+<p id=issues></p></aside><article>
+<label>Floor <select id=floor></select></label>
+<button id=minus>−</button><button id=plus>+</button><button id=fit>Fit</button>
+<button id=append>Append OFF</button>
+<canvas></canvas><p id=summary></p><p id=readout></p></article></section>
+<p>Drag to pan. Click to inspect a point. Enable Append to add a snapped goto line at the end of the text. Move it into position before copying. Lines connect consecutive points in file order. Terrain, jumps and actual walkability require an in-game check.</p></main>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),t=$('textarea'),floor=$('#floor');
+let pts=[],shown=[],scale=1,cx=0,cy=0,drag,append=false,undo=[],w,h;
+function parse(reset=true){
+ const labels=new Set,refs=[],bad=[],floors=new Set;pts=[];let dist=0;
+ t.value.split(/\r?\n/).forEach((v,i)=>{
+  let a=v.trim().toLowerCase(),line=i+1,m=a.match(/^goto:\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:,\s*\d)?$/);
+  if(a.startsWith("label:")){let l=a.slice(6);if(labels.has(l))bad.push(line+" duplicate label");labels.add(l)}
+  if(a.startsWith("gotolabel:"))refs.push([line,a.slice(10)]);
+  if(!a.startsWith("goto:"))return;
+  if(!m||+m[1]<1||+m[2]<1||+m[1]>65534||+m[2]>65534||+m[3]>15){bad.push(line+" invalid coordinate");return}
+  const x=+m[1],y=+m[2],z=+m[3],prev=pts.at(-1);
+  if(prev&&prev.z===z){const gap=Math.max(Math.abs(prev.x-x),Math.abs(prev.y-y));dist+=gap;if(gap>40)bad.push(line+" gap of "+gap+" tiles")}
+  pts.push({x,y,z,line,prev});floors.add(z)
+ });
+ for(const [i,l] of refs)if(!labels.has(l))bad.push(i+" missing label "+l);
+ $('#issues').textContent=bad.slice(0,30).join('\n')||"No label or coordinate warnings.";
+ $('#summary').textContent=pts.length+" points   /   "+floors.size+" floors   /   "+dist+" tiles in same-floor segments";
+ const old=+floor.value;floor.replaceChildren();for(const z of [...floors].sort((a,b)=>a-b))floor.add(new Option(z,z));
+ if(floors.has(old))floor.value=old;
+ if(reset)fit();else draw()
+}
+function fit(){
+ const p=pts.filter(p=>p.z===+floor.value);let a=65535,b=0,d=65535,e=0;
+ for(const v of p){a=Math.min(a,v.x);b=Math.max(b,v.x);d=Math.min(d,v.y);e=Math.max(e,v.y)}
+ cx=p.length?(a+b)/2:32350;cy=p.length?(d+e)/2:32200;
+ scale=p.length?Math.min(48,(c.clientWidth-70)/(b-a||1),(c.clientHeight-70)/(e-d||1)):24;
+ $('#readout').textContent=p.length?"Click a point for its coordinates.":"No points on this floor.";draw()
+}
+function draw(){
+ w=c.clientWidth;h=c.clientHeight;c.width=w*2;c.height=h*2;g.scale(2,2);
+ const X=x=>(x-cx)*scale+w/2,Y=y=>(y-cy)*scale+h/2;
+ const step=scale*Math.max(1,Math.ceil(20/scale));g.strokeStyle="#14313e";g.beginPath();
+ for(let x=X(0)%step;x<w;x+=step){g.moveTo(x,0);g.lineTo(x,h)}
+ for(let y=Y(0)%step;y<h;y+=step){g.moveTo(0,y);g.lineTo(w,y)}g.stroke();
+ shown=pts.filter(p=>p.z===+floor.value);g.lineWidth=2;g.strokeStyle="#74cdb7";g.beginPath();
+ for(const p of shown)if(p.prev&&p.prev.z===p.z){g.moveTo(X(p.prev.x),Y(p.prev.y));g.lineTo(X(p.x),Y(p.y))}g.stroke();
+ g.font='12px system-ui';for(const p of shown){const x=X(p.x),y=Y(p.y);if(x<0||y<0||x>w||y>h)continue;
+ g.fillStyle="#edcc8d";g.beginPath();g.arc(x,y,5,0,Math.PI*2);g.fill();if(scale>7)g.fillText("#"+p.line,x+8,y-9)}
+}
+c.onpointerdown=e=>{drag=[e.offsetX,e.offsetY,cx,cy];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;cx=drag[2]-(e.offsetX-drag[0])/scale;cy=drag[3]-(e.offsetY-drag[1])/scale;draw()};
+c.onpointercancel=()=>drag=null;
+c.onpointerup=e=>{
+ if(!drag)return;let moved=Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1]);drag=null;if(moved>4)return;
+ const x=(e.offsetX-w/2)/scale+cx,y=(e.offsetY-h/2)/scale+cy;
+ if(append&&floor.value){undo.push(t.value);t.value=t.value.trimEnd()+"\ngoto:"+[Math.round(x),Math.round(y),floor.value].join(",");parse(false);return}
+ let best,dist=Infinity;for(const p of shown){let d=Math.hypot(p.x-x,p.y-y);if(d<dist){dist=d;best=p}}
+ if(best)$('#readout').textContent="Line "+best.line+"    /    "+[best.x,best.y,best.z].join(", ")
+};
+$('#fit').onclick=floor.onchange=window.onresize=fit;
+$('#plus').onclick=()=>{scale=Math.min(160,scale*1.5);draw()};$('#minus').onclick=()=>{scale=Math.max(.001,scale/1.5);draw()};
+$('#append').onclick=e=>{append=!append;e.target.textContent=append?"Append ON":"Append OFF"};
+$('#undo').onclick=()=>{if(undo.length){t.value=undo.pop();parse()}};
+$('#clear').onclick=()=>{undo.push(t.value);t.value="";parse()};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(t.value);$('#readout').textContent="Text copied"}catch{t.select();$('#readout').textContent="Press Ctrl+C to copy"}};
+$('input').onchange=async e=>{let f=e.target.files[0];if(f){undo=[];t.value=await f.text();parse()}};
+t.oninput=()=>{undo=[];parse()};parse()
+</script></html>

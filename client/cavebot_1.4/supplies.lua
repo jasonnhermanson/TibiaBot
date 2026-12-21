@@ -138,7 +138,7 @@ local function check()
   Inventory17.refresh()
   return evaluate(Inventory17.snapshot(),false)
 end
-UI.Button("Edit limits",function()
+function S.edit()
   UI.MultilineEditorWindow(cfg.text or "",{title="Supply limits",
     description="ID,low,critical,label. Or cap or ammo instead of ID. Clear to disable."},function(text)
     local list,err=parse(text)
@@ -147,7 +147,8 @@ UI.Button("Edit limits",function()
     disarm("Limits saved")
     check()
   end)
-end)
+end
+UI.Button("Edit limits",S.edit)
 UI.Button("From watch list",function()
   if #rules>0 then return message:setText("Clear limits first") end
   local rows={}
